@@ -14,15 +14,14 @@ IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1"
 ET.register_namespace("", NS)
 ET.register_namespace("image", IMAGE_NS)
 
-def get_last_modified(file_path):
+def git_date(file_path):
     result = subprocess.run(
         ["git", "log", "-1", "--format=%cI", "--", file_path],
         capture_output=True,
-        text=True
+        text=True,
+        check=True
     )
-    return result.stdout.strip() or datetime.now(
-        timezone.utc
-    ).isoformat()
+    return result.stdout.strip()
 
 def main():
     old_data = {}
@@ -43,38 +42,46 @@ def main():
         check=True
     )
 
-    files = [
+    files = sorted(
         f for f in result.stdout.splitlines()
         if f and f != "404.html"
-    ]
+    )
 
     urlset = ET.Element(f"{{{NS}}}urlset")
 
-    for file in sorted(files):
+    for file in files:
         page_url = (
             SITE_URL + "/"
             if file == "index.html"
             else SITE_URL + "/" + quote(file)
         )
 
-        url = old_data.get(page_url)
+        old_url = old_data.get(page_url)
 
-        if url is not None:
-            url = ET.fromstring(ET.tostring(url))
+        if old_url is not None:
+            url = ET.fromstring(ET.tostring(old_url))
             lastmod = url.find(f"{{{NS}}}lastmod")
-
-            if lastmod is None:
-                lastmod = ET.SubElement(
-                    url, f"{{{NS}}}lastmod"
-                )
         else:
             url = ET.Element(f"{{{NS}}}url")
-            ET.SubElement(url, f"{{{NS}}}loc").text = page_url
+            ET.SubElement(
+                url, f"{{{NS}}}loc"
+            ).text = page_url
+            lastmod = None
+
+        if lastmod is None:
             lastmod = ET.SubElement(
                 url, f"{{{NS}}}lastmod"
             )
 
-        lastmod.text = get_last_modified(file)
+        date = git_date(file)
+
+        if date:
+            lastmod.text = date
+        elif lastmod.text is None:
+            lastmod.text = datetime.now(
+                timezone.utc
+            ).date().isoformat()
+
         urlset.append(url)
 
     ET.indent(urlset, space="  ")
@@ -85,7 +92,7 @@ def main():
         xml_declaration=True
     )
 
-    print(f"Updated {len(files)} URLs")
+    print(f"Sitemap updated: {len(files)} pages")
 
 if __name__ == "__main__":
     main()
