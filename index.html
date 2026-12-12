@@ -24,6 +24,17 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="E-Vikas Portal (evikasportal.in)">
  <meta name="google-site-verification" content="q_UdDhTvgHsv8T_wBzKkgC6DmNpk55LatKgdj9jV2dw" />
+ <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "19eb82de-6bc5-484a-915e-080d4f2a5dfe"
+    });
+  });
+</script>
 
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
