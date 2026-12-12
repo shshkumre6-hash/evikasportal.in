@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E Token MP खाद कैलकुलेटर: ई-टोकन से पहले कितनी खाद चाहिए? (2026)</title>
+<meta name="description" content="E Token MP बुक करने से पहले खाद का हिसाब लगाएं। E-Vikas Portal पर टोकन बनाने से पहले फसल और क्षेत्रफल चुनकर यूरिया, DAP, NPK के बैग और खर्च जानिए।">
+<link rel="canonical" href="https://evikasportal.in/e-token-mp-khad-calculator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E-Vikas Portal गाइड">
+<meta property="og:title" content="E Token MP खाद कैलकुलेटर: ई-टोकन से पहले कितनी खाद चाहिए?">
+<meta property="og:description" content="E-Vikas Portal पर e token बनाने से पहले जानिए आपकी फसल को कितनी खाद लगेगी और खर्च कितना आएगा।">
+<meta property="og:url" content="https://evikasportal.in/e-token-mp-khad-calculator.html">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="E Token MP खाद कैलकुलेटर: ई-टोकन से पहले कितनी खाद चाहिए?">
+<meta name="twitter:description" content="E-Vikas Portal पर e token बनाने से पहले जानिए आपकी फसल को कितनी खाद लगेगी और खर्च कितना आएगा।">
+
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="pages.css">
+<style>
+
+.fert-calc-app{--fc-main:#14532d;--fc-dark:#0f3d22;--fc-light:#edf5ef;--fc-accent:var(--fc-main);--fc-bg:transparent;--p:var(--fc-main);--pd:var(--fc-dark);--pl:var(--fc-light);--o:var(--fc-dark);--ol:var(--fc-light);--tm:#616161;--bd:#e0e0e0;max-width:1100px;margin:0 auto;overflow-x:clip;font-family:inherit;color:inherit;line-height:1.5;background:var(--fc-bg);border-radius:6px}
+.fert-calc-app,.fert-calc-app *,.fert-calc-app *::before,.fert-calc-app *::after{box-sizing:border-box}
+.fert-calc-app *{margin:0;padding:0}
+.fert-calc-app h2,.fert-calc-app h3{font-family:inherit;line-height:1.3;letter-spacing:0;text-transform:none}
+.fert-calc-app select,.fert-calc-app input{width:100%;padding:.55rem .75rem;border:1px solid #bdbdbd;border-radius:4px;font:inherit;font-size:16px;min-height:44px;background:#fff;color:#212121;box-shadow:none}
+.fert-calc-app select:focus,.fert-calc-app input:focus,.fert-calc-app button:focus-visible,.fc-tg:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.fert-calc-app button{font-family:inherit}
+.fc-head{background:var(--p);color:#fff;padding:.9rem 1.25rem;border-bottom:3px solid var(--fc-accent);border-radius:6px 6px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+.fert-calc-app .fc-head h2{font-size:1.25rem;font-weight:600;color:#fff;border:0}
+.fc-head p{font-size:.78rem;opacity:.9}
+.fc-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.fc-lang{display:flex;gap:.2rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:.15rem}
+.fc-lang button{border:0;background:transparent;color:rgba(255,255,255,.85);font-size:.8rem;font-weight:600;padding:.3rem .7rem;border-radius:3px;cursor:pointer;min-height:32px}
+.fc-lang button.on{background:#fff;color:var(--p)}
+.fc-badge{font-size:.72rem;border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:.3rem .7rem}
+.fc-main{padding:1rem}
+.fc-card{background:#fff;border:1px solid var(--bd);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:1.25rem;margin-bottom:1rem}
+.fert-calc-app .fc-card h3{font-size:1.05rem;font-weight:600;color:var(--p);border-bottom:2px solid var(--pl);padding-bottom:.5rem;margin-bottom:1rem}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1rem}
+.fc-lab{display:block;font-size:.86rem;font-weight:600;margin-bottom:.4rem}.fc-lab b{color:#e53935}
+.fc-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.fc-btn{padding:.6rem 1.2rem;min-height:44px;border:0;border-radius:4px;font-size:.92rem;font-weight:600;cursor:pointer;color:#fff;background:var(--p)}
+.fc-btn:hover{opacity:.9}.fc-btn.g{background:#eee;color:#212121;border:1px solid #bdbdbd}.fc-btn.w{background:#128c7e}.fc-btn.r{background:#c62828}
+.fc-tg{display:flex;justify-content:space-between;align-items:center;gap:.5rem;cursor:pointer;user-select:none}
+.fert-calc-app .fc-tg h3{border:0;margin:0;padding:0}
+.fc-tg i{font-style:normal;color:var(--p);transition:transform .3s}.fc-tg.on i{transform:rotate(180deg)}
+.fc-pb{display:none;margin-top:1rem}.fc-pb.on{display:block}
+.fc-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.7rem}
+.fc-pg label{display:block;font-size:.76rem;font-weight:600;color:var(--tm);margin-bottom:.25rem}
+.fc-sub{font-size:.85rem;font-weight:600;color:var(--p);margin:1rem 0 .6rem}.fc-sub.o{color:var(--o)}
+.fc-hint{font-size:.78rem;color:var(--tm);margin-top:.7rem}
+.fc-res{display:none}.fc-res.on{display:block;scroll-margin-top:16px}
+.fc-sum{background:var(--pl);border:1px solid #a5d6a7;border-radius:6px;padding:1.1rem;margin-bottom:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.fc-sum h3{font-size:.98rem;color:var(--p);margin-bottom:.5rem}
+.fc-npk{display:flex;gap:.6rem;flex-wrap:wrap}
+.fc-npk div{background:#fff;border:1px solid #c8e6c9;border-radius:4px;padding:.5rem .8rem;text-align:center;min-width:84px}
+.fc-npk strong{display:block;font-size:1.3rem;color:var(--p)}.fc-npk span{font-size:.72rem;color:var(--tm)}
+.fc-info{font-size:.85rem;color:var(--tm)}.fc-info strong{display:block;font-size:1.02rem;color:#212121}
+.fc-ban{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin-bottom:1.2rem}
+.fc-b{border:1px solid;border-radius:6px;padding:.9rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.fc-b.c{background:#e8f5e9;border-color:#81c784;color:var(--p)}.fc-b.x{background:#ffebee;border-color:#e57373;color:#b71c1c}
+.fc-b strong{display:block;font-size:.9rem}.fc-b small{display:block;color:var(--tm);font-size:.76rem}.fc-b em{font-style:normal;font-size:1.2rem;font-weight:700}
+.fert-calc-app .fc-st{font-size:1.15rem;font-weight:700;color:var(--pd);margin:1.2rem 0 1rem}.fert-calc-app .fc-st.o{color:var(--o);margin-top:2rem}
+.fc-og{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1rem}
+.fc-c{position:relative;background:#fff;border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.fc-c.c{border:2px solid #2e7d32}.fc-c.x{border:2px solid #c62828}
+.fc-c.c::before,.fc-c.x::before{content:attr(data-tag);position:absolute;top:8px;right:8px;color:#fff;font-size:.68rem;font-weight:600;padding:.2rem .45rem;border-radius:3px;background:#2e7d32}
+.fc-c.x::before{background:#c62828}
+.fc-ch{background:#f1f8e9;color:var(--p);font-weight:600;font-size:.88rem;padding:.65rem 5.5rem .65rem .9rem;border-bottom:1px solid var(--bd)}
+.fc-c.o .fc-ch{background:var(--ol);color:var(--o);padding-right:.9rem}
+.fc-cb{padding:.8rem 1rem}
+.fc-r{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px dashed #ddd;font-size:.9rem}.fc-r:last-child{border:0}
+.fc-r b{background:var(--pl);color:var(--p);padding:.2rem .6rem;border-radius:8px;font-size:.88rem;white-space:nowrap}.fc-r b.z{color:var(--tm);background:#f0f0f0}
+.fc-c.o .fc-r b{background:var(--ol);color:var(--o)}
+.fc-nt{font-size:.8rem;color:var(--tm);margin-top:.4rem}
+.fc-cf{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:#f8faf9;border-top:1px solid #eee;font-size:.8rem;color:var(--tm)}
+.fc-cf strong{font-size:1.25rem;color:var(--p)}.fc-c.o .fc-cf strong{color:var(--o)}.fc-c.x .fc-cf strong{color:#c62828}
+.fc-note{margin-top:1.2rem;padding:.9rem 1rem;background:#fff8e1;border-left:3px solid #ef6c00;font-size:.82rem;color:#5d4037}
+.fc-seo p{font-size:.92rem;margin-bottom:.8rem}.fert-calc-app .fc-seo h3{font-size:.98rem;margin:.8rem 0 .3rem;color:var(--pd)}
+.fc-foot{text-align:center;padding:1.1rem;font-size:.78rem;color:var(--tm);background:#eee;border-radius:0 0 6px 6px}.fc-foot a{color:var(--p);font-weight:600}
+.fc-toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,120%);background:var(--p);color:#fff;padding:.7rem 1.2rem;border-radius:4px;opacity:0;transition:.3s;z-index:9999;max-width:90vw;text-align:center;font-size:.9rem}.fc-toast.on{transform:translate(-50%,0);opacity:1}
+.fc-sk{display:none;position:fixed;inset:0;background:rgba(238,245,240,.7);z-index:9000;align-items:center;justify-content:center}.fc-sk.on{display:flex}
+.fc-sk div{background:#fff;padding:1.4rem 2rem;border-radius:6px;font-weight:600;color:var(--pd);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+@media(max-width:600px){.fc-row .fc-btn{width:100%}.fc-main{padding:.65rem}.fc-card{padding:1rem .9rem}.fc-npk{width:100%}.fc-npk div{flex:1;min-width:0}.fc-pg{grid-template-columns:1fr 1fr}.fc-ch{padding-right:5rem}}
+@media print{body *{visibility:hidden}.fc-res,.fc-res *{visibility:visible}.fc-res{position:absolute;left:0;top:0;width:100%}.fc-act,.fc-note{display:none!important}.fc-c{break-inside:avoid}}
+
+.fc-head{background:transparent;color:inherit;border-bottom:2px solid var(--p);border-radius:0;padding:.6rem 0 .8rem}
+.fert-calc-app .fc-head h2{color:var(--pd)}.fc-head p{opacity:.75}
+.fc-lang{background:transparent;border:1px solid var(--p)}.fc-lang button{color:var(--p)}.fc-lang button.on{background:var(--p);color:#fff}
+.fc-badge{border:1px solid #ccc;color:var(--tm)}
+.fc-main{padding:1rem 0}.fc-card{box-shadow:none;border-radius:4px}
+.fc-sum{background:var(--fc-light);border:1px solid var(--bd);border-radius:4px}.fc-npk div{border-color:var(--bd)}
+.fc-b.c{background:var(--fc-light);border-color:var(--p);color:var(--pd)}.fc-b.x{background:#fafafa;border-color:#ddd;color:#444}
+.fc-btn.r,.fc-btn.w{background:#fff;color:var(--p);border:1px solid var(--p)}
+.fc-c{border-radius:4px}.fc-c.c::before{background:var(--p)}.fc-c.x{border:1px solid #bdbdbd}.fc-c.x::before{background:#757575}.fc-c.x .fc-cf strong{color:inherit}
+.fc-ch,.fc-c.o .fc-ch{background:var(--fc-light);color:var(--pd)}
+.fc-r b,.fc-c.o .fc-r b{background:var(--fc-light);color:var(--pd)}.fc-r b.z{background:#f0f0f0;color:var(--tm)}
+.fc-note{background:#fafafa;border-left:3px solid var(--p);color:inherit}
+.fc-foot{background:transparent;border-top:1px solid var(--bd);border-radius:0}
+.fc-toast{background:#333}
+
+.fc-printbrand{display:none}
+@media print{.fc-printbrand{display:block!important;margin:0 0 .6rem;font-weight:700;color:#14532d}}
+@media(max-width:480px){.fc-head{flex-direction:column;align-items:flex-start}.fc-tools{width:100%;justify-content:space-between}.fc-npk strong{font-size:1.1rem}.fc-b em{font-size:1.05rem}.fc-card{padding:.9rem .8rem}.fc-sum{padding:.9rem .8rem}}
+.fc-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.fc-tablewrap table{border-collapse:collapse;min-width:480px;width:100%}
+.fc-tablewrap th,.fc-tablewrap td{border:1px solid #d9e2dc;padding:.5rem .7rem;text-align:left;vertical-align:top}
+.fc-tablewrap th{background:#edf5ef}
+
+
+/* ---- साइट का हेडर / फुटर (इस पेज के लिए अलग CSS) ---- */
+body .evh{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #d9e2dc;box-shadow:0 1px 4px rgba(0,0,0,.06);font-family:'Mukta',system-ui,sans-serif}
+body .evh-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body .evh-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#14532d}
+body .evh-brand span{display:flex;flex-direction:column;line-height:1.15}
+body .evh-brand b{font-size:1.1rem;font-weight:800;letter-spacing:.2px}
+body .evh-brand small{font-size:.72rem;color:#5b6b61;font-weight:600}
+body .evh-nav{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
+body .evh-nav a{color:#1f2d24;text-decoration:none;font-size:.92rem;font-weight:600;padding:6px 2px;border-bottom:2px solid transparent}
+body .evh-nav a:hover{color:#14532d;border-bottom-color:#14532d}
+body .evh-nav a.evh-cta{background:#14532d;color:#fff;border-radius:6px;padding:7px 14px;border-bottom:0}
+body .evh-nav a.evh-cta:hover{background:#0f3d22;color:#fff}
+body .evh-toggle{display:none;background:#fff;color:#14532d;border:1px solid #14532d;border-radius:6px;font:700 .9rem 'Mukta',sans-serif;padding:6px 14px;min-height:40px;cursor:pointer}
+@media(max-width:900px){
+  body .evh-toggle{display:inline-block}
+  body .evh-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:6px}
+  body .evh-nav.open{display:flex}
+  body .evh-nav a{padding:11px 4px;border-bottom:1px solid #eef2ef;font-size:1rem}
+  body .evh-nav a.evh-cta{margin-top:8px;text-align:center;padding:11px 14px}
+}
+body .evf{background:#f1f6f2;border-top:3px solid #14532d;margin-top:32px;font-family:'Mukta',system-ui,sans-serif;color:#33443a}
+body .evf-in{max-width:1100px;margin:0 auto;padding:18px 16px;text-align:center}
+body .evf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:10px}
+body .evf-links a{color:#14532d;text-decoration:none;font-weight:600;font-size:.92rem}
+body .evf-links a:hover{text-decoration:underline}
+body .evf-in p{margin:0;font-size:.85rem}
+@media print{.evh,.evf{display:none!important}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "E Token MP खाद कैलकुलेटर",
+  "url": "https://evikasportal.in/e-token-mp-khad-calculator.html",
+  "description": "E Token MP बुक करने से पहले खाद का हिसाब लगाएं। E-Vikas Portal पर टोकन बनाने से पहले फसल और क्षेत्रफल चुनकर यूरिया, DAP, NPK के बैग और खर्च जानिए।",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": [
+    "hi",
+    "en"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "evikasportal.in",
+    "url": "https://evikasportal.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "मुख्य पृष्ठ",
+      "item": "https://evikasportal.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "E Token MP खाद कैलकुलेटर",
+      "item": "https://evikasportal.in/e-token-mp-khad-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "E Token MP क्या है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "E Token MP मध्य प्रदेश में खाद वितरण की ऑनलाइन व्यवस्था है। किसान ई-विकास पोर्टल (evikas.mpkrishi.mp.gov.in) पर टोकन बुक करता है, जिसमें खाद, केंद्र और तारीख तय होती है। इसका मकसद खाद के लिए लगने वाली लंबी लाइनें कम करना है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E-Vikas Portal पर खाद का e token कैसे बनाएं?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ई-विकास पोर्टल खोलकर कृषक सेक्शन में ई-टोकन जनरेशन लॉगिन चुनें और मोबाइल नंबर व OTP से लॉगिन करें। फिर जमीन और फसल चुनें, खाद का प्रकार और बोरी की संख्या भरें, और केंद्र व तारीख चुनकर टोकन जनरेट करें। पूरी प्रक्रिया स्क्रीनशॉट के साथ हमारी गाइड में है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E Token बनाने से पहले खाद की मात्रा कैसे तय करें?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "अपनी फसल और क्षेत्रफल इस कैलकुलेटर में डालें। यह आम सिफारिश के हिसाब से बताएगा कि कितना नाइट्रोजन, फॉस्फोरस और पोटाश चाहिए और उसके लिए कितने बैग लगेंगे। टोकन में पोर्टल जो अधिकतम बोरी दिखाए, उसी के भीतर मात्रा चुनें। ज्यादा चाहिए तो अतिरिक्त खाद का विकल्प देखें।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "बिना Farmer ID के E Token बन सकता है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "हाँ, ई-विकास पोर्टल पर \"फार्मर आईडी नहीं है\" वाला विकल्प चुनकर टोकन बन सकता है। इसमें आधार और खसरा नंबर की जानकारी देनी होती है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "उर्वरक गणना कैलकुलेटर क्या करता है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "यह आपकी फसल और खेत के क्षेत्रफल के हिसाब से बताता है कि कितना नाइट्रोजन (N), फॉस्फोरस (P₂O₅) और पोटाश (K₂O) चाहिए। फिर इसे यूरिया, DAP, MOP, SSP और NPK मिश्रण के 14 अलग-अलग तरीकों में बदलकर बैग की संख्या और अनुमानित खर्च दिखाता है। गोबर खाद, वर्मी कम्पोस्ट और नीम खली जैसे 6 जैविक विकल्प भी बताता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1 एकड़ में कितना यूरिया और DAP डालना चाहिए?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "यह फसल पर निर्भर करता है। उदाहरण के लिए गेहूं की सिफारिश 120:60:40 किलो प्रति हेक्टेयर है, यानी 1 एकड़ के लिए लगभग 48 किलो नाइट्रोजन, 24 किलो फॉस्फोरस और 16 किलो पोटाश। कैलकुलेटर में क्षेत्रफल 0.4 हेक्टेयर डालने पर इसके लिए लगभग 2 बैग DAP, 2 बैग यूरिया और 1 बैग MOP आता है। अपनी फसल चुनकर सीधे देख लें।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "यूरिया के एक बैग में कितनी नाइट्रोजन होती है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "यूरिया में 46% नाइट्रोजन होती है। 45 किलो के बैग में यह लगभग 20.7 किलो बैठती है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DAP में कितनी नाइट्रोजन और फॉस्फोरस होता है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DAP 18-46-0 वाली खाद है, यानी 18% नाइट्रोजन और 46% फॉस्फोरस (P₂O₅)। 50 किलो के बैग में 9 किलो नाइट्रोजन और 23 किलो फॉस्फोरस मिलता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DAP डालने के बाद यूरिया कम क्यों कर दी जाती है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "क्योंकि DAP से भी कुछ नाइट्रोजन मिल जाती है। कैलकुलेटर पहले DAP से मिली नाइट्रोजन घटाता है और बाकी कमी यूरिया से पूरी करता है, ताकि नाइट्रोजन जरूरत से ज्यादा न पड़े।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "खेत एकड़ में है तो कैलकुलेटर में क्या डालें?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "कैलकुलेटर हेक्टेयर में चलता है। एकड़ की संख्या को लगभग 0.4 से गुणा करके हेक्टेयर बना लें। जैसे 2 एकड़ लगभग 0.8 हेक्टेयर और 5 एकड़ लगभग 2 हेक्टेयर होता है। (1 हेक्टेयर लगभग 2.47 एकड़ के बराबर है।)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "सबसे सस्ता खाद का तरीका कैसे पता करें?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "नतीजे में \"सबसे सस्ता\" और \"सबसे महँगा\" विकल्प अपने आप चिह्नित होते हैं। सही नतीजे के लिए \"उर्वरक कीमत बदलें\" खोलकर अपने इलाके के भाव डाल दें। सस्ता तरीका हमेशा सबसे अच्छा नहीं होता, इसलिए फसल और मिट्टी की जरूरत भी देखें।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या कैलकुलेटर में आई मात्रा ही ई-टोकन पर मिलेगी?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "नहीं। ई-टोकन पर खाद की मात्रा ई-विकास पोर्टल आपके रकबे और फसल के हिसाब से तय करता है। यह कैलकुलेटर सिर्फ अंदाजा देता है। तय मात्रा से ज्यादा खाद चाहिए तो उसकी प्रक्रिया अलग है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "गोबर खाद या वर्मी कम्पोस्ट कितनी डालें?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "कैलकुलेटर हर जैविक खाद के लिए टन में मात्रा बताता है। जैविक खाद धीरे-धीरे असर करती है, इसलिए अक्सर इसे रासायनिक खाद के साथ मिलाकर इस्तेमाल करना बेहतर रहता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या मिट्टी की जांच के बिना यह मात्रा सही है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "यह आम सिफारिश पर आधारित अनुमान है। अगर आपके पास मिट्टी की जांच की रिपोर्ट या सॉइल हेल्थ कार्ड है, तो उसके हिसाब से मात्रा घटाएं या बढ़ाएं। पक्की सलाह के लिए अपने कृषि विस्तार अधिकारी से पूछ लें।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "NPK का मतलब क्या होता है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "N नाइट्रोजन है, जो पौधे की बढ़वार और हरी पत्तियों के लिए जरूरी है। P फॉस्फोरस है, जो जड़ों और फूल-दाने के काम आता है। K पोटाश है, जो पौधे को मजबूती और दाने की गुणवत्ता देता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "कौन-कौन सी फसलें कैलकुलेटर में हैं?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "कुल 23 फसलें हैं। कृषि में गेहूं, धान, मक्का, सोयाबीन, चना, सरसों, कपास, गन्ना, जौ, बाजरा, ज्वार, उड़द, मूंग, मसूर, अरहर, मूंगफली और तिल। उद्यानिकी में टमाटर, आलू, प्याज, गोभी, मिर्च और बैंगन।"
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<header class="evh">
+  <div class="evh-in">
+    <a class="evh-brand" href="/"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14532d"/><path d="M16 26V12M16 16c-5 0-7-3-7-7 5 0 7 3 7 7zm0 4c5 0 7-3 7-7-5 0-7 3-7 7z" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span><b>E-Vikas PORTAL</b><small>किसान सूचना मंच</small></span></a>
+    <button class="evh-toggle" type="button" aria-expanded="false" aria-controls="evhNav">मेनू</button>
+    <nav class="evh-nav" id="evhNav" aria-label="मुख्य मेनू">
+      <a href="/#home">Home</a>
+      <a href="/#booking">E-Token Booking</a>
+      <a href="/#process">Booking Process</a>
+      <a href="/#documents">Required Documents</a>
+      <a href="/#fertilizer">Fertilizer Information</a>
+      <a href="/#faq">FAQs</a>
+      <a class="evh-cta" href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener">ई-टोकन बुक करें</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav aria-label="breadcrumb" class="upd"><a href="/">मुख्य पृष्ठ</a> › E Token MP खाद कैलकुलेटर</nav>
+
+  <h1>E Token MP खाद कैलकुलेटर: ई-टोकन बुक करने से पहले यूरिया, DAP की जरूरत निकालें</h1>
+  <p class="upd">अंतिम अपडेट: <time datetime="2026-12-13">13 दिसंबर 2026</time></p>
+
+  <p>मध्य प्रदेश में खाद के लिए <strong>E Token MP</strong> यानी ई-टोकन <strong>E-Vikas Portal</strong> (evikas.mpkrishi.mp.gov.in) पर बुक होता है। टोकन बनाते समय खाद का प्रकार और बोरी की संख्या आपको खुद भरनी होती है। इसलिए बुकिंग से पहले यह पता होना अच्छा रहता है कि आपकी फसल को असल में कितनी खाद चाहिए। यह कैलकुलेटर यही बताता है। फसल चुनिए, खेत का क्षेत्रफल डालिए, और यह दिखा देगा कि नाइट्रोजन, फॉस्फोरस और पोटाश कितने चाहिए, यूरिया, DAP, MOP या NPK के कितने बैग लगेंगे और खर्च कितना आएगा।</p>
+
+  <div class="box"><strong>ध्यान दें:</strong> यह स्वतंत्र टूल है, सरकारी नहीं। यहाँ निकली मात्रा और कीमतें अंदाजे के लिए हैं। ई-टोकन पर आपको कितनी खाद मिलेगी, यह ई-विकास पोर्टल तय करता है, इस कैलकुलेटर से नहीं।</div>
+
+  <section id="calculator" aria-label="E Token MP खाद कैलकुलेटर">
+<div class="fert-calc-app" lang="hi">
+  <div class="fc-head">
+    <div><h2 data-i18n="title">E Token MP खाद कैलकुलेटर</h2><p data-i18n="sub">किसान उर्वरक सलाह • रासायनिक व जैविक</p></div>
+    <div class="fc-tools">
+      <div class="fc-lang" role="group" aria-label="Language"><button type="button" class="on" data-l="hi">हिंदी</button><button type="button" data-l="en">EN</button></div>
+      <div class="fc-badge" data-i18n="badge">1 हेक्टेयर आधार</div>
+    </div>
+  </div>
+  <div class="fc-sk" id="fcSk" role="status" aria-live="polite"><div data-i18n="calcing">गणना हो रही है...</div></div>
+  <div class="fc-toast" id="fcToast" role="status" aria-live="polite"></div>
+
+  <div class="fc-main">
+    <div class="fc-card">
+      <h3 data-i18n="selCrop">फसल चुनें</h3>
+      <div class="fc-grid">
+        <div><label class="fc-lab" for="fcSeason"><span data-i18n="season">सीजन</span> <b>*</b></label>
+          <select id="fcSeason"><option value="all" data-i18n="all">सभी सीजन</option><option value="kharif" data-i18n="kharif">खरीफ (जून–अक्टूबर)</option><option value="rabi" data-i18n="rabi">रबी (अक्टूबर–मार्च)</option><option value="zaid" data-i18n="zaid">जायद (मार्च–जून)</option></select></div>
+        <div><label class="fc-lab" for="fcType"><span data-i18n="ctype">फसल का प्रकार</span> <b>*</b></label>
+          <select id="fcType"><option value="" data-i18n="choose">— चुनें —</option><option value="agri" data-i18n="agri">कृषि (Agriculture)</option><option value="horti" data-i18n="horti">उद्यानिकी (Horticulture)</option></select></div>
+        <div><label class="fc-lab" for="fcCrop"><span data-i18n="crop">फसल</span> <b>*</b></label>
+          <select id="fcCrop" disabled></select></div>
+        <div><label class="fc-lab" for="fcArea"><span data-i18n="area">क्षेत्रफल (हेक्टेयर)</span> <b>*</b></label>
+          <input type="number" id="fcArea" value="1" min="0.1" max="100" step="0.1" inputmode="decimal"></div>
+      </div>
+      <div class="fc-row"><button type="button" class="fc-btn" id="bCalc" data-i18n="calc">गणना करें</button><button type="button" class="fc-btn g" id="bReset" data-i18n="reset">रीसेट</button></div>
+    </div>
+
+    <div class="fc-card">
+      <div class="fc-tg" id="fcTg" role="button" tabindex="0" aria-expanded="false" aria-controls="fcPb"><h3 data-i18n="prices">उर्वरक कीमत बदलें (₹ प्रति बैग / टन) — वैकल्पिक</h3><i aria-hidden="true">▼</i></div>
+      <div class="fc-pb" id="fcPb">
+        <p class="fc-sub" data-i18n="chemP">रासायनिक उर्वरक (₹/बैग)</p><div class="fc-pg" id="fcPg"></div>
+        <p class="fc-sub o" data-i18n="orgP">जैविक उर्वरक (₹/टन)</p><div class="fc-pg" id="fcPo"></div>
+        <p class="fc-hint" data-i18n="hint">कीमतें बदल सकते हैं — गणना उसी के अनुसार होगी।</p>
+        <div class="fc-row"><button type="button" class="fc-btn g" id="bDef" data-i18n="defP">₹ डिफ़ॉल्ट कीमत</button></div>
+      </div>
+    </div>
+
+    <section class="fc-res" id="fcRes" aria-live="polite">
+      <p class="fc-printbrand">evikasportal.in · E Token MP खाद कैलकुलेटर</p>
+      <div class="fc-sum">
+        <div><h3 data-i18n="npkT">अनुशंसित पोषक तत्व (किलोग्राम)</h3>
+          <div class="fc-npk"><div><strong id="vN">0</strong><span data-i18n="n">नाइट्रोजन (N)</span></div><div><strong id="vP">0</strong><span data-i18n="p">फॉस्फेट (P₂O₅)</span></div><div><strong id="vK">0</strong><span data-i18n="k">पोटाश (K₂O)</span></div></div></div>
+        <div class="fc-info"><strong id="vCrop">—</strong><span id="vArea"></span><br><span id="vSeason"></span></div>
+      </div>
+      <div class="fc-ban">
+        <div class="fc-b c"><div><strong data-i18n="cheap">सबसे सस्ता</strong><small id="cSub">—</small></div><em id="cPrice">₹0</em></div>
+        <div class="fc-b x"><div><strong data-i18n="exp">सबसे महँगा</strong><small id="xSub">—</small></div><em id="xPrice">₹0</em></div>
+      </div>
+      <div class="fc-row fc-act" style="margin:0 0 1rem"><button type="button" class="fc-btn r" id="bPdf" data-i18n="pdf">PDF डाउनलोड / प्रिंट</button><button type="button" class="fc-btn w" id="bWa" data-i18n="wa">व्हाट्सएप शेयर</button></div>
+      <h3 class="fc-st" data-i18n="chemOpt">रासायनिक उर्वरक विकल्प (बैग + कीमत)</h3><div class="fc-og" id="fcChem"></div>
+      <h3 class="fc-st o" data-i18n="orgOpt">जैविक उर्वरक विकल्प</h3><div class="fc-og" id="fcOrg"></div>
+      <p class="fc-note" data-i18n="note">नोट: रासायनिक कीमतें अनुमानित हैं। जैविक खाद धीरे घुलती है — अक्सर रासायनिक के साथ मिलाकर उपयोग बेहतर होता है। मिट्टी परीक्षण के अनुसार मात्रा समायोजित करें।</p>
+    </section>
+  </div>
+  <div class="fc-foot"><span data-i18n="foot">यह एक स्वतंत्र शैक्षिक उपकरण है, सरकारी नहीं। आधिकारिक जानकारी के लिए</span> <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener noreferrer">ई-विकास पोर्टल</a></div>
+</div>
+  </section>
+
+  <section id="e-token-se-pehle">
+    <h2>E Token MP बुक करने से पहले यह कैलकुलेटर क्यों काम आता है</h2>
+    <ul>
+      <li><strong>सही मात्रा चुनना आसान:</strong> E-Vikas Portal पर टोकन बनाते समय बोरी की संख्या खुद चुननी पड़ती है। अपनी जरूरत का अंदाजा पहले से हो तो आप सोच-समझकर मात्रा भर पाते हैं।</li>
+      <li><strong>खर्च की तुलना:</strong> DAP और यूरिया, या NPK मिश्रण जैसे अलग-अलग तरीकों का खर्च साथ-साथ दिखता है, तो सस्ता विकल्प चुनना आसान हो जाता है।</li>
+      <li><strong>ज्यादा खाद की जरूरत हो तो:</strong> तय मात्रा से ज्यादा लग रही हो तो <a href="atirikt-khad-e-token-kaise-banaye.html">अतिरिक्त खाद का ई-टोकन</a> कैसे बनता है, यह पहले देख लें।</li>
+      <li><strong>Farmer ID नहीं है तो:</strong> तब भी टोकन बन सकता है। इसके लिए <a href="farmer-id-nahi-hai-e-token-kaise-banaye.html">बिना Farmer ID के E Token</a> वाली गाइड पढ़ें।</li>
+    </ul>
+    <p>ई-टोकन कैसे बनाएं, यह जानना हो तो <a href="e-vikas-portal-kisan-registration-e-token-login.html">E-Vikas Portal पर किसान पंजीकरण और ई-टोकन लॉगिन गाइड</a> देखें।</p>
+  </section>
+
+  <section id="upyog">
+    <h2>कैलकुलेटर कैसे इस्तेमाल करें</h2>
+    <ol>
+      <li>सीजन चुनें: खरीफ, रबी या जायद। इससे फसलों की सूची छोटी हो जाती है।</li>
+      <li>फसल का प्रकार चुनें (कृषि या उद्यानिकी) और फिर अपनी फसल।</li>
+      <li>खेत का क्षेत्रफल हेक्टेयर में डालें। एकड़ में हो तो नीचे दिया तरीका देखें।</li>
+      <li><strong>"गणना करें"</strong> दबाएं। नतीजे में जरूरी NPK, सबसे सस्ता और सबसे महँगा तरीका, और हर विकल्प के बैग व कुल खर्च दिखेंगे।</li>
+      <li>चाहें तो <strong>"उर्वरक कीमत बदलें"</strong> खोलकर अपने इलाके के भाव डाल दें। गणना उसी हिसाब से बदल जाएगी।</li>
+      <li>नतीजे का PDF या प्रिंट ले सकते हैं, या व्हाट्सएप पर किसी को भेज सकते हैं।</li>
+    </ol>
+  </section>
+
+  <section id="udaharan">
+    <h2>एक उदाहरण: 1 हेक्टेयर गेहूं</h2>
+    <p>कैलकुलेटर में गेहूं के लिए 120:60:40 की सिफारिश है, यानी 120 किलो नाइट्रोजन, 60 किलो फॉस्फोरस (P₂O₅) और 40 किलो पोटाश (K₂O) प्रति हेक्टेयर। DAP, यूरिया और MOP वाले तरीके में नतीजा ऐसा आता है:</p>
+    <ul>
+      <li><strong>DAP: 3 बैग।</strong> इससे फॉस्फोरस पूरा हो जाता है और कुछ नाइट्रोजन भी मिल जाती है।</li>
+      <li><strong>यूरिया: 5 बैग।</strong> बची हुई नाइट्रोजन के लिए।</li>
+      <li><strong>MOP: 2 बैग।</strong> पोटाश के लिए।</li>
+    </ul>
+    <p>ध्यान रखें कि बैग हमेशा ऊपर की पूरी संख्या में गिने जाते हैं, इसलिए असल मात्रा सिफारिश से थोड़ी ज्यादा बैठती है।</p>
+  </section>
+
+  <section id="ekad">
+    <h2>एकड़ में हिसाब कैसे लगाएं</h2>
+    <p>कैलकुलेटर क्षेत्रफल हेक्टेयर में लेता है। 1 हेक्टेयर लगभग 2.47 एकड़ के बराबर होता है, यानी 1 एकड़ लगभग 0.4 हेक्टेयर। तो 2 एकड़ के लिए 0.8 और 5 एकड़ के लिए 2 डालें।</p>
+    <p>गेहूं का उदाहरण लें: 1 एकड़ के लिए लगभग 48 किलो नाइट्रोजन, 24 किलो फॉस्फोरस और 16 किलो पोटाश चाहिए। क्षेत्रफल 0.4 डालने पर नतीजा लगभग 2 बैग DAP, 2 बैग यूरिया और 1 बैग MOP आता है।</p>
+  </section>
+
+  <section id="poshak-tatva">
+    <h2>किस खाद में कितना पोषक तत्व होता है</h2>
+    <div class="fc-tablewrap">
+      <table>
+        <thead><tr><th>खाद</th><th>N-P-K (%)</th><th>एक बैग में</th></tr></thead>
+        <tbody>
+          <tr><td>यूरिया</td><td>46-0-0</td><td>45 किलो के बैग में लगभग 20.7 किलो नाइट्रोजन</td></tr>
+          <tr><td>DAP</td><td>18-46-0</td><td>50 किलो के बैग में 9 किलो नाइट्रोजन और 23 किलो फॉस्फोरस</td></tr>
+          <tr><td>MOP (म्यूरेट ऑफ पोटाश)</td><td>0-0-60</td><td>50 किलो के बैग में 30 किलो पोटाश</td></tr>
+          <tr><td>SSP</td><td>0-16-0</td><td>50 किलो के बैग में 8 किलो फॉस्फोरस</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fasalen">
+    <h2>कौन-कौन सी फसलें शामिल हैं</h2>
+    <p><strong>कृषि:</strong> गेहूं, धान, मक्का, सोयाबीन, चना, राई/सरसों, कपास, गन्ना, जौ, बाजरा, ज्वार, उड़द, मूंग, मसूर, अरहर, मूंगफली और तिल।</p>
+    <p><strong>उद्यानिकी:</strong> टमाटर, आलू, प्याज, गोभी, मिर्च और बैंगन।</p>
+  </section>
+
+  <section id="e-token">
+    <h2>E Token MP पर मिलने वाली खाद और कैलकुलेटर का फर्क</h2>
+    <p>कैलकुलेटर बताता है कि आपकी फसल को आम तौर पर कितनी खाद चाहिए। लेकिन खाद आपको कितनी मिलेगी, यह ई-टोकन व्यवस्था में ई-विकास पोर्टल तय करता है। दोनों में फर्क हो सकता है। टोकन बनाने का तरीका हमारी <a href="e-vikas-portal-kisan-registration-e-token-login.html">किसान पंजीकरण और ई-टोकन लॉगिन गाइड</a> में है, और तय मात्रा से ज्यादा चाहिए तो <a href="atirikt-khad-e-token-kaise-banaye.html">अतिरिक्त खाद का ई-टोकन</a> देखें।</p>
+  </section>
+
+  <section id="faq">
+    <h2>अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+    <h3>E Token MP क्या है?</h3>
+    <p>E Token MP मध्य प्रदेश में खाद वितरण की ऑनलाइन व्यवस्था है। किसान ई-विकास पोर्टल (evikas.mpkrishi.mp.gov.in) पर टोकन बुक करता है, जिसमें खाद, केंद्र और तारीख तय होती है। इसका मकसद खाद के लिए लगने वाली लंबी लाइनें कम करना है।</p>
+
+    <h3>E-Vikas Portal पर खाद का e token कैसे बनाएं?</h3>
+    <p>ई-विकास पोर्टल खोलकर कृषक सेक्शन में ई-टोकन जनरेशन लॉगिन चुनें और मोबाइल नंबर व OTP से लॉगिन करें। फिर जमीन और फसल चुनें, खाद का प्रकार और बोरी की संख्या भरें, और केंद्र व तारीख चुनकर टोकन जनरेट करें। पूरी प्रक्रिया स्क्रीनशॉट के साथ <a href="e-vikas-portal-kisan-registration-e-token-login.html">हमारी गाइड</a> में है।</p>
+
+    <h3>E Token बनाने से पहले खाद की मात्रा कैसे तय करें?</h3>
+    <p>अपनी फसल और क्षेत्रफल इस कैलकुलेटर में डालें। यह आम सिफारिश के हिसाब से बताएगा कि कितना नाइट्रोजन, फॉस्फोरस और पोटाश चाहिए और उसके लिए कितने बैग लगेंगे। टोकन में पोर्टल जो अधिकतम बोरी दिखाए, उसी के भीतर मात्रा चुनें। ज्यादा चाहिए तो <a href="atirikt-khad-e-token-kaise-banaye.html">अतिरिक्त खाद</a> का विकल्प देखें।</p>
+
+    <h3>बिना Farmer ID के E Token बन सकता है?</h3>
+    <p>हाँ, ई-विकास पोर्टल पर "फार्मर आईडी नहीं है" वाला विकल्प चुनकर टोकन बन सकता है। इसमें आधार और खसरा नंबर की जानकारी देनी होती है। पूरा तरीका <a href="farmer-id-nahi-hai-e-token-kaise-banaye.html">इस गाइड</a> में है।</p>
+
+    <h3>उर्वरक गणना कैलकुलेटर क्या करता है?</h3>
+    <p>यह आपकी फसल और खेत के क्षेत्रफल के हिसाब से बताता है कि कितना नाइट्रोजन (N), फॉस्फोरस (P₂O₅) और पोटाश (K₂O) चाहिए। फिर इसे यूरिया, DAP, MOP, SSP और NPK मिश्रण के 14 अलग-अलग तरीकों में बदलकर बैग की संख्या और अनुमानित खर्च दिखाता है। गोबर खाद, वर्मी कम्पोस्ट और नीम खली जैसे 6 जैविक विकल्प भी बताता है।</p>
+
+    <h3>1 एकड़ में कितना यूरिया और DAP डालना चाहिए?</h3>
+    <p>यह फसल पर निर्भर करता है। उदाहरण के लिए गेहूं की सिफारिश 120:60:40 किलो प्रति हेक्टेयर है, यानी 1 एकड़ के लिए लगभग 48 किलो नाइट्रोजन, 24 किलो फॉस्फोरस और 16 किलो पोटाश। कैलकुलेटर में क्षेत्रफल 0.4 हेक्टेयर डालने पर इसके लिए लगभग 2 बैग DAP, 2 बैग यूरिया और 1 बैग MOP आता है। अपनी फसल चुनकर सीधे देख लें।</p>
+
+    <h3>यूरिया के एक बैग में कितनी नाइट्रोजन होती है?</h3>
+    <p>यूरिया में 46% नाइट्रोजन होती है। 45 किलो के बैग में यह लगभग 20.7 किलो बैठती है।</p>
+
+    <h3>DAP में कितनी नाइट्रोजन और फॉस्फोरस होता है?</h3>
+    <p>DAP 18-46-0 वाली खाद है, यानी 18% नाइट्रोजन और 46% फॉस्फोरस (P₂O₅)। 50 किलो के बैग में 9 किलो नाइट्रोजन और 23 किलो फॉस्फोरस मिलता है।</p>
+
+    <h3>DAP डालने के बाद यूरिया कम क्यों कर दी जाती है?</h3>
+    <p>क्योंकि DAP से भी कुछ नाइट्रोजन मिल जाती है। कैलकुलेटर पहले DAP से मिली नाइट्रोजन घटाता है और बाकी कमी यूरिया से पूरी करता है, ताकि नाइट्रोजन जरूरत से ज्यादा न पड़े।</p>
+
+    <h3>खेत एकड़ में है तो कैलकुलेटर में क्या डालें?</h3>
+    <p>कैलकुलेटर हेक्टेयर में चलता है। एकड़ की संख्या को लगभग 0.4 से गुणा करके हेक्टेयर बना लें। जैसे 2 एकड़ लगभग 0.8 हेक्टेयर और 5 एकड़ लगभग 2 हेक्टेयर होता है। (1 हेक्टेयर लगभग 2.47 एकड़ के बराबर है।)</p>
+
+    <h3>सबसे सस्ता खाद का तरीका कैसे पता करें?</h3>
+    <p>नतीजे में "सबसे सस्ता" और "सबसे महँगा" विकल्प अपने आप चिह्नित होते हैं। सही नतीजे के लिए "उर्वरक कीमत बदलें" खोलकर अपने इलाके के भाव डाल दें। सस्ता तरीका हमेशा सबसे अच्छा नहीं होता, इसलिए फसल और मिट्टी की जरूरत भी देखें।</p>
+
+    <h3>क्या कैलकुलेटर में आई मात्रा ही ई-टोकन पर मिलेगी?</h3>
+    <p>नहीं। ई-टोकन पर खाद की मात्रा ई-विकास पोर्टल आपके रकबे और फसल के हिसाब से तय करता है। यह कैलकुलेटर सिर्फ अंदाजा देता है। तय मात्रा से ज्यादा खाद चाहिए तो <a href="atirikt-khad-e-token-kaise-banaye.html">अतिरिक्त खाद का ई-टोकन</a> वाली गाइड देखें।</p>
+
+    <h3>गोबर खाद या वर्मी कम्पोस्ट कितनी डालें?</h3>
+    <p>कैलकुलेटर हर जैविक खाद के लिए टन में मात्रा बताता है। जैविक खाद धीरे-धीरे असर करती है, इसलिए अक्सर इसे रासायनिक खाद के साथ मिलाकर इस्तेमाल करना बेहतर रहता है।</p>
+
+    <h3>क्या मिट्टी की जांच के बिना यह मात्रा सही है?</h3>
+    <p>यह आम सिफारिश पर आधारित अनुमान है। अगर आपके पास मिट्टी की जांच की रिपोर्ट या सॉइल हेल्थ कार्ड है, तो उसके हिसाब से मात्रा घटाएं या बढ़ाएं। पक्की सलाह के लिए अपने कृषि विस्तार अधिकारी से पूछ लें।</p>
+
+    <h3>NPK का मतलब क्या होता है?</h3>
+    <p>N नाइट्रोजन है, जो पौधे की बढ़वार और हरी पत्तियों के लिए जरूरी है। P फॉस्फोरस है, जो जड़ों और फूल-दाने के काम आता है। K पोटाश है, जो पौधे को मजबूती और दाने की गुणवत्ता देता है।</p>
+
+    <h3>कौन-कौन सी फसलें कैलकुलेटर में हैं?</h3>
+    <p>कुल 23 फसलें हैं। कृषि में गेहूं, धान, मक्का, सोयाबीन, चना, सरसों, कपास, गन्ना, जौ, बाजरा, ज्वार, उड़द, मूंग, मसूर, अरहर, मूंगफली और तिल। उद्यानिकी में टमाटर, आलू, प्याज, गोभी, मिर्च और बैंगन।</p>
+  </section>
+
+  <section id="sambandhit">
+    <h2>काम के लिंक</h2>
+    <ul>
+      <li><a href="e-vikas-portal-kisan-registration-e-token-login.html">E-Vikas पोर्टल पर किसान पंजीकरण और ई-टोकन लॉगिन</a></li>
+      <li><a href="farmer-id-nahi-hai-e-token-kaise-banaye.html">बिना Farmer ID के ई-टोकन कैसे बुक करें</a></li>
+      <li><a href="atirikt-khad-e-token-kaise-banaye.html">अतिरिक्त खाद के लिए ई-टोकन कैसे बनाएं</a></li>
+      <li><a href="farmer-id-registration.html">Farmer ID रजिस्ट्रेशन गाइड</a></li>
+      <li><a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener">मध्य प्रदेश ई-विकास पोर्टल (आधिकारिक)</a></li>
+      <li><a href="https://www.mpkrishi.mp.gov.in/" target="_blank" rel="noopener">मध्य प्रदेश कृषि विभाग (आधिकारिक)</a></li>
+    </ul>
+  </section>
+
+  <p><small>डिस्क्लेमर: यह वेबसाइट मध्य प्रदेश सरकार की आधिकारिक वेबसाइट नहीं है। कैलकुलेटर के नतीजे आम सिफारिशों पर आधारित अंदाजा हैं और कीमतें अनुमानित हैं। असली मात्रा मिट्टी की जांच, मौसम और कृषि अधिकारी की सलाह के अनुसार तय करें।</small></p>
+</main>
+
+<footer class="evf">
+  <div class="evf-in">
+    <nav class="evf-links" aria-label="फुटर लिंक">
+      <a href="/about.html">हमारे बारे में</a>
+      <a href="/contact.html">संपर्क करें</a>
+      <a href="/editorial-policy.html">संपादकीय नीति</a>
+      <a href="/privacy-policy.html">गोपनीयता नीति</a>
+      <a href="/disclaimer.html">अस्वीकरण (Disclaimer)</a>
+      <a href="/terms.html">नियम एवं शर्तें</a>
+    </nav>
+    <p>© <span id="y">2026</span> evikasportal.in – सर्वाधिकार सुरक्षित।</p>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();
+(function(){var b=document.querySelector('.evh-toggle'),n=document.getElementById('evhNav');
+if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
+<script>
+(function(){
+var root=document.querySelector('.fert-calc-app'),$=function(s){return root.querySelector(s)};
+var L='hi',last=null,args=null;
+var D={
+hi:{title:'E Token MP खाद कैलकुलेटर',sub:'किसान उर्वरक सलाह • रासायनिक व जैविक',badge:'1 हेक्टेयर आधार',selCrop:'फसल चुनें',season:'सीजन',ctype:'फसल का प्रकार',crop:'फसल',area:'क्षेत्रफल (हेक्टेयर)',calc:'गणना करें',reset:'रीसेट',all:'सभी सीजन',kharif:'खरीफ (जून–अक्टूबर)',rabi:'रबी (अक्टूबर–मार्च)',zaid:'जायद (मार्च–जून)',choose:'— चुनें —',agri:'कृषि (Agriculture)',horti:'उद्यानिकी (Horticulture)',first:'— पहले प्रकार चुनें —',none:'— इस सीजन में कोई फसल नहीं —',prices:'उर्वरक कीमत बदलें (₹ प्रति बैग / टन) — वैकल्पिक',chemP:'रासायनिक उर्वरक (₹/बैग)',orgP:'जैविक उर्वरक (₹/टन)',hint:'कीमतें बदल सकते हैं — गणना उसी के अनुसार होगी।',defP:'₹ डिफ़ॉल्ट कीमत',npkT:'अनुशंसित पोषक तत्व (किलोग्राम)',n:'नाइट्रोजन (N)',p:'फॉस्फेट (P₂O₅)',k:'पोटाश (K₂O)',cheap:'सबसे सस्ता',exp:'सबसे महँगा',tagC:'सबसे सस्ता',tagX:'सबसे महँगा',pdf:'PDF डाउनलोड / प्रिंट',wa:'व्हाट्सएप शेयर',chemOpt:'रासायनिक उर्वरक विकल्प (बैग + कीमत)',orgOpt:'जैविक उर्वरक विकल्प',note:'नोट: रासायनिक कीमतें अनुमानित हैं। जैविक खाद धीरे घुलती है — अक्सर रासायनिक के साथ मिलाकर उपयोग बेहतर होता है। मिट्टी परीक्षण के अनुसार मात्रा समायोजित करें।',foot:'यह एक स्वतंत्र शैक्षिक उपकरण है, सरकारी नहीं। आधिकारिक जानकारी के लिए',calcing:'गणना हो रही है...',done:'गणना पूरी हुई',aCrop:'कृपया फसल का प्रकार और फसल चुनें।',aArea:'क्षेत्रफल 0 से अधिक होना चाहिए।',aFirst:'पहले गणना करें।',opt:'विकल्प',bags:'बैग',total:'कुल लागत',ha:'हेक्टेयर',ton:'टन',qty:'मात्रा',gives:'देगा N / P / K',kg:'किग्रा',ecost:'अनुमानित लागत',org:'जैविक',sl:'सीजन'},
+en:{title:'E Token MP Fertilizer Calculator',sub:'Farmer advisory • Chemical & Organic',badge:'Based on 1 hectare',selCrop:'Select Crop',season:'Season',ctype:'Crop Type',crop:'Crop',area:'Area (Hectare)',calc:'Calculate',reset:'Reset',all:'All seasons',kharif:'Kharif (Jun–Oct)',rabi:'Rabi (Oct–Mar)',zaid:'Zaid (Mar–Jun)',choose:'— Select —',agri:'Agriculture',horti:'Horticulture',first:'— Select type first —',none:'— No crop in this season —',prices:'Edit fertilizer prices (₹ per bag / tonne) — optional',chemP:'Chemical fertilizers (₹/bag)',orgP:'Organic fertilizers (₹/tonne)',hint:'You can edit prices — the calculation follows them.',defP:'₹ Default prices',npkT:'Recommended Nutrients (kg)',n:'Nitrogen (N)',p:'Phosphate (P₂O₅)',k:'Potash (K₂O)',cheap:'Cheapest',exp:'Most expensive',tagC:'Cheapest',tagX:'Most expensive',pdf:'PDF Download / Print',wa:'Share on WhatsApp',chemOpt:'Chemical fertilizer options (bags + cost)',orgOpt:'Organic fertilizer options',note:'Note: chemical prices are estimates. Organic manure releases slowly — it is often better mixed with chemical fertilizer. Adjust quantities as per soil test.',foot:'Independent educational tool, not a government site. For official information see',calcing:'Calculating...',done:'Calculation complete',aCrop:'Please select crop type and crop.',aArea:'Area must be greater than 0.',aFirst:'Please calculate first.',opt:'Option',bags:'bags',total:'Total cost',ha:'hectare',ton:'tonne',qty:'Quantity',gives:'Supplies N / P / K',kg:'kg',ecost:'Estimated cost',org:'Organic',sl:'Season'}};
+var t=function(k){return D[L][k]||D.hi[k]||k};
+var C={agri:[[4,"गेहूं (Wheat)",120,60,40,"r"],[2,"धान (Paddy/Rice)",100,60,40,"k"],[11,"मक्का (Maize)",100,50,30,"kz"],[39,"सोयाबीन (Soybean)",20,60,40,"k"],[17,"चना (Chickpea)",20,60,20,"r"],[43,"राई / सरसों (Mustard)",60,30,20,"r"],[47,"कपास (Cotton)",150,75,60,"k"],[86,"गन्ना (Sugarcane)",300,80,60,"kr"],[1,"जौ (Barley)",80,30,30,"r"],[13,"बाजरा (Bajra)",60,30,20,"k"],[14,"ज्वार (Sorghum)",80,40,30,"k"],[16,"उड़द (Blackgram)",20,40,20,"kz"],[20,"मूंग (Greengram)",20,40,20,"kz"],[23,"मसूर (Lentil)",20,40,20,"r"],[26,"अरहर (Pigeonpea)",20,50,20,"k"],[32,"मूंगफली (Groundnut)",20,40,40,"k"],[38,"तिल (Sesame)",40,20,20,"kz"]],
+horti:[[101,"टमाटर (Tomato)",150,80,100,"rz"],[102,"आलू (Potato)",150,80,120,"r"],[103,"प्याज (Onion)",100,50,50,"r"],[104,"गोभी (Cabbage)",120,60,60,"r"],[105,"मिर्च (Chilli)",100,50,50,"kr"],[106,"बैंगन (Brinjal)",100,50,50,"kr"]]};
+// [नाम, N, P, K (किग्रा प्रति बैग), डिफ़ॉल्ट कीमत ₹/बैग; यूरिया का बैग 45 किग्रा, बाकी 50 किग्रा]
+var F={DAP:["डीएपी (DAP)",9,23,0,1350],TSP:["टीएसपी (TSP)",0,23,0,1200],MAP:["एमएपी (MAP)",5.5,26,0,1450],SSP:["एसएसपी (SSP)",0,8,0,450],UREA:["यूरिया (Urea)",20.7,0,0,266],AS:["अमोनियम सल्फेट",10.25,0,0,650],MOP:["एमओपी (MOP)",0,0,30,900],
+NPK123216:["NPK 12:32:16",6,16,8,1250],NPK202013:["NPK 20:20:0:13",10,10,0,1180],NPK161616:["NPK 16:16:16",8,8,8,1150],NPK151515:["NPK 15:15:15",7.5,7.5,7.5,1100],NPK242400:["NPK 24:24:00",12,12,0,1300],NPK282800:["NPK 28:28:00",14,14,0,1400],NPK143514:["NPK 14:35:14",7,17.5,7,1350],NPK102626:["NPK 10:26:26",5,13,13,1280]};
+// [नाम, N, P, K, कीमत ₹/टन, टिप्पणी]
+var O={FYM:["गोबर खाद (FYM)",5,2,5,1500,"सबसे आम, मिट्टी सुधार भी करता है"],VERMI:["वर्मी कम्पोस्ट",15,8,10,8000,"उच्च गुणवत्ता, जल्दी उपलब्ध"],COMPOST:["कम्पोस्ट",8,4,6,2500,"घरेलू/फार्म कचरे से बना"],POULTRY:["मुर्गी की खाद",20,15,10,4000,"नाइट्रोजन अधिक, सावधानी से डालें"],NEEM:["नीम खली (Neem Cake)",50,10,15,25000,"कीट नियंत्रण भी करता है"],BONE:["हड्डी का चूर्ण (Bone Meal)",35,200,0,18000,"फॉस्फोरस का अच्छा स्रोत"]};
+var COMBO=[["DAP","UREA"],["TSP","UREA"],["MAP","UREA"],["NPK123216","UREA"],["NPK202013","UREA"],["NPK161616","UREA"],["NPK151515","UREA"],["NPK242400","UREA"],["NPK282800","UREA"],["NPK143514","UREA"],["NPK102626","UREA"],["SSP","UREA"],["DAP","AS"],["NPK123216","AS"]];
+var SK={kharif:'k',rabi:'r',zaid:'z'};
+var sel=$('#fcSeason'),typ=$('#fcType'),cro=$('#fcCrop'),are=$('#fcArea');
+
+function build(){
+  var mk=function(o,k){return '<div><label for="p_'+k+'">'+o[0]+'</label><input type="number" id="p_'+k+'" value="'+o[4]+'" min="0" step="1" inputmode="numeric"></div>'};
+  $('#fcPg').innerHTML=Object.keys(F).map(function(k){return mk(F[k],k)}).join('');
+  $('#fcPo').innerHTML=Object.keys(O).map(function(k){return mk(O[k],k)}).join('');
+}
+function price(k){var e=$('#p_'+k);return e?(parseFloat(e.value)||0):0}
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function cb(r,pb){return r>0&&pb>0?Math.ceil(r/pb):0}
+function toast(m){var e=$('#fcToast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2800)}
+
+function fillCrops(){
+  var ty=typ.value,se=sel.value,prev=cro.value;
+  cro.innerHTML='';
+  var add=function(v,tx){var o=document.createElement('option');o.value=v;o.textContent=tx;cro.appendChild(o)};
+  if(!ty){add('',t('first'));cro.disabled=true;return}
+  var list=C[ty].filter(function(c){return se==='all'||c[5].indexOf(SK[se])>-1});
+  if(!list.length){add('',t('none'));cro.disabled=true;return}
+  add('',t('choose'));list.forEach(function(c){add(c[0],c[1])});
+  cro.disabled=false;cro.value=prev;
+}
+function applyLang(){
+  root.lang=L;
+  root.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=t(e.dataset.i18n)});
+  root.querySelectorAll('.fc-lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===L)});
+  fillCrops();
+  if(args)render(false);
+}
+function hide(){$('#fcRes').classList.remove('on');last=null;args=null}
+
+function calcOpt(N,P,K,pk,nk){
+  var p=F[pk],n=F[nk],bp=cb(P,p[2]),bn=cb(Math.max(0,N-bp*p[1]),n[1]),bm=cb(Math.max(0,K-bp*p[3]),F.MOP[3]);
+  var items=[[p[0],bp,pk],[n[0],bn,nk],[F.MOP[0],bm,'MOP']];
+  return{items:items,total:items.reduce(function(s,i){return s+i[1]*price(i[2])},0)};
+}
+function calcOrg(N,P,K,o){
+  var x=Math.ceil(Math.max(o[1]>0?N/o[1]:0,o[2]>0?P/o[2]:0,o[3]>0?K/o[3]:0)*10)/10;
+  return{q:x,n:(x*o[1]).toFixed(1),p:(x*o[2]).toFixed(1),k:(x*o[3]).toFixed(1)};
+}
+function render(scroll){
+  var crop=args[0],area=args[1],se=args[2],N=crop[2]*area,P=crop[3]*area,K=crop[4]*area;
+  $('#vN').textContent=N.toFixed(1);$('#vP').textContent=P.toFixed(1);$('#vK').textContent=K.toFixed(1);
+  $('#vCrop').textContent=crop[1];$('#vArea').textContent=area.toFixed(2)+' '+t('ha');$('#vSeason').textContent=t('sl')+': '+t(se);
+  var opts=COMBO.map(function(c,i){var r=calcOpt(N,P,K,c[0],c[1]);return{name:F[c[0]][0]+' + '+F[c[1]][0]+' + MOP',title:t('opt')+' '+(i+1)+' • '+F[c[0]][0]+' + '+F[c[1]][0]+' + MOP',r:r}});
+  var mi=0,ma=0;opts.forEach(function(o,i){if(o.r.total<opts[mi].r.total)mi=i;if(o.r.total>opts[ma].r.total)ma=i});
+  $('#cSub').textContent=opts[mi].name;$('#cPrice').textContent=inr(opts[mi].r.total);
+  $('#xSub').textContent=opts[ma].name;$('#xPrice').textContent=inr(opts[ma].r.total);
+  $('#fcChem').innerHTML=opts.map(function(o,i){
+    var cls=i===mi?' c':(i===ma&&ma!==mi?' x':''),tag=i===mi?t('tagC'):(cls?t('tagX'):'');
+    return '<div class="fc-c'+cls+'" data-tag="'+tag+'"><div class="fc-ch">'+o.title+'</div><div class="fc-cb">'+
+      o.r.items.map(function(it){return '<div class="fc-r"><span>'+it[0]+'</span><b class="'+(it[1]?'':'z')+'">'+it[1]+' '+t('bags')+'</b></div>'}).join('')+
+      '</div><div class="fc-cf"><span>'+t('total')+'</span><strong>'+inr(o.r.total)+'</strong></div></div>';
+  }).join('');
+  var orgRes=[];
+  $('#fcOrg').innerHTML=Object.keys(O).map(function(k){
+    var o=O[k],r=calcOrg(N,P,K,o);orgRes.push(o[0]+': '+r.q+' '+t('ton'));
+    return '<div class="fc-c o"><div class="fc-ch">'+o[0]+'</div><div class="fc-cb"><div class="fc-r"><span>'+t('qty')+'</span><b>'+r.q+' '+t('ton')+'</b></div>'+
+      '<div class="fc-r"><span>'+t('gives')+'</span><b>'+r.n+' / '+r.p+' / '+r.k+' '+t('kg')+'</b></div><p class="fc-nt">'+o[5]+'</p></div>'+
+      '<div class="fc-cf"><span>'+t('ecost')+'</span><strong>'+inr(r.q*price(k))+'</strong></div></div>';
+  }).join('');
+  last={crop:crop[1],area:area.toFixed(2),season:t(se),N:N.toFixed(1),P:P.toFixed(1),K:K.toFixed(1),
+    cheap:opts[mi].name,cheapC:inr(opts[mi].r.total),exp:opts[ma].name,expC:inr(opts[ma].r.total),
+    top:opts.slice(0,4).map(function(o){return o.name+' — '+o.r.items.filter(function(i){return i[1]>0}).map(function(i){return i[0]+': '+i[1]}).join(', ')+' — '+inr(o.r.total)}),
+    org:orgRes.slice(0,3)};
+  var res=$('#fcRes');res.classList.add('on');
+  if(scroll)res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function calculate(){
+  var ty=typ.value,id=cro.value,area=parseFloat(are.value);
+  if(!ty||!id){toast(t('aCrop'));return}
+  if(!(area>0)){toast(t('aArea'));return}
+  var crop=C[ty].filter(function(c){return String(c[0])===id})[0];if(!crop)return;
+  $('#fcSk').classList.add('on');
+  setTimeout(function(){args=[crop,area,sel.value];render(true);$('#fcSk').classList.remove('on');toast(t('done'))},400);
+}
+function share(){
+  if(!last){toast(t('aFirst'));return}
+  var c=last,m='🌱 *उर्वरक सिफारिश*\n\n📋 *'+c.crop+'*\n📐 '+c.area+' '+t('ha')+' | '+c.season+'\n\n📊 N: '+c.N+' | P: '+c.P+' | K: '+c.K+' '+t('kg')+'\n\n🏆 *'+t('tagC')+':* '+c.cheap+' — *'+c.cheapC+'*\n💸 *'+t('tagX')+':* '+c.exp+' — *'+c.expC+'*\n\n🧪\n'+c.top.map(function(x,i){return (i+1)+'. '+x}).join('\n')+'\n\n🌿 '+c.org.join(', ')+'\n\n🔗 evikasportal.in/e-token-mp-khad-calculator.html';
+  window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');
+}
+function togglePrices(){var b=$('#fcPb'),g=$('#fcTg'),on=b.classList.toggle('on');g.classList.toggle('on',on);g.setAttribute('aria-expanded',on)}
+
+sel.addEventListener('change',function(){fillCrops();hide()});
+typ.addEventListener('change',function(){cro.value='';fillCrops();hide()});
+cro.addEventListener('change',hide);
+$('#bCalc').addEventListener('click',calculate);
+$('#bReset').addEventListener('click',function(){sel.value='all';typ.value='';are.value=1;fillCrops();hide()});
+$('#bPdf').addEventListener('click',function(){last?window.print():toast(t('aFirst'))});
+$('#bWa').addEventListener('click',share);
+$('#bDef').addEventListener('click',function(){Object.keys(F).forEach(function(k){$('#p_'+k).value=F[k][4]});Object.keys(O).forEach(function(k){$('#p_'+k).value=O[k][4]})});
+$('#fcTg').addEventListener('click',togglePrices);
+$('#fcTg').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePrices()}});
+root.querySelectorAll('.fc-lang button').forEach(function(b){b.addEventListener('click',function(){L=b.dataset.l;applyLang()})});
+build();fillCrops();
+})();
+</script>
+<script src="site.js" defer></script>
+</body>
+</html>
