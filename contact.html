@@ -1,347 +1,653 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Contact Us | E-Vikas Portal</title>
 <meta name="description" content="Contact E-Vikas Portal for questions, feedback, corrections and suggestions related to e-token booking, Farmer ID and agricultural information.">
-
 <link rel="canonical" href="https://evikasportal.in/contact.html">
-
+<meta name="theme-color" content="#14532d">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --dg: #14532d;
+  --g: #198754;
+  --fg: #22a35a;
+  --lg: #eaf7ee;
+  --ink: #17261c;
+  --mut: #52625a;
+  --line: #d6e6db;
+  --amb: #b45309;
+  --r: 14px;
+  --sf: #f59e0b;
 }
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body {
-    font-family: Arial, sans-serif;
-    background: #f5f8f6;
-    color: #26352c;
-    line-height: 1.7;
+  font-family: "Noto Sans Devanagari", "Mukta", "Nirmala UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: #f5f8f6;
+  line-height: 1.7;
+  font-size: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--g); }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { line-height: 1.3; margin: 0 0 .5em; color: var(--dg); }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; z-index: 99; border-radius: 6px; }
 
+/* ========== TOP STRIP ========== */
+.strip {
+  background: var(--dg);
+  color: #d6f0de;
+  font-size: 0.8rem;
+  padding: 8px 0;
+}
+.strip .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.strip a { color: #fff; font-weight: 600; text-decoration: underline; word-break: break-all; }
+
+/* ========== HEADER ========== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 12px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--dg);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo .lm { width: 38px; height: 38px; flex: none; }
+.lw { display: flex; flex-direction: column; line-height: 1.05; }
+.lw b { font-size: 1.3rem; font-weight: 800; color: var(--dg); letter-spacing: -.02em; }
+.lw small {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--g);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+nav ul {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+nav a:hover, nav a.on { background: var(--lg); color: var(--dg); }
+nav a.nc {
+  background: var(--g);
+  color: #fff !important;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin-left: 4px;
+}
+nav a.nc:hover { background: var(--dg); }
+#menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--dg);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#menu:hover { background: var(--lg); }
+
+/* ========== CONTACT CONTENT ========== */
+main { flex: 1; }
 .contact-wrapper {
-    max-width: 1050px;
-    margin: 55px auto;
-    padding: 20px;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
 }
-
 .contact-heading {
-    text-align: center;
-    margin-bottom: 35px;
+  text-align: center;
+  margin-bottom: 28px;
 }
-
 .contact-heading h1 {
-    font-size: 36px;
-    color: #176b3a;
-    margin-bottom: 10px;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: #176b3a;
+  margin-bottom: 8px;
 }
-
 .contact-heading p {
-    color: #65736a;
-    font-size: 16px;
+  color: #65736a;
+  font-size: 0.95rem;
+  max-width: 480px;
+  margin: 0 auto;
 }
-
 .contact-layout {
-    display: grid;
-    grid-template-columns: 0.85fr 1.5fr;
-    gap: 25px;
-    align-items: stretch;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
 }
-
 .contact-info {
-    background: #176b3a;
-    color: white;
-    padding: 35px 28px;
-    border-radius: 14px;
+  background: #176b3a;
+  color: white;
+  padding: 28px 22px;
+  border-radius: 14px;
+  order: 2;
 }
-
 .contact-info h2 {
-    font-size: 24px;
-    margin-bottom: 15px;
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  color: #fff;
 }
-
-.contact-info p {
-    color: #e4f1e8;
-    margin-bottom: 25px;
+.contact-info > p {
+  color: #e4f1e8;
+  margin-bottom: 22px;
+  font-size: 0.95rem;
 }
-
-.info-item {
-    margin-bottom: 25px;
-}
-
+.info-item { margin-bottom: 20px; }
+.info-item:last-child { margin-bottom: 0; }
 .info-item strong {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 15px;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  opacity: 0.9;
 }
-
 .info-item a {
-    color: white;
-    text-decoration: none;
-    overflow-wrap: anywhere;
+  color: white;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
-
+.info-item a:hover { text-decoration: underline; }
 .contact-form {
-    background: white;
-    padding: 35px;
-    border-radius: 14px;
-    border: 1px solid #e5ece7;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+  background: white;
+  padding: 28px 20px;
+  border-radius: 14px;
+  border: 1px solid #e5ece7;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+  order: 1;
 }
-
 .contact-form h2 {
-    font-size: 25px;
-    color: #176b3a;
-    margin-bottom: 8px;
+  font-size: 1.35rem;
+  color: #176b3a;
+  margin-bottom: 6px;
 }
-
 .form-intro {
-    color: #78847c;
-    margin-bottom: 25px;
-    font-size: 14px;
+  color: #78847c;
+  margin-bottom: 22px;
+  font-size: 0.9rem;
 }
-
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
 }
-
-.form-group {
-    margin-bottom: 19px;
-}
-
+.form-group { margin-bottom: 16px; }
 .form-group label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 7px;
-    color: #34483b;
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #34483b;
 }
-
 .form-group input,
 .form-group select,
 .form-group textarea {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #dce5df;
-    border-radius: 7px;
-    font-size: 15px;
-    font-family: inherit;
-    outline: none;
-    background: #fff;
-    color: #26352c;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+  color: #26352c;
+  -webkit-appearance: none;
+  appearance: none;
 }
-
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2352625a' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #23834b;
-    box-shadow: 0 0 0 3px rgba(35,131,75,0.10);
+  border-color: #23834b;
+  box-shadow: 0 0 0 3px rgba(35, 131, 75, 0.12);
 }
-
 .form-group textarea {
-    min-height: 145px;
-    resize: vertical;
+  min-height: 130px;
+  resize: vertical;
 }
-
 .submit-btn {
-    width: 100%;
-    background: #176b3a;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 15px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
+  width: 100%;
+  background: #176b3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
-
-.submit-btn:hover {
-    background: #10552d;
-}
-
+.submit-btn:hover { background: #10552d; }
+.submit-btn:active { transform: scale(0.98); }
 .privacy-note {
-    text-align: center;
-    color: #879188;
-    font-size: 12px;
-    margin-top: 15px;
+  text-align: center;
+  color: #879188;
+  font-size: 0.75rem;
+  margin-top: 14px;
+  line-height: 1.5;
 }
-
 .disclaimer {
-    background: #fff8e9;
-    border-left: 4px solid #e4aa36;
-    padding: 20px;
-    margin-top: 30px;
-    border-radius: 7px;
-    font-size: 14px;
+  background: #fff8e9;
+  border-left: 4px solid #e4aa36;
+  padding: 16px 18px;
+  margin-top: 24px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.disclaimer strong { color: #815d13; }
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--dg);
+  color: #d6f0de;
+  padding: 36px 0 20px;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+footer a { color: #fff; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer h2 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { padding: 4px 0; }
+footer p { margin-bottom: 8px; line-height: 1.6; }
+.fgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+.flogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.flogo svg { width: 36px; height: 36px; flex-shrink: 0; }
+.flogo b { font-size: 1.25rem; color: #fff; font-weight: 800; line-height: 1; }
+.flogo small {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: #9fd1b1;
+  margin-top: 3px;
+}
+.copy {
+  border-top: 1px solid rgba(255,255,255,0.18);
+  margin-top: 24px;
+  padding-top: 16px;
+  font-size: 0.82rem;
+  color: #9fd1b1;
+  text-align: center;
+  line-height: 1.7;
+}
+.copy a { margin: 0 3px; display: inline-block; }
+
+/* ========== TABLET (600px+) ========== */
+@media (min-width: 600px) {
+  body { font-size: 17px; }
+  .wrap { padding: 0 20px; }
+  .strip { font-size: 0.85rem; }
+  .logo .lm { width: 40px; height: 40px; }
+  .lw b { font-size: 1.4rem; }
+  .lw small { font-size: 0.64rem; }
+  .contact-wrapper { padding: 36px 20px 56px; }
+  .contact-heading { margin-bottom: 32px; }
+  .contact-heading p { font-size: 1rem; }
+  .contact-info { padding: 32px 26px; }
+  .contact-form { padding: 32px 28px; }
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-group textarea { min-height: 140px; }
+  .fgrid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .flogo svg { width: 40px; height: 40px; }
+  .flogo b { font-size: 1.3rem; }
 }
 
-.disclaimer strong {
-    color: #815d13;
+/* ========== DESKTOP (768px+) ========== */
+@media (min-width: 768px) {
+  .bar { min-height: 64px; }
+  .contact-layout {
+    grid-template-columns: 0.9fr 1.5fr;
+    gap: 24px;
+  }
+  .contact-info { order: 0; }
+  .contact-form { order: 0; }
+  .contact-info h2, .contact-form h2 { font-size: 1.45rem; }
+  .disclaimer { margin-top: 28px; padding: 18px 22px; }
 }
 
-@media(max-width: 750px) {
-    .contact-layout {
-        grid-template-columns: 1fr;
-    }
+/* ========== LARGE DESKTOP (900px+) ========== */
+@media (min-width: 900px) {
+  .wrap { padding: 0 24px; }
+  nav a { padding: 8px 11px; font-size: 0.92rem; }
+  nav a.nc { padding: 9px 16px; }
+  .contact-wrapper { padding: 44px 24px 64px; }
+  .contact-heading { margin-bottom: 36px; }
+  .contact-layout { gap: 28px; }
+  .contact-info { padding: 36px 30px; }
+  .contact-form { padding: 36px 32px; }
+  .fgrid { grid-template-columns: 1.5fr 1fr 1fr; gap: 28px; }
+  footer { padding: 44px 0 24px; }
+}
 
-    .contact-heading h1 {
-        font-size: 29px;
-    }
+/* ========== MOBILE NAV (max 899px) ========== */
+@media (max-width: 899px) {
+  #menu { display: block; }
+  nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    display: none;
+    padding: 10px 16px 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+  nav.open { display: block; }
+  nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  nav a {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+  nav a.nc {
+    text-align: center;
+    margin: 6px 0 0;
+    padding: 12px 14px;
+  }
+}
 
-    .contact-form {
-        padding: 24px 18px;
-    }
+/* ========== SMALL PHONES (max 380px) ========== */
+@media (max-width: 380px) {
+  .strip { font-size: 0.72rem; padding: 6px 0; }
+  .strip .wrap { gap: 4px; }
+  .logo .lm { width: 34px; height: 34px; }
+  .lw b { font-size: 1.15rem; }
+  .lw small { font-size: 0.52rem; letter-spacing: 0.05em; }
+  .contact-wrapper { padding: 20px 12px 36px; }
+  .contact-info, .contact-form { padding: 20px 16px; border-radius: 12px; }
+  .contact-heading h1 { font-size: 1.45rem; }
+  .submit-btn { padding: 13px; font-size: 0.95rem; }
+  .copy { font-size: 0.78rem; }
+  .copy a { display: block; margin: 4px 0; }
+}
 
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .contact-wrapper {
-        margin: 25px auto;
-        padding: 13px;
-    }
+/* ========== VERY SMALL (max 320px) ========== */
+@media (max-width: 320px) {
+  .lw small { display: none; }
+  .contact-heading p { font-size: 0.85rem; }
 }
 </style>
 </head>
-
 <body>
 
-<main class="contact-wrapper">
+<a class="skip" href="#main">मुख्य सामग्री पर जाएं</a>
 
-    <div class="contact-heading">
-        <h1>Contact Us</h1>
-        <p>Have a question, suggestion or feedback? We'd love to hear from you.</p>
+<!-- Top strip -->
+<div class="strip">
+  <div class="wrap">
+    <span>स्वतंत्र सूचना पोर्टल – यह सरकारी वेबसाइट नहीं है</span>
+    <span>आधिकारिक पोर्टल: <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener noreferrer">evikas.mpkrishi.mp.gov.in</a></span>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="https://evikasportal.in/" aria-label="E-Vikas Portal – मुख्य पृष्ठ">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="lm">
+        <rect width="48" height="48" rx="12" fill="#0f6b3a"></rect>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"></rect>
+        <path d="M24 42V15" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+        <g fill="#fff">
+          <ellipse cx="17.2" cy="31" rx="3" ry="5.4" transform="rotate(-38 17.2 31)"></ellipse>
+          <ellipse cx="30.8" cy="31" rx="3" ry="5.4" transform="rotate(38 30.8 31)"></ellipse>
+          <ellipse cx="17.8" cy="23" rx="3" ry="5.4" transform="rotate(-38 17.8 23)"></ellipse>
+          <ellipse cx="30.2" cy="23" rx="3" ry="5.4" transform="rotate(38 30.2 23)"></ellipse>
+        </g>
+        <ellipse cx="24" cy="12.5" rx="3" ry="5.6" fill="#f59e0b"></ellipse>
+      </svg>
+      <span class="lw"><b>E-Vikas</b><small>PORTAL · किसान सूचना मंच</small></span>
+    </a>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="मेनू खोलें">मेनू</button>
+    <nav id="nav" aria-label="मुख्य नेविगेशन">
+      <ul>
+        <li><a href="https://evikasportal.in/">Home</a></li>
+        <li><a href="https://evikasportal.in/#booking">E-Token Booking</a></li>
+        <li><a href="https://evikasportal.in/#process">Booking Process</a></li>
+        <li><a href="https://evikasportal.in/#documents">Required Documents</a></li>
+        <li><a href="https://evikasportal.in/#fertilizer">Fertilizer Information</a></li>
+        <li><a href="https://evikasportal.in/#faq">FAQs</a></li>
+        <li><a class="nc" href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener noreferrer">ई-टोकन बुक करें</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main id="main" class="contact-wrapper">
+
+  <div class="contact-heading">
+    <h1>Contact Us</h1>
+    <p>Have a question, suggestion or feedback? We'd love to hear from you.</p>
+  </div>
+
+  <div class="contact-layout">
+
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>
+        We welcome your questions, feedback and suggestions.
+        Contact us if you find incorrect information or have
+        any suggestions to improve our website.
+      </p>
+      <div class="info-item">
+        <strong>Website</strong>
+        <a href="https://evikasportal.in/">evikasportal.in</a>
+      </div>
+      <div class="info-item">
+        <strong>Email Address</strong>
+        <a href="mailto:shshkumre@gmail.com">shshkumre@gmail.com</a>
+      </div>
+      <div class="info-item">
+        <strong>Response Time</strong>
+        We aim to respond to genuine inquiries as soon as possible.
+      </div>
     </div>
 
-    <div class="contact-layout">
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <p class="form-intro">Fill out the form below and share your message with us.</p>
 
-        <div class="contact-info">
+      <form action="https://formsubmit.co/shshkumre@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Contact Message - E-Vikas Portal">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_captcha" value="true">
 
-            <h2>Get in Touch</h2>
-
-            <p>
-                We welcome your questions, feedback and suggestions.
-                Contact us if you find incorrect information or have
-                any suggestions to improve our website.
-            </p>
-
-            <div class="info-item">
-                <strong>Website</strong>
-                <a href="https://evikasportal.in/">evikasportal.in</a>
-            </div>
-
-            <div class="info-item">
-                <strong>Email Address</strong>
-                <a href="mailto:shshkumre@gmail.com">
-                    shshkumre@gmail.com
-                </a>
-            </div>
-
-            <div class="info-item">
-                <strong>Response Time</strong>
-                We aim to respond to genuine inquiries as soon as possible.
-            </div>
-
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required maxlength="100" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required maxlength="150" autocomplete="email">
+          </div>
         </div>
 
-        <div class="contact-form">
-
-            <h2>Send Us a Message</h2>
-
-            <p class="form-intro">
-                Fill out the form below and share your message with us.
-            </p>
-
-            <form action="https://formsubmit.co/shshkumre@gmail.com"
-                  method="POST">
-
-                <input type="hidden" name="_subject"
-                       value="New Contact Message - E-Vikas Portal">
-
-                <input type="hidden" name="_template" value="table">
-
-                <input type="text" name="_honey"
-                       style="display:none">
-
-                <input type="hidden" name="_captcha" value="true">
-
-                <div class="form-row">
-
-                    <div class="form-group">
-                        <label for="name">Full Name *</label>
-                        <input type="text" id="name" name="name"
-                               placeholder="Enter your name"
-                               required maxlength="100">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="email"
-                               placeholder="Enter your email"
-                               required maxlength="150">
-                    </div>
-
-                </div>
-
-                <div class="form-group">
-                    <label for="subject">Subject *</label>
-                    <select id="subject" name="subject" required>
-                        <option value="">Select a subject</option>
-                        <option>General Inquiry</option>
-                        <option>e-Token Related Query</option>
-                        <option>Farmer ID Related Query</option>
-                        <option>Information Correction</option>
-                        <option>Website Technical Issue</option>
-                        <option>Feedback and Suggestions</option>
-                        <option>Advertising and Partnership</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Your Message *</label>
-                    <textarea id="message" name="message"
-                              placeholder="Write your message here..."
-                              required minlength="10"
-                              maxlength="3000"></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">
-                    Send Message →
-                </button>
-
-                <p class="privacy-note">
-                    Your information will only be used to respond
-                    to your inquiry.
-                </p>
-
-            </form>
-
+        <div class="form-group">
+          <label for="subject">Subject *</label>
+          <select id="subject" name="subject" required>
+            <option value="">Select a subject</option>
+            <option>General Inquiry</option>
+            <option>e-Token Related Query</option>
+            <option>Farmer ID Related Query</option>
+            <option>Information Correction</option>
+            <option>Website Technical Issue</option>
+            <option>Feedback and Suggestions</option>
+            <option>Advertising and Partnership</option>
+            <option>Other</option>
+          </select>
         </div>
 
-    </div>
+        <div class="form-group">
+          <label for="message">Your Message *</label>
+          <textarea id="message" name="message" placeholder="Write your message here..." required minlength="10" maxlength="3000"></textarea>
+        </div>
 
-    <div class="disclaimer">
-        <strong>Important Notice:</strong>
-        E-Vikas Portal is an independent informational website
-        and is not affiliated with the Government of India or
-        the Government of Madhya Pradesh. We do not issue
-        e-Tokens or provide official government services.
-
-        For official services, please visit the relevant
-        government portal.
+        <button type="submit" class="submit-btn">Send Message →</button>
+        <p class="privacy-note">Your information will only be used to respond to your inquiry.</p>
+      </form>
     </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Important Notice:</strong>
+    E-Vikas Portal is an independent informational website
+    and is not affiliated with the Government of India or
+    the Government of Madhya Pradesh. We do not issue
+    e-Tokens or provide official government services.
+    For official services, please visit the relevant
+    government portal.
+  </div>
 
 </main>
 
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="flogo">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#0f6b3a"></rect>
+            <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"></rect>
+            <path d="M24 42V15" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+            <g fill="#fff">
+              <ellipse cx="17.2" cy="31" rx="3" ry="5.4" transform="rotate(-38 17.2 31)"></ellipse>
+              <ellipse cx="30.8" cy="31" rx="3" ry="5.4" transform="rotate(38 30.8 31)"></ellipse>
+              <ellipse cx="17.8" cy="23" rx="3" ry="5.4" transform="rotate(-38 17.8 23)"></ellipse>
+              <ellipse cx="30.2" cy="23" rx="3" ry="5.4" transform="rotate(38 30.2 23)"></ellipse>
+            </g>
+            <ellipse cx="24" cy="12.5" rx="3" ry="5.6" fill="#f59e0b"></ellipse>
+          </svg>
+          <span><b>E-Vikas</b><small>PORTAL · किसान सूचना मंच</small></span>
+        </div>
+        <p>मध्य प्रदेश के किसानों के लिए ई-टोकन, Farmer ID और खाद से जुड़ी सरल हिंदी जानकारी। स्वतंत्र सूचना वेबसाइट।</p>
+        <p>आधिकारिक पोर्टल: <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener noreferrer">evikas.mpkrishi.mp.gov.in</a></p>
+      </div>
+      <div>
+        <h2>पेज के भाग</h2>
+        <ul>
+          <li><a href="https://evikasportal.in/#about">ई-विकास पोर्टल क्या है</a></li>
+          <li><a href="https://evikasportal.in/#methods">बुकिंग के 3 तरीके</a></li>
+          <li><a href="https://evikasportal.in/#booking">E-Token Booking</a></li>
+          <li><a href="https://evikasportal.in/#process">Booking Process</a></li>
+          <li><a href="https://evikasportal.in/#documents">Required Documents</a></li>
+          <li><a href="https://evikasportal.in/#fertilizer">Fertilizer Information</a></li>
+          <li><a href="https://evikasportal.in/#faq">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>अस्वीकरण</h2>
+        <p>यह वेबसाइट सरकारी नहीं है। टोकन केवल आधिकारिक पोर्टल पर बनता है। आधार OTP किसी से साझा न करें।</p>
+      </div>
+    </div>
+    <p class="copy" style="border:0;margin:0;padding-top:0">
+      <a href="about.html">हमारे बारे में</a> ·
+      <a href="contact.html">संपर्क करें</a> ·
+      <a href="editorial-policy.html">संपादकीय नीति</a> ·
+      <a href="privacy-policy.html">गोपनीयता नीति</a> ·
+      <a href="disclaimer.html">अस्वीकरण (Disclaimer)</a> ·
+      <a href="terms.html">नियम एवं शर्तें</a>
+    </p>
+    <p class="copy">© <span id="yr">2026</span> evikasportal.in – सर्वाधिकार सुरक्षित। जानकारी केवल मार्गदर्शन हेतु है।</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menu');
+  const nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'मेनू बंद करें' : 'मेनू खोलें');
+    });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'मेनू खोलें');
+      }
+    });
+  }
+  const yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
