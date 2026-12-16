@@ -1,4 +1,7 @@
 ---
+# Copy this draft to: _posts/YYYY-MM-DD-your-url-slug.md
+# Example: _posts/2026-12-16-farmer-id-guide.md creates /farmer-id-guide.html
+# Use lowercase English words separated by hyphens in the filename.
 title: "यहाँ पोस्ट का शीर्षक लिखें"
 description: "इस पोस्ट का 140 से 160 अक्षरों के आसपास स्पष्ट और उपयोगी विवरण लिखें।"
 date: 2026-12-16 12:00:00 +0530
