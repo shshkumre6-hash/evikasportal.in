@@ -9,7 +9,3389 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
+    tailwind.config = {<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eVikas Portal Admin – WordPress-Style GitHub CMS (v4.5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
     tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            wpDark: '#1d2327',
+            wpDarkHover: '#2c3338',
+            wpBlue: '#2271b1',
+            wpBlueHover: '#135e96',
+            wpBg: '#f0f0f1',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f0f0f1;
+      color: #1d2327;
+    }
+    #visualEditor:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+      display: block;
+    }
+    #visualEditor h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 1.25rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.35;
+    }
+    #visualEditor h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    #visualEditor p {
+      margin-bottom: 0.85rem;
+      line-height: 1.75;
+      color: #334155;
+    }
+    #visualEditor ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    #visualEditor ol {
+      list-style-type: decimal;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    #visualEditor li {
+      margin-bottom: 0.35rem;
+      line-height: 1.65;
+    }
+    #visualEditor figure {
+      margin: 1.25rem 0;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.6rem;
+      text-align: center;
+    }
+    #visualEditor figure img,
+    #visualEditor img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 0 auto;
+      display: block;
+    }
+    #visualEditor figcaption {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 0.45rem;
+    }
+    #visualEditor table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    #visualEditor th,
+    #visualEditor td {
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+    #visualEditor th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+    }
+    #visualEditor blockquote {
+      border-left: 4px solid #2271b1;
+      background: #f0f9ff;
+      padding: 0.75rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1rem 0;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       1. WORDPRESS-STYLE ENCRYPTED LOGIN GATEWAY (WITH REMOTE GITHUB VAULT)
+       ===================================================================== -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-slate-100">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-wpDark px-6 py-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-wpBlue flex items-center justify-center font-extrabold text-base shadow">
+            eV
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-base tracking-tight">eVikas Portal CMS</h1>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">v4.5</span>
+            </div>
+            <p class="text-xs text-slate-400">shshkumre6-hash/evikasportal.IN</p>
+          </div>
+        </div>
+        <span id="vaultStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+          Loading Vault...
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 text-xs font-bold">
+        <button type="button" id="tabLoginBtn" class="py-3 text-center border-b-2 border-wpBlue text-wpBlue bg-white transition">
+          Sign In (Password)
+        </button>
+        <button type="button" id="tabSetupBtn" class="py-3 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+          First-Time Setup / Token Reset
+        </button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="loginForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
+          <input type="text" id="loginUsername" required placeholder="e.g. ADMIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-wpBlue focus:border-wpBlue outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Admin Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-wpBlue focus:border-wpBlue outline-none" />
+        </div>
+
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 cursor-pointer">
+          <input type="checkbox" id="autoSetupOnLoginCheck" checked class="mt-0.5 w-4 h-4 accent-emerald-600 rounded" />
+          <span class="text-xs text-emerald-950 leading-snug">
+            <strong>1-Click Complete Auto-Setup on Login:</strong> Deploy v4.5, strip old headers/footers, fix images, sync homepage header &amp; footer across all posts, and update sitemap.xml.
+          </span>
+        </label>
+
+        <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
+
+        <button type="submit" id="loginSubmitBtn" class="w-full py-2.5 px-4 rounded-xl bg-wpBlue hover:bg-wpBlueHover text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="lock-open" class="w-4 h-4"></i>
+          <span>Log In &amp; Run Auto-Setup</span>
+        </button>
+
+        <p class="text-[11px] text-slate-500 text-center">
+          Fetches encrypted <code class="font-mono">admin/vault.json</code> directly from GitHub. Zero plain-text tokens stored.
+        </p>
+      </form>
+
+      <!-- First-Time Setup / Token Reset Form -->
+      <form id="setupForm" class="hidden p-6 space-y-4">
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 leading-relaxed">
+          <strong>Setup / Token Reset:</strong> Create or update your Admin Username &amp; Password. Your GitHub token is encrypted with AES-256-GCM and stored in <code class="font-mono bg-white px-1 rounded">admin/vault.json</code>.
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
+          <input type="text" id="setupUsername" value="ADMIN" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-wpBlue outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Admin Password</label>
+          <input type="password" id="setupPassword" required placeholder="Choose a strong password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-wpBlue outline-none" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-slate-700">GitHub Personal Access Token</label>
+            <a href="https://github.com/settings/tokens/new?description=eVikas+Portal+Admin&scopes=repo" target="_blank" rel="noopener" class="text-[11px] font-semibold text-wpBlue hover:underline">
+              Generate Token (repo) ↗
+            </a>
+          </div>
+          <input type="password" id="setupToken" required placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-wpBlue outline-none" />
+        </div>
+        <div id="setupStatusBox" class="hidden p-3 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono space-y-1"></div>
+        <button type="submit" id="setupSubmitBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="rocket" class="w-4 h-4"></i>
+          <span>Save Vault &amp; Run Complete Auto-Setup</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. MAIN WORDPRESS ADMIN APPLICATION SHELL
+       ===================================================================== -->
+  <div id="adminApp" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Admin Bar -->
+    <header class="bg-wpDark text-white h-12 px-3 sm:px-5 flex items-center justify-between sticky top-0 z-30 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <a href="https://evikasportal.in/" target="_blank" rel="noopener" class="flex items-center gap-2 group">
+          <div class="w-7 h-7 rounded-lg bg-wpBlue text-white flex items-center justify-center font-extrabold text-xs">
+            eV
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-tight text-white group-hover:text-sky-400 transition">eVikas Portal</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">v4.5</span>
+        </a>
+
+        <span class="text-slate-600 hidden sm:inline">|</span>
+
+        <button type="button" id="topNewPostBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-wpDarkHover hover:bg-wpBlue text-slate-200 hover:text-white transition">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>New Post</span>
+        </button>
+
+        <button type="button" id="topAutoSetupBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Run Complete Auto-Setup</span>
+          <span class="sm:hidden">Auto-Setup</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="topRepoBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Connected: shshkumre6-hash/evikasportal.IN</span>
+        </span>
+
+        <span class="text-xs text-slate-300 hidden sm:inline">Howdy, <strong id="topUserDisplay" class="text-white">ADMIN</strong></span>
+
+        <button type="button" id="logoutBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/30 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Layout -->
+    <div class="flex-1 flex flex-col md:flex-row">
+
+      <!-- Left WordPress Navigation Sidebar -->
+      <aside class="w-full md:w-56 bg-wpDark text-slate-300 flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-800">
+        <div class="px-4 py-3 border-b border-slate-800 hidden md:block">
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Repository</div>
+          <div class="text-xs font-semibold text-white truncate mt-0.5">shshkumre6-hash/evikasportal.IN</div>
+        </div>
+
+        <nav class="flex md:flex-col overflow-x-auto p-2 gap-1">
+          <button type="button" id="navAllPosts" class="nav-item active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-wpBlue text-white whitespace-nowrap transition">
+            <span class="flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>All Posts</span>
+            </span>
+            <span id="postsCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">0</span>
+          </button>
+
+          <button type="button" id="navAddNew" class="nav-item flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-wpDarkHover hover:text-white whitespace-nowrap transition">
+            <i data-lucide="pen-square" class="w-4 h-4"></i>
+            <span>Add New Post</span>
+          </button>
+
+          <button type="button" id="navDeployAdmin" class="nav-item flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-wpDarkHover hover:text-white whitespace-nowrap transition">
+            <i data-lucide="rocket" class="w-4 h-4"></i>
+            <span>Auto-Setup &amp; Deploy</span>
+          </button>
+
+          <button type="button" id="navSettings" class="nav-item flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-wpDarkHover hover:text-white whitespace-nowrap transition">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Account &amp; Settings</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5">
+
+        <!-- ===============================================================
+             LIVE 4-STEP AUTO-SETUP PIPELINE BANNER
+             =============================================================== -->
+        <section id="autoSetupPipelineCard" class="hidden bg-slate-950 text-white rounded-2xl border border-slate-800 shadow-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <h3 class="font-extrabold text-sm sm:text-base tracking-tight">1-Click Complete Auto-Setup Pipeline (v4.5)</h3>
+            </div>
+            <button type="button" id="closePipelineCardBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+              Hide Log
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div id="pipeStep1" class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="font-bold text-slate-400">Step 1: Deploy v4.5</div>
+              <div id="pipeStep1Status" class="text-[11px] text-slate-500 mt-0.5">Waiting...</div>
+            </div>
+            <div id="pipeStep2" class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="font-bold text-slate-400">Step 2: Strip Old Header/Footer</div>
+              <div id="pipeStep2Status" class="text-[11px] text-slate-500 mt-0.5">Waiting...</div>
+            </div>
+            <div id="pipeStep3" class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="font-bold text-slate-400">Step 3: Sync Home Header &amp; Footer</div>
+              <div id="pipeStep3Status" class="text-[11px] text-slate-500 mt-0.5">Waiting...</div>
+            </div>
+            <div id="pipeStep4" class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="font-bold text-slate-400">Step 4: Sitemap &amp; Feed</div>
+              <div id="pipeStep4Status" class="text-[11px] text-slate-500 mt-0.5">Waiting...</div>
+            </div>
+          </div>
+
+          <div id="pipelineConsoleLog" class="p-3.5 rounded-xl bg-black/70 border border-slate-800 font-mono text-[11px] text-emerald-300 max-h-44 overflow-y-auto space-y-1"></div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 1: ALL POSTS MANAGER
+             =============================================================== -->
+        <section id="viewAllPosts" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">All Posts</h2>
+              <button type="button" id="viewAddNewBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-wpBlue bg-white hover:bg-sky-50 border border-wpBlue shadow-sm transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add New Post</span>
+              </button>
+              <button type="button" id="runCompleteAutoSetupBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                <span>Run Complete Auto-Setup Now</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="syncHomeHeaderFooterBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 shadow-sm transition">
+                <i data-lucide="layout-template" class="w-3.5 h-3.5 text-wpBlue"></i>
+                <span>Sync Home Header &amp; Footer</span>
+              </button>
+              <button type="button" id="convertAllPagesBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shadow-sm transition">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>Convert All Pages to Posts</span>
+              </button>
+              <button type="button" id="toggleImportDrawerBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition">
+                <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-wpBlue"></i>
+                <span>Import Page URL</span>
+              </button>
+              <button type="button" id="refreshPostsBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Sync GitHub</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Import Existing Page URL Drawer -->
+          <div id="importUrlDrawer" class="hidden bg-white p-4 rounded-2xl border border-sky-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-800">Import Existing Page from evikasportal.in (Auto-Strips Old Header/Footer &amp; Fixes Images)</span>
+              <button type="button" id="closeImportUrlDrawerBtn" class="text-slate-400 hover:text-slate-700">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="importPageUrlInput" value="https://evikasportal.in/atirikt-khad-e-token-kaise-banaye.html" placeholder="https://evikasportal.in/page-slug.html" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-wpBlue outline-none" />
+              <button type="button" id="importUrlSubmitBtn" class="px-4 py-2 rounded-xl bg-wpBlue hover:bg-wpBlueHover text-white text-xs font-bold transition">
+                Fetch, Clean &amp; Edit
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-900 text-white">Clean Root URLs (<span id="allFilterCount">0</span>)</span>
+              <span class="text-slate-500 text-[11px] hidden md:inline">Strips old duplicate headers/footers &amp; syncs homepage layout</span>
+            </div>
+
+            <div class="relative w-full sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="postsSearchInput" placeholder="Search title, keyphrase, or slug..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-wpBlue outline-none" />
+            </div>
+          </div>
+
+          <!-- Posts Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                  <th class="py-3 px-4">Post Title</th>
+                  <th class="py-3 px-4">Focus Keyphrase</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Clean Root URL</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="postsTableBody" class="divide-y divide-slate-100 text-xs">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 2: WORDPRESS POST EDITOR + YOAST SEO + VISUAL/HTML + IMAGES
+             =============================================================== -->
+        <section id="viewEditor" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="backToPostsBtn" class="p-2 rounded-xl bg-white border border-slate-300 text-slate-600 hover:text-slate-900 transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <h2 id="editorPageHeading" class="text-lg sm:text-xl font-extrabold text-slate-900">Add New Post</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="openTemplatesBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>1-Click Templates</span>
+              </button>
+              <button type="button" id="openThumbnailMakerBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>Discover Thumbnail (1200×675)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Left 2 Columns -->
+            <div class="lg:col-span-2 space-y-4">
+
+              <!-- Title & Clean Permalink -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <input type="text" id="postTitleInput" placeholder="Enter Post Title (उदा. MP E Token Registration 2026: ऑनलाइन खाद टोकन कैसे बनाएं)" class="w-full text-lg sm:text-xl font-bold text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-wpBlue outline-none" />
+
+                <div class="flex flex-wrap items-center gap-2 text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                  <span class="font-bold text-slate-600">Clean URL:</span>
+                  <span class="text-slate-500 font-mono">https://evikasportal.in/</span>
+                  <input type="text" id="postSlugInput" placeholder="mp-e-token-registration-2026-online-khad-booking" class="flex-1 min-w-[180px] font-mono font-semibold text-wpBlue bg-white px-2.5 py-1 rounded-lg border border-slate-300 focus:ring-1 focus:ring-wpBlue outline-none" />
+                  <button type="button" id="copyCleanUrlBtn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700 transition">
+                    Copy URL
+                  </button>
+                  <a id="openLiveUrlLink" href="https://evikasportal.in/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-wpBlue font-semibold hover:bg-sky-100 transition">
+                    View ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- WordPress Visual + HTML Dual Editor -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="border-b border-slate-200 bg-slate-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                  <!-- Formatting & Cleanup Buttons -->
+                  <div id="editorToolbar" class="flex flex-wrap items-center gap-1">
+                    <button type="button" data-cmd="formatBlock" data-val="H2" class="toolbar-btn px-2 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Heading 2">H2</button>
+                    <button type="button" data-cmd="formatBlock" data-val="H3" class="toolbar-btn px-2 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Heading 3">H3</button>
+                    <button type="button" data-cmd="bold" class="toolbar-btn p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Bold"><i data-lucide="bold" class="w-4 h-4"></i></button>
+                    <button type="button" data-cmd="italic" class="toolbar-btn p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Italic"><i data-lucide="italic" class="w-4 h-4"></i></button>
+                    <button type="button" data-cmd="insertUnorderedList" class="toolbar-btn p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Bullet List"><i data-lucide="list" class="w-4 h-4"></i></button>
+                    <button type="button" data-cmd="insertOrderedList" class="toolbar-btn p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Numbered List"><i data-lucide="list-ordered" class="w-4 h-4"></i></button>
+                    <button type="button" id="toolbarInsertLinkBtn" class="p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Insert Link"><i data-lucide="link" class="w-4 h-4"></i></button>
+                    <button type="button" id="toolbarInsertImageBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200" title="Upload / Insert Image">
+                      <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                      <span>Image</span>
+                    </button>
+                    <button type="button" id="toolbarCleanChromeAndImagesBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200" title="Remove Old Header/Footer & Fix Image Links">
+                      <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                      <span>Remove Old Header/Footer &amp; Fix Images</span>
+                    </button>
+                    <button type="button" id="toolbarInsertTableBtn" class="p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Insert Table"><i data-lucide="table" class="w-4 h-4"></i></button>
+                    <button type="button" data-cmd="formatBlock" data-val="BLOCKQUOTE" class="toolbar-btn p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Info Box / Quote"><i data-lucide="quote" class="w-4 h-4"></i></button>
+                  </div>
+
+                  <!-- Visual / HTML / Full Preview Tabs -->
+                  <div class="flex items-center rounded-xl bg-slate-200/80 p-0.5 text-xs font-bold">
+                    <button type="button" id="tabVisualBtn" class="px-3 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">Visual</button>
+                    <button type="button" id="tabHtmlBtn" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">HTML / Code</button>
+                    <button type="button" id="tabPreviewBtn" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">Full Preview</button>
+                  </div>
+                </div>
+
+                <!-- Visual Editor Canvas -->
+                <div id="visualEditor" contenteditable="true" data-placeholder="यहाँ अपनी पोस्ट लिखना शुरू करें... (Old headers/footers are automatically stripped so only clean article body stays here)" class="min-h-[380px] p-5 text-sm sm:text-base focus:outline-none"></div>
+
+                <!-- Raw HTML Source Editor -->
+                <textarea id="htmlSourceEditor" class="hidden w-full min-h-[380px] p-4 font-mono text-xs bg-slate-950 text-emerald-300 focus:outline-none" placeholder="<p>Clean article body HTML...</p>"></textarea>
+
+                <!-- Full Page Preview Frame (Shows exact synced Homepage Header + Clean Body + Homepage Footer) -->
+                <div id="livePreviewContainer" class="hidden bg-slate-100 p-3">
+                  <iframe id="livePreviewFrame" class="w-full h-[500px] bg-white rounded-xl border border-slate-300"></iframe>
+                </div>
+              </div>
+
+              <!-- Yoast-Style SEO, Keywords & FAQ Schema Box -->
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <h3 class="font-extrabold text-sm text-slate-900">Yoast SEO, Keywords &amp; Google FAQ Schema</h3>
+                  </div>
+                  <span id="seoScoreBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">SEO Ready</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Focus Keyphrase (Main Keyword)</label>
+                    <input type="text" id="seoFocusKeyphrase" placeholder="e.g. mp e token registration" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-wpBlue outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Meta Keywords (Press Enter to add)</label>
+                    <div id="seoKeywordsContainer" class="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white min-h-[36px]">
+                      <input type="text" id="seoKeywordInput" placeholder="Add keyword..." class="flex-1 min-w-[90px] text-xs outline-none" />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">SEO Title Tag</label>
+                  <input type="text" id="seoTitleInput" placeholder="SEO Title for Google Search..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-wpBlue outline-none" />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs font-bold text-slate-700">Meta Description (120–160 chars optimal)</label>
+                    <span id="metaDescCount" class="text-[11px] font-mono text-slate-500">0 / 160</span>
+                  </div>
+                  <textarea id="seoMetaDescInput" rows="2" placeholder="Write a compelling summary for Google Search & Discover..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-wpBlue outline-none"></textarea>
+                </div>
+
+                <!-- Live Google SERP Preview -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Google Search Result Preview</div>
+                  <div id="serpUrlPreview" class="text-xs text-emerald-700 font-mono truncate">https://evikasportal.in/mp-e-token-registration</div>
+                  <div id="serpTitlePreview" class="text-sm font-bold text-blue-700 truncate">Post Title – eVikas Portal</div>
+                  <div id="serpDescPreview" class="text-xs text-slate-600 line-clamp-2">Meta description preview will appear here...</div>
+                </div>
+
+                <div id="seoChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+
+                <!-- FAQ Schema Builder -->
+                <div class="pt-3 border-t border-slate-200 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h4 class="text-xs font-extrabold text-slate-900">FAQ Rich Snippet Builder (FAQPage JSON-LD)</h4>
+                      <p class="text-[11px] text-slate-500">Adds interactive FAQ accordion + Google Rich Snippet schema</p>
+                    </div>
+                    <button type="button" id="addFaqItemBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-wpBlue hover:bg-sky-100 border border-sky-200 transition">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      <span>Add FAQ</span>
+                    </button>
+                  </div>
+                  <div id="faqItemsList" class="space-y-2.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sidebar Inspector -->
+            <div class="space-y-4">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">Publish &amp; Homepage Layout Sync</h3>
+
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Status</label>
+                    <select id="postStatusSelect" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white">
+                      <option value="published">Published</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Publish Date</label>
+                    <input type="date" id="postDateInput" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Category</label>
+                    <select id="postCategorySelect" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white">
+                      <option value="MP E-Token">MP E-Token</option>
+                      <option value="E-Vikas Portal">E-Vikas Portal</option>
+                      <option value="Sarkari Yojana">Sarkari Yojana</option>
+                      <option value="Kisan Guide">Kisan Guide</option>
+                      <option value="Fertilizer Update">Fertilizer Update</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Author</label>
+                    <input type="text" id="postAuthorInput" value="er ashish kumre" class="w-full px-2.5 py-2 rounded-xl border border-slate-300" />
+                  </div>
+                </div>
+
+                <button type="button" id="publishPostBtn" class="w-full py-3 px-4 rounded-xl bg-wpBlue hover:bg-wpBlueHover text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span id="publishBtnLabel">Publish Clean URL to GitHub</span>
+                </button>
+                <div id="publishStatusText" class="text-[11px] text-center text-slate-500">
+                  Strips old headers/footers &amp; applies fresh Homepage Header/Footer
+                </div>
+              </div>
+
+              <!-- Featured Image Box -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Featured Image (1200×675)</h3>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="uploadFeaturedImgBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+                      Upload
+                    </button>
+                    <button type="button" id="sidebarThumbnailMakerBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200">
+                      Maker
+                    </button>
+                  </div>
+                </div>
+
+                <div class="aspect-video w-full rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center">
+                  <img id="featuredImagePreview" src="https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal+Guide" alt="Featured Preview" class="w-full h-full object-cover" />
+                </div>
+
+                <div class="space-y-2 text-xs">
+                  <input type="text" id="featuredImageInput" placeholder="https://evikasportal.in/images/banner.webp" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-[11px]" />
+                  <input type="text" id="featuredImageAltInput" placeholder="Featured Image Alt Text (SEO)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                </div>
+              </div>
+
+              <!-- Page Features & AdSense Layout Toggles -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5 text-xs">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">Page Features &amp; AdSense</h3>
+
+                <label class="flex items-center justify-between py-1 cursor-pointer">
+                  <span class="font-semibold text-slate-700">Auto Table of Contents (TOC)</span>
+                  <input type="checkbox" id="toggleToc" checked class="w-4 h-4 accent-wpBlue rounded" />
+                </label>
+
+                <label class="flex items-center justify-between py-1 cursor-pointer">
+                  <span class="font-semibold text-slate-700">CLS-Safe AdSense Ad Slots</span>
+                  <input type="checkbox" id="toggleAdsense" checked class="w-4 h-4 accent-wpBlue rounded" />
+                </label>
+
+                <label class="flex items-center justify-between py-1 cursor-pointer">
+                  <span class="font-semibold text-slate-700">Auto Related Posts Internal Links</span>
+                  <input type="checkbox" id="toggleRelatedPosts" checked class="w-4 h-4 accent-wpBlue rounded" />
+                </label>
+
+                <label class="flex items-center justify-between py-1 cursor-pointer">
+                  <span class="font-semibold text-slate-700">AdSense-Safe Disclaimer Notice</span>
+                  <input type="checkbox" id="toggleDisclaimer" checked class="w-4 h-4 accent-wpBlue rounded" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 3: AUTO-SETUP & DEPLOY ADMIN PANEL IN GITHUB
+             =============================================================== -->
+        <section id="viewDeployAdmin" class="hidden space-y-4">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xl font-extrabold text-slate-900">1-Click Complete Auto-Setup &amp; GitHub Deploy</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-mono font-bold">v4.5</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  Deploys <code class="font-mono bg-slate-100 px-1 rounded">admin/index.html</code> (v4.5), strips old duplicate headers/footers from all posts, fixes image paths, wraps posts with your exact Homepage Header &amp; Footer, and syncs <code class="font-mono bg-slate-100 px-1 rounded">sitemap.xml</code> &amp; <code class="font-mono bg-slate-100 px-1 rounded">posts.json</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="deployFullPipelineBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+                <span>Run Complete 4-Step Auto-Setup Now</span>
+              </button>
+
+              <button type="button" id="deployUpdateAdminBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-wpBlue hover:bg-wpBlueHover shadow-sm transition">
+                <i data-lucide="rocket" class="w-4 h-4"></i>
+                <span>Deploy Only admin/index.html (v4.5)</span>
+              </button>
+
+              <button type="button" id="deployCopyHtmlBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copy Latest v4.5 HTML</span>
+              </button>
+
+              <a href="https://evikasportal.in/admin/?v=4.5" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                <span>Open Live /admin/?v=4.5</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+
+            <div id="deployViewProgressBox" class="p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs space-y-1.5 min-h-[120px]">
+              <div class="text-slate-400">&gt; Ready to run Complete Auto-Setup (v4.5) on shshkumre6-hash/evikasportal.IN...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 4: ACCOUNT, ADSENSE & GITHUB SETTINGS
+             =============================================================== -->
+        <section id="viewSettings" class="hidden space-y-4">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 max-w-3xl">
+            <h2 class="text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">Account, AdSense &amp; GitHub Settings</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">GitHub Username</label>
+                <input type="text" id="settingsOwner" value="shshkumre6-hash" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Repository Name</label>
+                <input type="text" id="settingsRepo" value="evikasportal.IN" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Branch</label>
+                <input type="text" id="settingsBranch" value="main" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900">Google AdSense Auto-Integration</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">AdSense Publisher ID (ca-pub-...)</label>
+                  <input type="text" id="settingsAdsensePubId" placeholder="ca-pub-xxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">In-Article Ad Slot ID</label>
+                  <input type="text" id="settingsAdsenseSlotId" placeholder="1234567890" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900">Change Admin Password</h3>
+              <div class="flex flex-col sm:flex-row gap-3 text-xs">
+                <input type="password" id="newPasswordInput" placeholder="Enter new admin password..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300" />
+                <button type="button" id="updatePasswordBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold transition">
+                  Update Password &amp; Vault
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex justify-end">
+              <button type="button" id="saveSettingsBtn" class="px-5 py-2.5 rounded-xl bg-wpBlue hover:bg-wpBlueHover text-white font-bold text-xs shadow-sm transition">
+                Save Settings
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. MODALS (IMAGE UPLOAD, 1200x675 THUMBNAIL MAKER, TEMPLATES, CONFIRM)
+       ===================================================================== -->
+
+  <!-- Image Upload & Insert Modal -->
+  <div id="imageUploadModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-wpDark text-white flex items-center justify-between">
+        <h3 id="imageModalTitle" class="font-bold text-sm">Upload &amp; Insert Image (WebP Auto-Optimize)</h3>
+        <button type="button" id="closeImageModalBtn" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-center space-y-2">
+          <i data-lucide="upload-cloud" class="w-8 h-8 text-wpBlue mx-auto"></i>
+          <div class="font-bold text-slate-800">Select Photo from Phone or Computer</div>
+          <p class="text-slate-500">Automatically compresses to lightweight WebP &amp; uploads to <code class="font-mono">images/</code></p>
+          <input type="file" id="imageFileInput" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-wpBlue file:text-white hover:file:bg-wpBlueHover cursor-pointer" />
+        </div>
+
+        <div class="relative flex py-1 items-center">
+          <div class="grow border-t border-slate-200"></div>
+          <span class="shrink mx-3 text-slate-400 font-bold uppercase text-[10px]">OR Paste Direct Image URL</span>
+          <div class="grow border-t border-slate-200"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Image URL</label>
+            <input type="text" id="modalImageUrlInput" placeholder="https://evikasportal.in/images/photo.webp" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Alt Text (SEO)</label>
+              <input type="text" id="modalImageAltInput" placeholder="MP E Token Registration Process" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Caption (Optional)</label>
+              <input type="text" id="modalImageCaptionInput" placeholder="ई-टोकन बुकिंग प्रक्रिया" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+            </div>
+          </div>
+        </div>
+
+        <div id="imageUploadStatus" class="hidden p-2.5 rounded-xl bg-sky-50 text-sky-800 font-semibold"></div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelImageModalBtn" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="button" id="confirmInsertImageBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Upload &amp; Insert Image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1200x675 Google Discover Thumbnail Maker Modal -->
+  <div id="thumbnailMakerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-wpDark text-white flex items-center justify-between">
+        <h3 class="font-bold text-sm">Google Discover Thumbnail Maker (1200×675 WebP)</h3>
+        <button type="button" id="closeThumbnailModalBtn" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-300 bg-slate-900">
+          <canvas id="discoverCanvas" width="1200" height="675" class="w-full h-full object-contain"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Top Badge Text</label>
+            <input type="text" id="thumbBadgeInput" value="MP KISAN UPDATE 2026" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Color Theme</label>
+            <select id="thumbThemeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="green">Krishi Green (Agriculture)</option>
+              <option value="blue">Sarkari Blue (Portal Guide)</option>
+              <option value="amber">Alert Saffron (Breaking Update)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Footer Tag</label>
+            <input type="text" id="thumbFooterInput" value="eVikasPortal.in • सरल हिंदी गाइड" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Main Banner Headline (Hindi / English)</label>
+          <input type="text" id="thumbHeadlineInput" value="MP E-Token Registration 2026: घर बैठे खाद का ऑनलाइन ई-टोकन कैसे बनाएं?" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelThumbnailModalBtn" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Close</button>
+          <button type="button" id="uploadGeneratedThumbBtn" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold flex items-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Upload to GitHub &amp; Set Featured Image</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-Click Templates Modal -->
+  <div id="templatesModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-wpDark text-white flex items-center justify-between">
+        <h3 class="font-bold text-sm">1-Click SEO Post Templates (Hindi + English)</h3>
+        <button type="button" id="closeTemplatesModalBtn" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <button type="button" data-template="etoken" class="template-choice-btn w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-wpBlue hover:bg-sky-50 transition">
+          <div class="font-bold text-sm text-slate-900">1. MP E-Token / Khad Booking Complete Guide</div>
+          <p class="text-slate-600 mt-1">Includes परिचय, जरूरी दस्तावेज, ऑनलाइन ई-टोकन स्टेप-बाय-स्टेप प्रक्रिया, महत्वपूर्ण लिंक टेबल और FAQs.</p>
+        </button>
+
+        <button type="button" data-template="yojana" class="template-choice-btn w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-wpBlue hover:bg-sky-50 transition">
+          <div class="font-bold text-sm text-slate-900">2. Sarkari Yojana / Kisan Scheme Guide</div>
+          <p class="text-slate-600 mt-1">Includes योजना का उद्देश्य, पात्रता (Eligibility), लाभ, आवेदन प्रक्रिया और आधिकारिक पोर्टल लिंक टेबल.</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Dialog Modal (Never uses window.confirm) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-5 space-y-4">
+      <h3 id="confirmModalTitle" class="font-extrabold text-base text-slate-900">Confirm Action</h3>
+      <p id="confirmModalMessage" class="text-xs text-slate-600 leading-relaxed">Are you sure you want to proceed?</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirmModalCancelBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button type="button" id="confirmModalOkBtn" class="px-4 py-2 rounded-xl bg-wpBlue hover:bg-wpBlueHover text-white text-xs font-bold">Yes, Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. APPLICATION JAVASCRIPT ENGINE (v4.5)
+       ===================================================================== -->
+  <script>
+    // Capture clean unmutated HTML snapshot BEFORE Lucide mutates DOM SVGs
+    const PRISTINE_ADMIN_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // -------------------------------------------------------------------
+      // STATE & PROTECTED LEGAL / SYSTEM FILES
+      // -------------------------------------------------------------------
+      const EXCLUDED_SYSTEM_FILES = new Set([
+        'index.html',
+        '404.html',
+        'ads.txt',
+        'sitemap.xml',
+        'robots.txt',
+        'about.html',
+        'about-us.html',
+        'privacy-policy.html',
+        'privacy.html',
+        'disclaimer.html',
+        'terms.html',
+        'terms-and-conditions.html',
+        'contact.html',
+        'contact-us.html',
+        'cookie-policy.html',
+        'dmca.html',
+      ]);
+
+      const state = {
+        owner: localStorage.getItem('evikas_owner') || 'shshkumre6-hash',
+        repo: localStorage.getItem('evikas_repo') || 'evikasportal.IN',
+        branch: localStorage.getItem('evikas_branch') || 'main',
+        token: '',
+        username: '',
+        adsensePubId: localStorage.getItem('evikas_adsense_pub') || '',
+        adsenseSlotId: localStorage.getItem('evikas_adsense_slot') || '',
+        posts: [],
+        editingSlug: null,
+        editingOldPath: null,
+        keywords: ['mp e token registration', 'evikas portal', 'khad booking mp'],
+        faqs: [],
+        imageInsertTarget: 'editor',
+        vaultData: null,
+        isPipelineRunning: false,
+        homepageChromeCache: null,
+      };
+
+      // -------------------------------------------------------------------
+      // UTILITY HELPERS
+      // -------------------------------------------------------------------
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const colors = {
+          success: 'bg-emerald-600 text-white',
+          error: 'bg-rose-600 text-white',
+          info: 'bg-slate-900 text-white',
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+        toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 4200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function slugify(text) {
+        return String(text || '')
+          .toLowerCase()
+          .trim()
+          .replace(/\.html$/i, '')
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '') || 'untitled-post';
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = String(b64 || '').replace(/\s/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function copyTextToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showConfirmDialog({ title, message, okLabel = 'Yes, Proceed' }) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('confirmModal');
+          document.getElementById('confirmModalTitle').textContent = title;
+          document.getElementById('confirmModalMessage').textContent = message;
+          const okBtn = document.getElementById('confirmModalOkBtn');
+          const cancelBtn = document.getElementById('confirmModalCancelBtn');
+          okBtn.textContent = okLabel;
+          modal.classList.remove('hidden');
+
+          const cleanup = (result) => {
+            modal.classList.add('hidden');
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+            resolve(result);
+          };
+          okBtn.onclick = () => cleanup(true);
+          cancelBtn.onclick = () => cleanup(false);
+        });
+      }
+
+      function isProtectedLegalOrSystemFile(path) {
+        const lower = String(path || '').toLowerCase();
+        const baseName = lower.split('/').pop();
+        if (EXCLUDED_SYSTEM_FILES.has(baseName)) return true;
+        if (lower.startsWith('admin/')) return true;
+        if (baseName.startsWith('google') && baseName.endsWith('.html')) return true;
+        if (/(privacy|disclaimer|terms|about|contact|cookie|dmca)/i.test(baseName)) return true;
+        return false;
+      }
+
+      // -------------------------------------------------------------------
+      // DEEP OLD HEADER & FOOTER REMOVAL + IMAGE LINK FIXER (v4.5)
+      // -------------------------------------------------------------------
+      function resolveAbsoluteSiteUrl(rawPath) {
+        const trimmed = String(rawPath || '').trim();
+        if (!trimmed) return '';
+        if (/^(https?:|data:|blob:)/i.test(trimmed)) return trimmed;
+        const cleaned = trimmed.replace(/^(\.\/|\.\.\/|\/)+/, '');
+        return `https://evikasportal.in/${cleaned}`;
+      }
+
+      function fixPostImagesHtml(html) {
+        if (!html) return '';
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(`<div id="__img_root">${html}</div>`, 'text/html');
+        const root = doc.getElementById('__img_root');
+        if (!root) return html;
+
+        // 1. Convert raw <a href="images/..."> or <a href="...webp/png/jpg"> into <figure><img .../></figure>
+        root.querySelectorAll('a[href]').forEach((a) => {
+          const href = (a.getAttribute('href') || '').trim();
+          const isImageHref =
+            /(^|\/)images\//i.test(href) || /\.(webp|png|jpe?g|gif|svg)(\?.*)?$/i.test(href);
+          if (!isImageHref) return;
+
+          const fullSrc = resolveAbsoluteSiteUrl(href);
+          const existingImg = a.querySelector('img');
+          const linkText = a.textContent.trim();
+          const fileLabel = href
+            .split('/')
+            .pop()
+            .replace(/\.[^/.]+$/, '')
+            .replace(/[-_]+/g, ' ');
+          const alt =
+            (existingImg && existingImg.getAttribute('alt')) ||
+            (linkText && !/^https?:|^images\//i.test(linkText) ? linkText : fileLabel || 'eVikas Portal Guide');
+
+          const figure = doc.createElement('figure');
+          const img = doc.createElement('img');
+          img.setAttribute('src', fullSrc);
+          img.setAttribute('alt', alt);
+          img.setAttribute('loading', 'lazy');
+          figure.appendChild(img);
+
+          if (linkText && !/^https?:|^images\//i.test(linkText)) {
+            const cap = doc.createElement('figcaption');
+            cap.textContent = linkText;
+            figure.appendChild(cap);
+          }
+
+          const parentP = a.closest('p');
+          if (parentP && parentP.textContent.trim() === linkText && parentP.children.length === 1) {
+            parentP.replaceWith(figure);
+          } else {
+            a.replaceWith(figure);
+          }
+        });
+
+        // 2. Fix all <img> tags with data-src or relative src="images/..."
+        root.querySelectorAll('img').forEach((img) => {
+          const dataSrc = img.getAttribute('data-src') || img.getAttribute('data-lazy-src');
+          let src = img.getAttribute('src') || '';
+          if ((!src || src.startsWith('data:image/svg') || src.includes('placeholder')) && dataSrc) {
+            src = dataSrc;
+          }
+          if (src) {
+            img.setAttribute('src', resolveAbsoluteSiteUrl(src));
+          }
+          img.removeAttribute('data-src');
+          img.removeAttribute('data-lazy-src');
+          if (!img.getAttribute('loading')) {
+            img.setAttribute('loading', 'lazy');
+          }
+          if (!img.getAttribute('alt')) {
+            const guess = (src.split('/').pop() || 'eVikas Portal')
+              .replace(/\.[^/.]+$/, '')
+              .replace(/[-_]+/g, ' ');
+            img.setAttribute('alt', guess);
+          }
+        });
+
+        return root.innerHTML;
+      }
+
+      function stripOldHeaderAndFooter(html) {
+        if (!html) return '';
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(`<div id="__clean_root">${html}</div>`, 'text/html');
+        const root = doc.getElementById('__clean_root');
+        if (!root) return html;
+
+        // 1. Remove any inline <style>, <script>, <noscript>, <link> tags inside body content
+        root.querySelectorAll('style, script, noscript, link[rel="stylesheet"]').forEach((el) => el.remove());
+
+        // 2. Remove semantic <footer> and <nav> elements
+        root.querySelectorAll('footer, nav').forEach((el) => el.remove());
+
+        // 3. Handle <header> elements: unwrap if inside <article> and only holds main <h1>, otherwise remove completely
+        root.querySelectorAll('header').forEach((hdr) => {
+          const h1 = hdr.querySelector('h1');
+          const insideArticle = Boolean(hdr.closest('article, main'));
+          const textLen = hdr.textContent.trim().length;
+          if (insideArticle && h1 && textLen < 220) {
+            hdr.replaceWith(h1.cloneNode(true));
+          } else {
+            hdr.remove();
+          }
+        });
+
+        // 4. Remove elements matching common site chrome / header / footer / navbar / breadcrumb / skip-link selectors
+        const chromeSelectors = [
+          '[role="banner"]',
+          '[role="contentinfo"]',
+          '[role="navigation"]',
+          '[id*="header" i]',
+          '[class*="header" i]',
+          '[id*="footer" i]',
+          '[class*="footer" i]',
+          '[class*="navbar" i]',
+          '[class*="nav-bar" i]',
+          '[class*="topbar" i]',
+          '[class*="top-bar" i]',
+          '[class*="announcement" i]',
+          '[class*="skip-link" i]',
+          '[class*="site-nav" i]',
+          '[class*="mobile-menu" i]',
+          '[class*="mobile-drawer" i]',
+          '[class*="drawer" i]',
+          '[class*="breadcrumb" i]',
+          '.toc-box',
+          '.adsense-slot',
+          '.faq-section',
+          '.related-posts-box',
+          '.disclaimer-box',
+        ];
+        root.querySelectorAll(chromeSelectors.join(',')).forEach((el) => {
+          // Never delete the main article wrapper if someone named it article-header-wrapper containing multiple <p>
+          if (el.querySelectorAll('p').length >= 3) return;
+          el.remove();
+        });
+
+        // 5. Remove leading/trailing div/section/p blocks containing old header or footer text signatures
+        const headerSignatures = [
+          'मुख्य सामग्री पर जाएं',
+          'स्वतंत्र सूचना पोर्टल – यह सरकारी वेबसाइट नहीं है',
+          'यह सरकारी वेबसाइट नहीं है',
+          'मुख्य पृष्ठ',
+          'ई-टोकन बुकिंग',
+          'जरूरी दस्तावेज',
+        ];
+        const footerSignatures = [
+          '© 2025',
+          '© 2026',
+          '© 2027',
+          'पोर्टल के बारे में',
+          'गोपनीयता नीति',
+          'नियम एवं शर्तें',
+          'all rights reserved',
+          'evikasportal.in द्वारा संचालित',
+        ];
+
+        Array.from(root.querySelectorAll('div, section, aside, p')).forEach((block) => {
+          if (!block.isConnected) return;
+          const pCount = block.querySelectorAll('p').length;
+          if (pCount >= 2) return; // Keep real content containers
+          const txt = block.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+          if (!txt || txt.length > 420) return;
+
+          const isHeaderChrome =
+            headerSignatures.filter((sig) => txt.includes(sig.toLowerCase())).length >= 1 && txt.length < 280;
+          const isFooterChrome =
+            footerSignatures.filter((sig) => txt.includes(sig.toLowerCase())).length >= 2 ||
+            (txt.includes('©') && txt.includes('evikas'));
+
+          if (isHeaderChrome || isFooterChrome) {
+            block.remove();
+          }
+        });
+
+        // 6. Remove any duplicate <h1> inside body (since template renders its own single <h1>)
+        root.querySelectorAll('h1').forEach((h1) => h1.remove());
+
+        // 7. Run image & <a href="images/..."> fixer on cleaned body
+        return fixPostImagesHtml(root.innerHTML).trim();
+      }
+
+      // -------------------------------------------------------------------
+      // FETCH EXACT HOMEPAGE (index.html) HEADER & FOOTER CHROME
+      // -------------------------------------------------------------------
+      function getFallbackHomepageChrome() {
+        return {
+          headStyles: `
+            <style>
+              :root { --ev-green: #15803d; --ev-green-dark: #14532d; --ev-bg: #f8fafc; --ev-text: #1e293b; }
+              * { box-sizing: border-box; }
+              body { font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; margin: 0; background: var(--ev-bg); color: var(--ev-text); line-height: 1.75; }
+              .ev-site-notice { background: #fefce8; color: #854d0e; text-align: center; font-size: 0.78rem; padding: 6px 12px; border-bottom: 1px solid #fef08a; font-weight: 600; }
+              .ev-site-header { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+              .ev-header-inner { max-width: 1120px; margin: 0 auto; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+              .ev-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+              .ev-brand-badge { background: #facc15; color: #14532d; padding: 3px 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 800; }
+              .ev-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+              .ev-nav a { color: #f0fdf4; text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; transition: background 0.2s; }
+              .ev-nav a:hover { background: rgba(255,255,255,0.16); color: #fff; }
+              .ev-site-footer { background: #0f172a; color: #cbd5e1; margin-top: 48px; padding: 32px 18px 20px; font-size: 0.88rem; }
+              .ev-footer-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+              .ev-footer-title { color: #fff; font-weight: 700; font-size: 1rem; margin: 0 0 10px; }
+              .ev-footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+              .ev-footer-links a { color: #94a3b8; text-decoration: none; }
+              .ev-footer-links a:hover { color: #4ade80; }
+              .ev-footer-bottom { max-width: 1120px; margin: 22px auto 0; padding-top: 16px; border-top: 1px solid #1e293b; text-align: center; font-size: 0.8rem; color: #94a3b8; }
+            </style>`,
+          headerHtml: `
+            <div class="ev-site-notice">स्वतंत्र सूचना पोर्टल – यह मध्य प्रदेश सरकार की आधिकारिक वेबसाइट नहीं है</div>
+            <header class="ev-site-header">
+              <div class="ev-header-inner">
+                <a href="https://evikasportal.in/" class="ev-brand">
+                  <span class="ev-brand-badge">eVikas</span>
+                  <span>eVikas Portal (evikasportal.in)</span>
+                </a>
+                <nav class="ev-nav" aria-label="Primary Navigation">
+                  <a href="https://evikasportal.in/">मुख्य पृष्ठ</a>
+                  <a href="https://evikasportal.in/mp-e-token-registration-2026-online-khad-booking">ई-टोकन बुकिंग</a>
+                  <a href="https://evikasportal.in/atirikt-khad-e-token-kaise-banaye">अतिरिक्त खाद टोकन</a>
+                  <a href="https://evikasportal.in/about.html">हमारे बारे में</a>
+                  <a href="https://evikasportal.in/contact.html">संपर्क करें</a>
+                </nav>
+              </div>
+            </header>`,
+          footerHtml: `
+            <footer class="ev-site-footer">
+              <div class="ev-footer-inner">
+                <div>
+                  <h4 class="ev-footer-title">eVikas Portal (evikasportal.in)</h4>
+                  <p style="margin:0;color:#94a3b8;line-height:1.6;">मध्य प्रदेश के किसानों के लिए ई-विकास खाद टोकन, पंजीकरण एवं कृषि योजनाओं की सरल हिंदी मार्गदर्शिका।</p>
+                </div>
+                <div>
+                  <h4 class="ev-footer-title">महत्वपूर्ण लिंक</h4>
+                  <ul class="ev-footer-links">
+                    <li><a href="https://evikasportal.in/">मुख्य पृष्ठ (Home)</a></li>
+                    <li><a href="https://evikasportal.in/about.html">पोर्टल के बारे में (About Us)</a></li>
+                    <li><a href="https://evikasportal.in/contact.html">संपर्क करें (Contact Us)</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="ev-footer-title">नीतियाँ (Legal)</h4>
+                  <ul class="ev-footer-links">
+                    <li><a href="https://evikasportal.in/privacy-policy.html">गोपनीयता नीति (Privacy Policy)</a></li>
+                    <li><a href="https://evikasportal.in/disclaimer.html">अस्वीकरण (Disclaimer)</a></li>
+                    <li><a href="https://evikasportal.in/terms.html">नियम एवं शर्तें (Terms)</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="ev-footer-bottom">
+                &copy; 2026 eVikasPortal.in • सभी अधिकार सुरक्षित • यह एक स्वतंत्र सूचना पोर्टल है।
+              </div>
+            </footer>`,
+        };
+      }
+
+      async function fetchHomepageHeaderAndFooter(forceRefresh = false) {
+        if (state.homepageChromeCache && !forceRefresh) {
+          return state.homepageChromeCache;
+        }
+        try {
+          const apiUrl = `https://api.github.com/repos/${state.owner}/${state.repo}/contents/index.html?ref=${encodeURIComponent(state.branch)}&_=${Date.now()}`;
+          const res = await fetch(apiUrl, {
+            cache: 'no-store',
+            headers: {
+              Authorization: `Bearer ${state.token}`,
+              Accept: 'application/vnd.github+json',
+            },
+          });
+          if (!res.ok) throw new Error('index.html fetch failed');
+          const json = await res.json();
+          const indexHtml = base64ToUtf8(json.content);
+
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(indexHtml, 'text/html');
+
+          // Extract <style> blocks from index.html head/body so header & footer render identically
+          const stylesArr = [];
+          doc.querySelectorAll('style').forEach((st) => {
+            stylesArr.push(`<style>${st.textContent}</style>`);
+          });
+
+          // Extract top notice / header / nav from index.html
+          const headerParts = [];
+          const topNotice = doc.querySelector('.announcement, .top-bar, .topbar, .notice-bar');
+          const siteHeader = doc.querySelector('header');
+          const topNav = !siteHeader ? doc.querySelector('nav') : null;
+
+          if (topNotice && (!siteHeader || !siteHeader.contains(topNotice))) {
+            headerParts.push(topNotice.outerHTML);
+          }
+          if (siteHeader) {
+            headerParts.push(siteHeader.outerHTML);
+          } else if (topNav) {
+            headerParts.push(topNav.outerHTML);
+          }
+
+          // Extract footer from index.html
+          const siteFooter = doc.querySelector('footer');
+          const fallback = getFallbackHomepageChrome();
+
+          // Normalize relative links inside extracted header/footer to root-relative (/...) so they work on all clean URLs
+          const normalizeChromeLinks = (rawChromeHtml) => {
+            const temp = parser.parseFromString(`<div>${rawChromeHtml}</div>`, 'text/html').body.firstChild;
+            temp.querySelectorAll('a[href]').forEach((a) => {
+              const href = a.getAttribute('href') || '';
+              if (!href || href.startsWith('#') || /^(https?:|mailto:|tel:)/i.test(href)) return;
+              const cleanHref = '/' + href.replace(/^(\.\/|\/)+/, '');
+              a.setAttribute('href', cleanHref);
+            });
+            temp.querySelectorAll('img[src]').forEach((img) => {
+              const src = img.getAttribute('src') || '';
+              if (src) img.setAttribute('src', resolveAbsoluteSiteUrl(src));
+            });
+            return temp.innerHTML;
+          };
+
+          const chrome = {
+            headStyles: stylesArr.length ? stylesArr.join('\n') : fallback.headStyles,
+            headerHtml: headerParts.length ? normalizeChromeLinks(headerParts.join('\n')) : fallback.headerHtml,
+            footerHtml: siteFooter ? normalizeChromeLinks(siteFooter.outerHTML) : fallback.footerHtml,
+          };
+
+          state.homepageChromeCache = chrome;
+          return chrome;
+        } catch (e) {
+          const fallback = getFallbackHomepageChrome();
+          state.homepageChromeCache = fallback;
+          return fallback;
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // WEB CRYPTO API VAULT (PBKDF2 + AES-256-GCM) & REMOTE GITHUB LOADER
+      // -------------------------------------------------------------------
+      async function deriveAesKey(password, saltBytes) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations: 120000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      async function encryptVaultPayload(username, password, token) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveAesKey(password, salt);
+        const enc = new TextEncoder();
+        const ciphertext = await crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv },
+          key,
+          enc.encode(JSON.stringify({ username, token }))
+        );
+        return {
+          version: '4.5',
+          username,
+          salt: btoa(String.fromCharCode(...salt)),
+          iv: btoa(String.fromCharCode(...iv)),
+          ciphertext: btoa(String.fromCharCode(...new Uint8Array(ciphertext))),
+          updatedAt: new Date().toISOString(),
+        };
+      }
+
+      async function decryptVaultPayload(vaultObj, password) {
+        const salt = Uint8Array.from(atob(vaultObj.salt), (c) => c.charCodeAt(0));
+        const iv = Uint8Array.from(atob(vaultObj.iv), (c) => c.charCodeAt(0));
+        const ciphertext = Uint8Array.from(atob(vaultObj.ciphertext), (c) => c.charCodeAt(0));
+        const key = await deriveAesKey(password, salt);
+        const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+        return JSON.parse(new TextDecoder().decode(decrypted));
+      }
+
+      async function loadVaultOnStartup() {
+        const badge = document.getElementById('vaultStatusBadge');
+        try {
+          const localVault = localStorage.getItem('evikas_vault_json');
+          if (localVault) {
+            state.vaultData = JSON.parse(localVault);
+          }
+
+          let fetchedVault = null;
+          try {
+            const apiRes = await fetch(
+              `https://api.github.com/repos/${state.owner}/${state.repo}/contents/admin/vault.json?ref=${encodeURIComponent(state.branch)}&_=${Date.now()}`,
+              { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } }
+            );
+            if (apiRes.ok) {
+              const apiJson = await apiRes.json();
+              if (apiJson.content) {
+                fetchedVault = JSON.parse(base64ToUtf8(apiJson.content));
+              }
+            }
+          } catch (e) {}
+
+          if (!fetchedVault) {
+            try {
+              const rawRes = await fetch(
+                `https://raw.githubusercontent.com/${state.owner}/${state.repo}/${state.branch}/admin/vault.json?_=${Date.now()}`,
+                { cache: 'no-store' }
+              );
+              if (rawRes.ok) {
+                fetchedVault = await rawRes.json();
+              }
+            } catch (e) {}
+          }
+
+          if (fetchedVault && fetchedVault.ciphertext) {
+            state.vaultData = fetchedVault;
+            localStorage.setItem('evikas_vault_json', JSON.stringify(fetchedVault));
+          }
+
+          if (state.vaultData && state.vaultData.username) {
+            badge.textContent = `GitHub Vault Ready (${state.vaultData.username})`;
+            badge.className = 'text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            document.getElementById('loginUsername').value = state.vaultData.username;
+          } else {
+            badge.textContent = 'First-Time Setup Needed';
+            badge.className = 'text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+          }
+        } catch (e) {
+          badge.textContent = state.vaultData ? `Vault Ready (${state.vaultData.username})` : 'Setup Ready';
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // GITHUB REST API WITH CACHE-BUSTED SHA RESOLUTION & RETRY
+      // -------------------------------------------------------------------
+      async function getLatestGitHubFileSha({ token, owner, repo, path, apiUrl, branch, forceTreeLookup = false }) {
+        if (forceTreeLookup && owner && repo && path) {
+          const treeRes = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1&_=${Date.now()}`,
+            {
+              cache: 'no-store',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+              },
+            }
+          );
+          if (treeRes.ok) {
+            const treeData = await treeRes.json();
+            const match = (treeData.tree || []).find((item) => item.path === path);
+            if (match && match.sha) return match.sha;
+          }
+        }
+
+        const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&_=${Date.now()}`, {
+          cache: 'no-store',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+          },
+        });
+        if (!checkRes.ok) return null;
+        const existingJson = await checkRes.json();
+        return existingJson.sha || null;
+      }
+
+      async function pushFileToGitHubRepo({ token, owner, repo, branch, path, contentStr, commitMessage, isBase64Already = false }) {
+        const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`;
+        const encodedContent = isBase64Already ? contentStr : utf8ToBase64(contentStr);
+
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          const existingSha = await getLatestGitHubFileSha({
+            token,
+            owner,
+            repo,
+            path,
+            apiUrl,
+            branch,
+            forceTreeLookup: attempt > 1,
+          });
+
+          const bodyPayload = {
+            message: commitMessage,
+            content: encodedContent,
+            branch,
+          };
+          if (existingSha) {
+            bodyPayload.sha = existingSha;
+          }
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            cache: 'no-store',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(bodyPayload),
+          });
+
+          if (putRes.ok) {
+            return await putRes.json();
+          }
+
+          const errJson = await putRes.json().catch(() => ({}));
+          const msg = errJson.message || `HTTP ${putRes.status}`;
+          if (attempt < 3 && (msg.includes('does not match') || putRes.status === 409 || putRes.status === 422)) {
+            await new Promise((r) => setTimeout(r, 450 * attempt));
+            continue;
+          }
+          throw new Error(msg);
+        }
+      }
+
+      async function deleteFileFromGitHubRepo(path, commitMessage) {
+        const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+        const apiUrl = `https://api.github.com/repos/${state.owner}/${state.repo}/contents/${encodedPath}`;
+        const sha = await getLatestGitHubFileSha({
+          token: state.token,
+          owner: state.owner,
+          repo: state.repo,
+          path,
+          apiUrl,
+          branch: state.branch,
+          forceTreeLookup: true,
+        });
+        if (!sha) return;
+        const res = await fetch(apiUrl, {
+          method: 'DELETE',
+          cache: 'no-store',
+          headers: {
+            Authorization: `Bearer ${state.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: commitMessage,
+            sha,
+            branch: state.branch,
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || `Failed to delete ${path}`);
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // LOGIN & SETUP HANDLERS
+      // -------------------------------------------------------------------
+      document.getElementById('tabLoginBtn').addEventListener('click', () => {
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('setupForm').classList.add('hidden');
+        document.getElementById('tabLoginBtn').className = 'py-3 text-center border-b-2 border-wpBlue text-wpBlue bg-white transition';
+        document.getElementById('tabSetupBtn').className = 'py-3 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+      });
+
+      document.getElementById('tabSetupBtn').addEventListener('click', () => {
+        document.getElementById('setupForm').classList.remove('hidden');
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('tabSetupBtn').className = 'py-3 text-center border-b-2 border-wpBlue text-wpBlue bg-white transition';
+        document.getElementById('tabLoginBtn').className = 'py-3 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('loginErrorBox');
+        errBox.classList.add('hidden');
+        const user = document.getElementById('loginUsername').value.trim();
+        const pass = document.getElementById('loginPassword').value;
+        const runAutoSetup = document.getElementById('autoSetupOnLoginCheck').checked;
+
+        if (!state.vaultData) {
+          errBox.textContent = 'Encrypted vault not found yet. Switch to "First-Time Setup / Token Reset" tab to set up your login.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          const decrypted = await decryptVaultPayload(state.vaultData, pass);
+          if (decrypted.username.toLowerCase() !== user.toLowerCase()) {
+            throw new Error('Username does not match encrypted vault.');
+          }
+          state.username = decrypted.username;
+          state.token = decrypted.token;
+          enterAdminDashboard(runAutoSetup);
+        } catch (err) {
+          errBox.textContent = 'Invalid Username or Password. Please try again.';
+          errBox.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('setupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusBox = document.getElementById('setupStatusBox');
+        const btn = document.getElementById('setupSubmitBtn');
+        statusBox.classList.remove('hidden');
+        statusBox.innerHTML = '<div>&gt; Encrypting token with AES-256-GCM...</div>';
+        btn.disabled = true;
+
+        try {
+          const username = document.getElementById('setupUsername').value.trim() || 'ADMIN';
+          const password = document.getElementById('setupPassword').value;
+          const token = document.getElementById('setupToken').value.trim();
+
+          const repoRes = await fetch(`https://api.github.com/repos/${state.owner}/${state.repo}?_=${Date.now()}`, {
+            cache: 'no-store',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: 'application/vnd.github+json',
+            },
+          });
+          if (!repoRes.ok) {
+            throw new Error('Invalid GitHub Token or repository access denied.');
+          }
+          const repoJson = await repoRes.json();
+          if (repoJson.default_branch) {
+            state.branch = repoJson.default_branch;
+            localStorage.setItem('evikas_branch', state.branch);
+          }
+
+          const vaultObj = await encryptVaultPayload(username, password, token);
+          localStorage.setItem('evikas_vault_json', JSON.stringify(vaultObj));
+          state.vaultData = vaultObj;
+
+          statusBox.innerHTML += '<div>&gt; Saving admin/vault.json to GitHub...</div>';
+          await pushFileToGitHubRepo({
+            token,
+            owner: state.owner,
+            repo: state.repo,
+            branch: state.branch,
+            path: 'admin/vault.json',
+            contentStr: JSON.stringify(vaultObj, null, 2),
+            commitMessage: 'chore(admin): update encrypted login vault v4.5',
+          });
+
+          statusBox.innerHTML += '<div class="text-emerald-400">✓ Vault saved! Starting Complete Auto-Setup...</div>';
+          state.username = username;
+          state.token = token;
+          setTimeout(() => enterAdminDashboard(true), 500);
+        } catch (err) {
+          statusBox.innerHTML += `<div class="text-rose-400">✕ Error: ${escapeHtml(err.message)}</div>`;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      async function enterAdminDashboard(runAutoSetup = false) {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('adminApp').classList.remove('hidden');
+        document.getElementById('topUserDisplay').textContent = state.username;
+        document.getElementById('settingsOwner').value = state.owner;
+        document.getElementById('settingsRepo').value = state.repo;
+        document.getElementById('settingsBranch').value = state.branch;
+        document.getElementById('settingsAdsensePubId').value = state.adsensePubId;
+        document.getElementById('settingsAdsenseSlotId').value = state.adsenseSlotId;
+        switchView('allPosts');
+
+        await fetchHomepageHeaderAndFooter(true);
+
+        if (runAutoSetup) {
+          runCompleteAutoSetupPipeline();
+        } else {
+          fetchPostsFromGitHub();
+        }
+      }
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        state.token = '';
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('adminApp').classList.add('hidden');
+        document.getElementById('loginScreen').classList.remove('hidden');
+        showToast('Logged out safely.', 'info');
+      });
+
+      // -------------------------------------------------------------------
+      // NAVIGATION VIEW SWITCHING
+      // -------------------------------------------------------------------
+      function switchView(viewName) {
+        ['viewAllPosts', 'viewEditor', 'viewDeployAdmin', 'viewSettings'].forEach((id) => {
+          document.getElementById(id).classList.add('hidden');
+        });
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.classList.remove('bg-wpBlue', 'text-white');
+          btn.classList.add('text-slate-300');
+        });
+
+        if (viewName === 'allPosts') {
+          document.getElementById('viewAllPosts').classList.remove('hidden');
+          document.getElementById('navAllPosts').classList.add('bg-wpBlue', 'text-white');
+        } else if (viewName === 'editor') {
+          document.getElementById('viewEditor').classList.remove('hidden');
+          document.getElementById('navAddNew').classList.add('bg-wpBlue', 'text-white');
+        } else if (viewName === 'deploy') {
+          document.getElementById('viewDeployAdmin').classList.remove('hidden');
+          document.getElementById('navDeployAdmin').classList.add('bg-wpBlue', 'text-white');
+        } else if (viewName === 'settings') {
+          document.getElementById('viewSettings').classList.remove('hidden');
+          document.getElementById('navSettings').classList.add('bg-wpBlue', 'text-white');
+        }
+      }
+
+      document.getElementById('navAllPosts').addEventListener('click', () => switchView('allPosts'));
+      document.getElementById('navAddNew').addEventListener('click', () => openNewPostEditor());
+      document.getElementById('topNewPostBtn').addEventListener('click', () => openNewPostEditor());
+      document.getElementById('viewAddNewBtn').addEventListener('click', () => openNewPostEditor());
+      document.getElementById('backToPostsBtn').addEventListener('click', () => switchView('allPosts'));
+      document.getElementById('navDeployAdmin').addEventListener('click', () => switchView('deploy'));
+      document.getElementById('navSettings').addEventListener('click', () => switchView('settings'));
+
+      // -------------------------------------------------------------------
+      // 1-CLICK COMPLETE 4-STEP AUTO-SETUP PIPELINE (v4.5)
+      // -------------------------------------------------------------------
+      function setPipelineStepUi(stepNum, stateType, statusText) {
+        const box = document.getElementById(`pipeStep${stepNum}`);
+        const label = document.getElementById(`pipeStep${stepNum}Status`);
+        label.textContent = statusText;
+        if (stateType === 'running') {
+          box.className = 'p-3 rounded-xl bg-sky-950/60 border border-sky-500/50';
+          label.className = 'text-[11px] text-sky-300 font-semibold mt-0.5';
+        } else if (stateType === 'done') {
+          box.className = 'p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/50';
+          label.className = 'text-[11px] text-emerald-300 font-semibold mt-0.5';
+        } else if (stateType === 'error') {
+          box.className = 'p-3 rounded-xl bg-rose-950/60 border border-rose-500/50';
+          label.className = 'text-[11px] text-rose-300 font-semibold mt-0.5';
+        } else {
+          box.className = 'p-3 rounded-xl bg-slate-900 border border-slate-800';
+          label.className = 'text-[11px] text-slate-500 mt-0.5';
+        }
+      }
+
+      function appendPipelineLog(msg, isError = false) {
+        const consoleEl = document.getElementById('pipelineConsoleLog');
+        const deployBox = document.getElementById('deployViewProgressBox');
+        const line = document.createElement('div');
+        line.className = isError ? 'text-rose-400' : 'text-emerald-300';
+        line.textContent = `> ${msg}`;
+        consoleEl.appendChild(line);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+
+        if (deployBox) {
+          const dLine = line.cloneNode(true);
+          deployBox.appendChild(dLine);
+        }
+      }
+
+      document.getElementById('closePipelineCardBtn').addEventListener('click', () => {
+        document.getElementById('autoSetupPipelineCard').classList.add('hidden');
+      });
+
+      async function runCompleteAutoSetupPipeline() {
+        if (state.isPipelineRunning) return;
+        state.isPipelineRunning = true;
+
+        const card = document.getElementById('autoSetupPipelineCard');
+        const consoleEl = document.getElementById('pipelineConsoleLog');
+        const deployBox = document.getElementById('deployViewProgressBox');
+        card.classList.remove('hidden');
+        consoleEl.innerHTML = '';
+        if (deployBox) deployBox.innerHTML = '';
+
+        [1, 2, 3, 4].forEach((n) => setPipelineStepUi(n, 'waiting', 'Waiting...'));
+
+        try {
+          // STEP 1: Deploy v4.5 admin/index.html & admin/vault.json
+          setPipelineStepUi(1, 'running', 'Deploying v4.5 admin/index.html...');
+          appendPipelineLog('Step 1: Pushing latest v4.5 admin/index.html to GitHub...');
+          await pushFileToGitHubRepo({
+            token: state.token,
+            owner: state.owner,
+            repo: state.repo,
+            branch: state.branch,
+            path: 'admin/index.html',
+            contentStr: PRISTINE_ADMIN_HTML,
+            commitMessage: 'feat(admin): deploy v4.5 with Deep Old Header/Footer Removal',
+          });
+          if (state.vaultData) {
+            await pushFileToGitHubRepo({
+              token: state.token,
+              owner: state.owner,
+              repo: state.repo,
+              branch: state.branch,
+              path: 'admin/vault.json',
+              contentStr: JSON.stringify(state.vaultData, null, 2),
+              commitMessage: 'chore(admin): sync encrypted vault v4.5',
+            });
+          }
+          setPipelineStepUi(1, 'done', 'v4.5 Admin Deployed ✓');
+          appendPipelineLog('Step 1 Complete: admin/index.html updated to v4.5.');
+
+          // STEP 2: Fetch fresh Homepage Header/Footer & scan non-legal pages
+          setPipelineStepUi(2, 'running', 'Stripping old headers/footers...');
+          appendPipelineLog('Step 2: Fetching index.html header/footer & scanning all non-legal posts...');
+          const chrome = await fetchHomepageHeaderAndFooter(true);
+          await fetchPostsFromGitHub(true);
+
+          const replacements = [];
+          let convertedCount = 0;
+          for (const post of [...state.posts]) {
+            const cleanPath = `${post.slug}.html`;
+            // Deeply strip old headers/footers and fix all <a href="images/..."> & relative images
+            const cleanedBody = stripOldHeaderAndFooter(post.bodyHtml);
+            post.bodyHtml = cleanedBody;
+
+            const fullHtml = buildCleanRootPostHtml({
+              title: post.title,
+              slug: post.slug,
+              seoTitle: post.seoTitle || post.title,
+              metaDesc: post.metaDesc || post.title,
+              focusKeyphrase: post.focusKeyphrase,
+              keywords: post.keywords,
+              category: post.category,
+              author: post.author,
+              date: post.date,
+              featuredImage: resolveAbsoluteSiteUrl(post.featuredImage),
+              featuredImageAlt: post.featuredImageAlt || post.title,
+              bodyHtml: cleanedBody,
+              faqs: post.faqs || [],
+              includeToc: true,
+              includeAdsense: true,
+              includeRelated: true,
+              includeDisclaimer: true,
+              chrome,
+            });
+
+            await pushFileToGitHubRepo({
+              token: state.token,
+              owner: state.owner,
+              repo: state.repo,
+              branch: state.branch,
+              path: cleanPath,
+              contentStr: fullHtml,
+              commitMessage: `feat(seo): strip old header/footer & apply homepage layout /${post.slug}`,
+            });
+
+            if (post.path !== cleanPath) {
+              await deleteFileFromGitHubRepo(post.path, `chore(seo): migrate ${post.path} to clean root URL`);
+              replacements.push({ oldSlug: post.slug, newSlug: post.slug });
+              post.path = cleanPath;
+              post.isLegacySubfolder = false;
+            }
+            convertedCount++;
+            appendPipelineLog(`Cleaned old header/footer & synced homepage layout: /${post.slug}`);
+          }
+          renderPostsTable();
+          setPipelineStepUi(2, 'done', `${convertedCount} Posts Cleaned ✓`);
+          appendPipelineLog(`Step 2 Complete: ${convertedCount} posts cleaned of duplicate headers/footers.`);
+
+          // STEP 3: Update index.html links & inject Latest Posts auto-feed
+          setPipelineStepUi(3, 'running', 'Updating index.html links & feed...');
+          appendPipelineLog('Step 3: Updating homepage (index.html) links & injecting posts.json auto-feed...');
+          const hpResult = await updateHomepageLinksAndFeedInGitHub(replacements, true);
+          setPipelineStepUi(3, 'done', hpResult ? 'Homepage Updated ✓' : 'Homepage Clean ✓');
+          appendPipelineLog('Step 3 Complete: index.html links & Latest Posts feed verified.');
+
+          // STEP 4: Sync posts.json, sitemap.xml & robots.txt
+          setPipelineStepUi(4, 'running', 'Syncing sitemap & posts.json...');
+          appendPipelineLog('Step 4: Generating posts.json, sitemap.xml, and robots.txt...');
+          await syncSitemapRobotsAndFeed();
+          setPipelineStepUi(4, 'done', 'SEO & Feed Synced ✓');
+          appendPipelineLog('Step 4 Complete: All tasks finished! Open https://evikasportal.in/admin/?v=4.5');
+          showToast('Complete Auto-Setup (v4.5) finished! No duplicate headers/footers.', 'success');
+        } catch (err) {
+          appendPipelineLog(`Pipeline Error: ${err.message}`, true);
+          showToast(`Auto-Setup error: ${err.message}`, 'error');
+        } finally {
+          state.isPipelineRunning = false;
+        }
+      }
+
+      document.getElementById('topAutoSetupBtn').addEventListener('click', runCompleteAutoSetupPipeline);
+      document.getElementById('runCompleteAutoSetupBtn').addEventListener('click', runCompleteAutoSetupPipeline);
+      document.getElementById('deployFullPipelineBtn').addEventListener('click', runCompleteAutoSetupPipeline);
+
+      // Dedicated "Sync Home Header & Footer" Batch Button in All Posts
+      document.getElementById('syncHomeHeaderFooterBtn').addEventListener('click', async () => {
+        const confirmed = await showConfirmDialog({
+          title: 'Sync Homepage Header & Footer Across All Posts?',
+          message:
+            'Fetches your latest index.html Header & Footer, removes any old/duplicate header or footer code from every post, fixes relative image links, and updates all live post pages.',
+          okLabel: 'Yes, Sync All Posts',
+        });
+        if (!confirmed) return;
+
+        showToast('Fetching latest index.html header/footer & cleaning all posts...', 'info');
+        const chrome = await fetchHomepageHeaderAndFooter(true);
+        let updated = 0;
+
+        for (const post of state.posts) {
+          const cleanedBody = stripOldHeaderAndFooter(post.bodyHtml);
+          post.bodyHtml = cleanedBody;
+          const cleanPath = `${post.slug}.html`;
+          const fullHtml = buildCleanRootPostHtml({
+            title: post.title,
+            slug: post.slug,
+            seoTitle: post.seoTitle || post.title,
+            metaDesc: post.metaDesc || post.title,
+            focusKeyphrase: post.focusKeyphrase,
+            keywords: post.keywords,
+            category: post.category,
+            author: post.author,
+            date: post.date,
+            featuredImage: resolveAbsoluteSiteUrl(post.featuredImage),
+            featuredImageAlt: post.featuredImageAlt || post.title,
+            bodyHtml: cleanedBody,
+            faqs: post.faqs || [],
+            includeToc: true,
+            includeAdsense: true,
+            includeRelated: true,
+            includeDisclaimer: true,
+            chrome,
+          });
+          await pushFileToGitHubRepo({
+            token: state.token,
+            owner: state.owner,
+            repo: state.repo,
+            branch: state.branch,
+            path: cleanPath,
+            contentStr: fullHtml,
+            commitMessage: `chore(layout): sync homepage header/footer on /${post.slug}`,
+          });
+          updated++;
+        }
+        showToast(`Synced Homepage Header & Footer across ${updated} posts!`, 'success');
+      });
+
+      // -------------------------------------------------------------------
+      // FETCH, PARSE & RENDER POSTS FROM GITHUB REPOSITORY
+      // -------------------------------------------------------------------
+      function parseHtmlDocumentToPost(htmlText, path) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlText, 'text/html');
+        const slug = slugify(path.split('/').pop());
+
+        const h1 = doc.querySelector('article h1, main h1, h1');
+        const titleTag = doc.querySelector('title');
+        const title =
+          (h1 ? h1.textContent.trim() : '') ||
+          (titleTag ? titleTag.textContent.split('|')[0].split('–')[0].split('-')[0].trim() : slug);
+
+        const metaDesc = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+        const metaKeywordsRaw = doc.querySelector('meta[name="keywords"]')?.getAttribute('content') || '';
+        const keywords = metaKeywordsRaw
+          ? metaKeywordsRaw.split(',').map((k) => k.trim()).filter(Boolean)
+          : [slug.replace(/-/g, ' ')];
+
+        const ogImage = doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '';
+        const categoryMeta = doc.querySelector('meta[name="article:section"]')?.getAttribute('content') || 'MP E-Token';
+        const authorMeta = doc.querySelector('meta[name="author"]')?.getAttribute('content') || 'er ashish kumre';
+        const dateMeta = doc.querySelector('meta[name="article:published_time"]')?.getAttribute('content') || new Date().toISOString().slice(0, 10);
+
+        const articleBodyEl = doc.querySelector('#articleMainBody, article .article-content, article, main');
+        const rawExtractedHtml = articleBodyEl
+          ? articleBodyEl.innerHTML
+          : doc.body
+            ? doc.body.innerHTML
+            : htmlText;
+
+        // Deeply strip all old headers, footers, navbars, skip-links, styles, scripts & fix image paths
+        const cleanedBodyHtml = stripOldHeaderAndFooter(rawExtractedHtml);
+
+        const faqs = [];
+        doc.querySelectorAll('script[type="application/ld+json"]').forEach((sc) => {
+          try {
+            const json = JSON.parse(sc.textContent);
+            if (json['@type'] === 'FAQPage' && Array.isArray(json.mainEntity)) {
+              json.mainEntity.forEach((item) => {
+                if (item.name && item.acceptedAnswer?.text) {
+                  faqs.push({ q: item.name, a: item.acceptedAnswer.text });
+                }
+              });
+            }
+          } catch (e) {}
+        });
+
+        return {
+          slug,
+          path,
+          title,
+          seoTitle: titleTag ? titleTag.textContent.trim() : title,
+          metaDesc,
+          focusKeyphrase: keywords[0] || slug.replace(/-/g, ' '),
+          keywords,
+          category: categoryMeta,
+          author: authorMeta,
+          date: dateMeta.slice(0, 10),
+          featuredImage: resolveAbsoluteSiteUrl(ogImage) || 'https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal+Guide',
+          featuredImageAlt: title,
+          bodyHtml: cleanedBodyHtml,
+          faqs,
+          isLegacySubfolder: path.startsWith('posts/'),
+        };
+      }
+
+      async function fetchPostsFromGitHub(silent = false) {
+        const tbody = document.getElementById('postsTableBody');
+        if (!silent) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-500">Scanning repository pages &amp; posts...</td></tr>';
+        }
+
+        try {
+          const treeRes = await fetch(
+            `https://api.github.com/repos/${state.owner}/${state.repo}/git/trees/${encodeURIComponent(state.branch)}?recursive=1&_=${Date.now()}`,
+            {
+              cache: 'no-store',
+              headers: {
+                Authorization: `Bearer ${state.token}`,
+                Accept: 'application/vnd.github+json',
+              },
+            }
+          );
+          if (!treeRes.ok) throw new Error('Could not read repository tree.');
+          const treeJson = await treeRes.json();
+
+          const candidateFiles = (treeJson.tree || []).filter((item) => {
+            if (item.type !== 'blob') return false;
+            const lower = item.path.toLowerCase();
+            if (!lower.endsWith('.html')) return false;
+            if (isProtectedLegalOrSystemFile(lower)) return false;
+            return !lower.includes('/') || lower.startsWith('posts/');
+          });
+
+          const loadedPosts = [];
+          for (const file of candidateFiles) {
+            try {
+              const fileRes = await fetch(
+                `https://api.github.com/repos/${state.owner}/${state.repo}/contents/${file.path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(state.branch)}&_=${Date.now()}`,
+                {
+                  cache: 'no-store',
+                  headers: {
+                    Authorization: `Bearer ${state.token}`,
+                    Accept: 'application/vnd.github+json',
+                  },
+                }
+              );
+              if (fileRes.ok) {
+                const fileData = await fileRes.json();
+                const htmlText = base64ToUtf8(fileData.content);
+                loadedPosts.push(parseHtmlDocumentToPost(htmlText, file.path));
+              }
+            } catch (e) {}
+          }
+
+          state.posts = loadedPosts;
+          renderPostsTable();
+        } catch (err) {
+          if (!silent) showToast(`Sync notice: ${err.message}`, 'error');
+          renderPostsTable();
+        }
+      }
+
+      function renderPostsTable() {
+        const query = (document.getElementById('postsSearchInput').value || '').toLowerCase().trim();
+        const filtered = state.posts.filter(
+          (p) =>
+            p.title.toLowerCase().includes(query) ||
+            p.slug.toLowerCase().includes(query) ||
+            p.focusKeyphrase.toLowerCase().includes(query)
+        );
+
+        document.getElementById('postsCountBadge').textContent = state.posts.length;
+        document.getElementById('allFilterCount').textContent = state.posts.length;
+
+        const tbody = document.getElementById('postsTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">No posts found. Click <strong>Run Complete Auto-Setup Now</strong> or <strong>+ Add New Post</strong>.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map(
+            (post) => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-slate-900 text-xs sm:text-sm">${escapeHtml(post.title)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">By ${escapeHtml(post.author)} • ${escapeHtml(post.date)}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                ${escapeHtml(post.focusKeyphrase)}
+              </span>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-wpBlue border border-sky-200">
+                ${escapeHtml(post.category)}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-[11px]">
+              <div class="text-slate-800 font-semibold">/${escapeHtml(post.slug)}</div>
+              ${post.isLegacySubfolder ? '<span class="text-amber-600 text-[10px]">Legacy posts/ path</span>' : '<span class="text-emerald-600 text-[10px]">Clean Root URL</span>'}
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+              <button type="button" data-edit-slug="${escapeHtml(post.slug)}" class="edit-post-btn px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-wpBlue text-wpBlue hover:text-white font-bold transition">Edit</button>
+              <a href="https://evikasportal.in/${escapeHtml(post.slug)}" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">View Live</a>
+              <button type="button" data-delete-path="${escapeHtml(post.path)}" class="delete-post-btn p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition" title="Delete Post">
+                <i data-lucide="trash-2" class="w-4 h-4 inline"></i>
+              </button>
+            </td>
+          </tr>
+        `
+          )
+          .join('');
+
+        if (window.lucide) lucide.createIcons();
+
+        tbody.querySelectorAll('.edit-post-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const post = state.posts.find((p) => p.slug === btn.dataset.editSlug);
+            if (post) openEditPostEditor(post);
+          });
+        });
+
+        tbody.querySelectorAll('.delete-post-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const path = btn.dataset.deletePath;
+            const confirmed = await showConfirmDialog({
+              title: 'Delete Post from GitHub?',
+              message: `This will permanently delete "${path}" from your repository and update sitemap.xml & posts.json.`,
+              okLabel: 'Yes, Delete Post',
+            });
+            if (!confirmed) return;
+            try {
+              await deleteFileFromGitHubRepo(path, `chore(post): delete ${path}`);
+              state.posts = state.posts.filter((p) => p.path !== path);
+              renderPostsTable();
+              await syncSitemapRobotsAndFeed();
+              showToast('Post deleted & sitemap updated!', 'success');
+            } catch (err) {
+              showToast(`Delete failed: ${err.message}`, 'error');
+            }
+          });
+        });
+      }
+
+      document.getElementById('postsSearchInput').addEventListener('input', renderPostsTable);
+      document.getElementById('refreshPostsBtn').addEventListener('click', () => fetchPostsFromGitHub(false));
+
+      // -------------------------------------------------------------------
+      // IMPORT EXISTING URL DRAWER & CONVERT PAGES
+      // -------------------------------------------------------------------
+      document.getElementById('toggleImportDrawerBtn').addEventListener('click', () => {
+        document.getElementById('importUrlDrawer').classList.toggle('hidden');
+      });
+      document.getElementById('closeImportUrlDrawerBtn').addEventListener('click', () => {
+        document.getElementById('importUrlDrawer').classList.add('hidden');
+      });
+
+      document.getElementById('importUrlSubmitBtn').addEventListener('click', async () => {
+        const rawUrl = document.getElementById('importPageUrlInput').value.trim();
+        if (!rawUrl) return;
+        const cleanSlug = slugify(rawUrl.split('/').pop());
+        const possiblePaths = [`${cleanSlug}.html`, `posts/${cleanSlug}.html`];
+
+        for (const path of possiblePaths) {
+          try {
+            const res = await fetch(
+              `https://api.github.com/repos/${state.owner}/${state.repo}/contents/${encodeURIComponent(path)}?ref=${encodeURIComponent(state.branch)}&_=${Date.now()}`,
+              {
+                cache: 'no-store',
+                headers: {
+                  Authorization: `Bearer ${state.token}`,
+                  Accept: 'application/vnd.github+json',
+                },
+              }
+            );
+            if (res.ok) {
+              const json = await res.json();
+              const parsed = parseHtmlDocumentToPost(base64ToUtf8(json.content), path);
+              openEditPostEditor(parsed);
+              showToast(`Imported "${parsed.title}" (old header/footer removed & images fixed)!`, 'success');
+              return;
+            }
+          } catch (e) {}
+        }
+        showToast(`Could not find ${cleanSlug}.html in repository.`, 'error');
+      });
+
+      async function updateHomepageLinksAndFeedInGitHub(urlReplacements = [], injectFeedWidget = true) {
+        try {
+          const apiUrl = `https://api.github.com/repos/${state.owner}/${state.repo}/contents/index.html`;
+          const res = await fetch(`${apiUrl}?ref=${encodeURIComponent(state.branch)}&_=${Date.now()}`, {
+            cache: 'no-store',
+            headers: {
+              Authorization: `Bearer ${state.token}`,
+              Accept: 'application/vnd.github+json',
+            },
+          });
+          if (!res.ok) return false;
+          const json = await res.json();
+          let indexHtml = base64ToUtf8(json.content);
+          const originalHtml = indexHtml;
+
+          for (const { oldSlug, newSlug } of urlReplacements) {
+            if (!oldSlug || !newSlug) continue;
+            indexHtml = indexHtml.replace(new RegExp(`https://evikasportal\\.in/posts/${oldSlug}(\\.html)?`, 'gi'), `https://evikasportal.in/${newSlug}`);
+            indexHtml = indexHtml.replace(new RegExp(`https://evikasportal\\.in/${oldSlug}\\.html`, 'gi'), `https://evikasportal.in/${newSlug}`);
+            indexHtml = indexHtml.replace(new RegExp(`(["'])/?posts/${oldSlug}(\\.html)?(["'])`, 'gi'), `$1/${newSlug}$3`);
+            indexHtml = indexHtml.replace(new RegExp(`(["'])/?${oldSlug}\\.html(["'])`, 'gi'), `$1/${newSlug}$2`);
+          }
+
+          state.posts.forEach((p) => {
+            const s = p.slug;
+            if (isProtectedLegalOrSystemFile(`${s}.html`)) return;
+            indexHtml = indexHtml.replace(new RegExp(`https://evikasportal\\.in/posts/${s}(\\.html)?`, 'gi'), `https://evikasportal.in/${s}`);
+            indexHtml = indexHtml.replace(new RegExp(`https://evikasportal\\.in/${s}\\.html`, 'gi'), `https://evikasportal.in/${s}`);
+            indexHtml = indexHtml.replace(new RegExp(`(["'])/?posts/${s}(\\.html)?(["'])`, 'gi'), `$1/${s}$3`);
+            indexHtml = indexHtml.replace(new RegExp(`(["'])/?${s}\\.html(["'])`, 'gi'), `$1/${s}$2`);
+          });
+
+          if (injectFeedWidget && !indexHtml.includes('id="evikas-auto-posts-feed"')) {
+            const feedWidgetBlock = `
+<!-- eVikas Auto-Synced Latest Posts Feed -->
+<section id="evikas-auto-posts-feed" style="max-width:1100px;margin:32px auto;padding:20px;font-family:'Noto Sans Devanagari',system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:2px solid #dcfce7;padding-bottom:8px;">
+    <h2 style="margin:0;font-size:1.35rem;color:#14532d;">ताज़ा किसान गाइड एवं ई-टोकन अपडेट (Latest Posts)</h2>
+    <span style="font-size:0.8rem;color:#15803d;font-weight:700;">eVikasPortal.in</span>
+  </div>
+  <div id="evikas-posts-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;"></div>
+</section>
+<script>
+  (function() {
+    fetch('/posts.json?_=' + Date.now())
+      .then(function(r) { return r.ok ? r.json() : []; })
+      .then(function(posts) {
+        var grid = document.getElementById('evikas-posts-grid');
+        if (!grid || !Array.isArray(posts) || !posts.length) return;
+        grid.innerHTML = posts.slice(0, 12).map(function(p) {
+          var img = p.image ? '<img src="' + p.image + '" alt="' + (p.title || '') + '" loading="lazy" style="width:100%;height:165px;object-fit:cover;border-radius:10px 10px 0 0;" />' : '';
+          return '<article style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.05);display:flex;flex-direction:column;">' +
+            img +
+            '<div style="padding:14px;flex:1;display:flex;flex-direction:column;">' +
+              '<span style="font-size:0.75rem;font-weight:700;color:#15803d;margin-bottom:4px;">' + (p.category || 'MP E-Token') + ' • ' + (p.date || '') + '</span>' +
+              '<h3 style="margin:0 0 8px;font-size:1.05rem;line-height:1.4;"><a href="/' + p.slug + '" style="color:#0f172a;text-decoration:none;">' + p.title + '</a></h3>' +
+              '<p style="margin:0 0 12px;font-size:0.85rem;color:#475569;line-height:1.5;flex:1;">' + (p.excerpt || '') + '</p>' +
+              '<a href="/' + p.slug + '" style="display:inline-block;font-size:0.85rem;font-weight:700;color:#1d4ed8;text-decoration:none;">पूरा पढ़ें →</a>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }).catch(function() {});
+  })();
+<\/script>
+`;
+            if (indexHtml.includes('</main>')) {
+              indexHtml = indexHtml.replace('</main>', `${feedWidgetBlock}\n</main>`);
+            } else if (indexHtml.includes('</body>')) {
+              indexHtml = indexHtml.replace('</body>', `${feedWidgetBlock}\n</body>`);
+            }
+          }
+
+          if (indexHtml !== originalHtml) {
+            await pushFileToGitHubRepo({
+              token: state.token,
+              owner: state.owner,
+              repo: state.repo,
+              branch: state.branch,
+              path: 'index.html',
+              contentStr: indexHtml,
+              commitMessage: 'chore(homepage): update clean post links & inject Latest Posts auto-feed',
+            });
+            return true;
+          }
+          return false;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      document.getElementById('convertAllPagesBtn').addEventListener('click', async () => {
+        const confirmed = await showConfirmDialog({
+          title: 'Convert All Non-Legal Pages to Clean-URL Posts?',
+          message:
+            'Keeps index.html and all legal pages (About, Privacy Policy, Disclaimer, Terms, Contact) untouched, removes old headers/footers from all other pages, fixes image paths, converts them to clean root URLs (https://evikasportal.in/[slug]), and syncs homepage + sitemap.xml.',
+          okLabel: 'Yes, Convert All',
+        });
+        if (!confirmed) return;
+        await runCompleteAutoSetupPipeline();
+      });
+
+      // -------------------------------------------------------------------
+      // VISUAL + HTML DUAL EDITOR, TOOLBAR, KEYWORDS & FAQ BUILDER
+      // -------------------------------------------------------------------
+      const visualEditor = document.getElementById('visualEditor');
+      const htmlSourceEditor = document.getElementById('htmlSourceEditor');
+      const livePreviewContainer = document.getElementById('livePreviewContainer');
+
+      function setEditorTab(tab) {
+        if (tab === 'visual') {
+          if (!htmlSourceEditor.classList.contains('hidden')) {
+            // Strip any pasted old header/footer & fix image links when returning to Visual mode
+            visualEditor.innerHTML = stripOldHeaderAndFooter(htmlSourceEditor.value);
+          }
+          visualEditor.classList.remove('hidden');
+          htmlSourceEditor.classList.add('hidden');
+          livePreviewContainer.classList.add('hidden');
+          document.getElementById('tabVisualBtn').className = 'px-3 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition';
+          document.getElementById('tabHtmlBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition';
+          document.getElementById('tabPreviewBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        } else if (tab === 'html') {
+          htmlSourceEditor.value = stripOldHeaderAndFooter(visualEditor.innerHTML);
+          htmlSourceEditor.classList.remove('hidden');
+          visualEditor.classList.add('hidden');
+          livePreviewContainer.classList.add('hidden');
+          document.getElementById('tabHtmlBtn').className = 'px-3 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition';
+          document.getElementById('tabVisualBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition';
+          document.getElementById('tabPreviewBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        } else if (tab === 'preview') {
+          const rawCurrent = htmlSourceEditor.classList.contains('hidden') ? visualEditor.innerHTML : htmlSourceEditor.value;
+          const cleanedCurrent = stripOldHeaderAndFooter(rawCurrent);
+          visualEditor.innerHTML = cleanedCurrent;
+          htmlSourceEditor.value = cleanedCurrent;
+          const generatedPage = buildPostHtmlFromEditorState();
+          document.getElementById('livePreviewFrame').srcdoc = generatedPage;
+          livePreviewContainer.classList.remove('hidden');
+          visualEditor.classList.add('hidden');
+          htmlSourceEditor.classList.add('hidden');
+          document.getElementById('tabPreviewBtn').className = 'px-3 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition';
+          document.getElementById('tabVisualBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition';
+          document.getElementById('tabHtmlBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        }
+      }
+
+      document.getElementById('tabVisualBtn').addEventListener('click', () => setEditorTab('visual'));
+      document.getElementById('tabHtmlBtn').addEventListener('click', () => setEditorTab('html'));
+      document.getElementById('tabPreviewBtn').addEventListener('click', () => setEditorTab('preview'));
+
+      // 1-Click Manual Cleanup Button in Editor Toolbar
+      document.getElementById('toolbarCleanChromeAndImagesBtn').addEventListener('click', () => {
+        const raw = htmlSourceEditor.classList.contains('hidden') ? visualEditor.innerHTML : htmlSourceEditor.value;
+        const cleaned = stripOldHeaderAndFooter(raw);
+        visualEditor.innerHTML = cleaned;
+        htmlSourceEditor.value = cleaned;
+        updateSeoAnalysis();
+        showToast('Removed old header/footer & fixed all image links!', 'success');
+      });
+
+      document.querySelectorAll('.toolbar-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setEditorTab('visual');
+          visualEditor.focus();
+          document.execCommand(btn.dataset.cmd, false, btn.dataset.val || null);
+          updateSeoAnalysis();
+        });
+      });
+
+      document.getElementById('toolbarInsertLinkBtn').addEventListener('click', () => {
+        setEditorTab('visual');
+        visualEditor.focus();
+        document.execCommand('createLink', false, 'https://evikas.mpkrishi.mp.gov.in/');
+      });
+
+      document.getElementById('toolbarInsertTableBtn').addEventListener('click', () => {
+        setEditorTab('visual');
+        visualEditor.focus();
+        const tableHtml = `
+          <table>
+            <thead>
+              <tr><th>विवरण (Details)</th><th>जानकारी / लिंक</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>आधिकारिक पोर्टल</td><td>evikas.mpkrishi.mp.gov.in</td></tr>
+              <tr><td>बुकिंग समय</td><td>सुबह 8:00 बजे से रात 8:00 बजे तक</td></tr>
+            </tbody>
+          </table><p><br></p>`;
+        document.execCommand('insertHTML', false, tableHtml);
+      });
+
+      // Keywords Chips
+      function renderSeoKeywordsChips() {
+        const container = document.getElementById('seoKeywordsContainer');
+        const input = document.getElementById('seoKeywordInput');
+        container.querySelectorAll('.kw-chip').forEach((el) => el.remove());
+        state.keywords.forEach((kw, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'kw-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50 text-wpBlue border border-sky-200 text-[11px] font-semibold';
+          chip.innerHTML = `<span>${escapeHtml(kw)}</span><button type="button" data-idx="${idx}" class="hover:text-rose-600 font-bold">&times;</button>`;
+          chip.querySelector('button').addEventListener('click', () => {
+            state.keywords.splice(idx, 1);
+            renderSeoKeywordsChips();
+            updateSeoAnalysis();
+          });
+          container.insertBefore(chip, input);
+        });
+      }
+
+      document.getElementById('seoKeywordInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          const val = e.target.value.trim().replace(/,$/, '');
+          if (val && !state.keywords.includes(val)) {
+            state.keywords.push(val);
+            renderSeoKeywordsChips();
+            updateSeoAnalysis();
+          }
+          e.target.value = '';
+        }
+      });
+
+      // FAQ Builder
+      function renderFaqItems() {
+        const list = document.getElementById('faqItemsList');
+        if (!state.faqs.length) {
+          list.innerHTML = '<div class="text-[11px] text-slate-400 italic">No FAQs added yet. Click "+ Add FAQ" to include Google FAQ Rich Snippets.</div>';
+          return;
+        }
+        list.innerHTML = state.faqs
+          .map(
+            (item, idx) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-500">FAQ #${idx + 1}</span>
+              <button type="button" data-faq-del="${idx}" class="text-rose-500 hover:text-rose-700 text-xs font-bold">Remove</button>
+            </div>
+            <input type="text" data-faq-q="${idx}" value="${escapeHtml(item.q)}" placeholder="Question (उदा. ई-टोकन की वैधता कितने दिन होती है?)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
+            <textarea rows="2" data-faq-a="${idx}" placeholder="Answer..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">${escapeHtml(item.a)}</textarea>
+          </div>
+        `
+          )
+          .join('');
+
+        list.querySelectorAll('[data-faq-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.faqs.splice(Number(btn.dataset.faqDel), 1);
+            renderFaqItems();
+          });
+        });
+        list.querySelectorAll('[data-faq-q]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            state.faqs[Number(inp.dataset.faqQ)].q = inp.value;
+          });
+        });
+        list.querySelectorAll('[data-faq-a]').forEach((ta) => {
+          ta.addEventListener('input', () => {
+            state.faqs[Number(ta.dataset.faqA)].a = ta.value;
+          });
+        });
+      }
+
+      document.getElementById('addFaqItemBtn').addEventListener('click', () => {
+        state.faqs.push({ q: '', a: '' });
+        renderFaqItems();
+      });
+
+      // Live SEO Analyzer & SERP Preview
+      function updateSeoAnalysis() {
+        const title = document.getElementById('postTitleInput').value.trim();
+        const slug = slugify(document.getElementById('postSlugInput').value || title);
+        const seoTitle = document.getElementById('seoTitleInput').value.trim() || `${title} – eVikas Portal`;
+        const metaDesc = document.getElementById('seoMetaDescInput').value.trim();
+        const keyphrase = document.getElementById('seoFocusKeyphrase').value.trim().toLowerCase();
+        const bodyText = visualEditor.innerText.toLowerCase();
+
+        document.getElementById('serpUrlPreview').textContent = `https://evikasportal.in/${slug}`;
+        document.getElementById('serpTitlePreview').textContent = seoTitle || 'Post Title – eVikas Portal';
+        document.getElementById('serpDescPreview').textContent = metaDesc || 'Enter a meta description to preview how your article appears on Google...';
+        document.getElementById('openLiveUrlLink').href = `https://evikasportal.in/${slug}`;
+
+        const len = metaDesc.length;
+        const countEl = document.getElementById('metaDescCount');
+        countEl.textContent = `${len} / 160`;
+        countEl.className = len >= 120 && len <= 165 ? 'text-[11px] font-mono text-emerald-600 font-bold' : 'text-[11px] font-mono text-amber-600';
+
+        const checks = [
+          { ok: Boolean(keyphrase && title.toLowerCase().includes(keyphrase)), label: 'Focus keyphrase in Post Title' },
+          { ok: Boolean(keyphrase && slug.includes(slugify(keyphrase))), label: 'Focus keyphrase in Clean URL' },
+          { ok: len >= 110 && len <= 165, label: 'Meta description optimal length' },
+          { ok: Boolean(keyphrase && bodyText.includes(keyphrase)), label: 'Focus keyphrase in article text' },
+          { ok: visualEditor.querySelectorAll('h2').length >= 1, label: 'Subheadings (H2) structured' },
+          { ok: Boolean(document.getElementById('featuredImageInput').value.trim()), label: 'Featured Image (1200×675) set' },
+        ];
+
+        const passed = checks.filter((c) => c.ok).length;
+        const badge = document.getElementById('seoScoreBadge');
+        badge.textContent = `SEO Score: ${passed}/6`;
+        badge.className =
+          passed >= 5
+            ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200';
+
+        document.getElementById('seoChecklist').innerHTML = checks
+          .map(
+            (c) => `
+          <div class="flex items-center gap-2 p-2 rounded-xl ${c.ok ? 'bg-emerald-50/70 text-emerald-800' : 'bg-slate-50 text-slate-600'}">
+            <span class="w-2 h-2 rounded-full ${c.ok ? 'bg-emerald-500' : 'bg-amber-400'}"></span>
+            <span>${c.label}</span>
+          </div>`
+          )
+          .join('');
+      }
+
+      ['postTitleInput', 'postSlugInput', 'seoTitleInput', 'seoMetaDescInput', 'seoFocusKeyphrase', 'featuredImageInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          if (id === 'postTitleInput' && !state.editingSlug) {
+            document.getElementById('postSlugInput').value = slugify(document.getElementById('postTitleInput').value);
+          }
+          if (id === 'featuredImageInput') {
+            const val = resolveAbsoluteSiteUrl(document.getElementById('featuredImageInput').value.trim());
+            if (val) document.getElementById('featuredImagePreview').src = val;
+          }
+          updateSeoAnalysis();
+        });
+      });
+
+      visualEditor.addEventListener('input', updateSeoAnalysis);
+
+      document.getElementById('copyCleanUrlBtn').addEventListener('click', () => {
+        const slug = slugify(document.getElementById('postSlugInput').value || document.getElementById('postTitleInput').value);
+        const url = `https://evikasportal.in/${slug}`;
+        if (copyTextToClipboard(url)) {
+          showToast(`Copied: ${url}`, 'success');
+        }
+      });
+
+      function openNewPostEditor() {
+        state.editingSlug = null;
+        state.editingOldPath = null;
+        document.getElementById('editorPageHeading').textContent = 'Add New Post';
+        document.getElementById('publishBtnLabel').textContent = 'Publish Clean URL to GitHub';
+        document.getElementById('postTitleInput').value = '';
+        document.getElementById('postSlugInput').value = '';
+        document.getElementById('seoFocusKeyphrase').value = '';
+        document.getElementById('seoTitleInput').value = '';
+        document.getElementById('seoMetaDescInput').value = '';
+        document.getElementById('postDateInput').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('featuredImageInput').value = 'https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal+Guide';
+        document.getElementById('featuredImagePreview').src = 'https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal+Guide';
+        document.getElementById('featuredImageAltInput').value = '';
+        state.keywords = ['mp e token registration', 'evikas portal'];
+        state.faqs = [];
+        visualEditor.innerHTML = '';
+        htmlSourceEditor.value = '';
+        setEditorTab('visual');
+        renderSeoKeywordsChips();
+        renderFaqItems();
+        updateSeoAnalysis();
+        switchView('editor');
+      }
+
+      function openEditPostEditor(post) {
+        state.editingSlug = post.slug;
+        state.editingOldPath = post.path;
+        document.getElementById('editorPageHeading').textContent = `Edit Post: /${post.slug}`;
+        document.getElementById('publishBtnLabel').textContent = 'Update Clean URL & Sync Layout';
+        document.getElementById('postTitleInput').value = post.title;
+        document.getElementById('postSlugInput').value = post.slug;
+        document.getElementById('seoFocusKeyphrase').value = post.focusKeyphrase || '';
+        document.getElementById('seoTitleInput').value = post.seoTitle || post.title;
+        document.getElementById('seoMetaDescInput').value = post.metaDesc || '';
+        document.getElementById('postCategorySelect').value = post.category || 'MP E-Token';
+        document.getElementById('postAuthorInput').value = post.author || 'er ashish kumre';
+        document.getElementById('postDateInput').value = post.date || new Date().toISOString().slice(0, 10);
+        const absFeatured = resolveAbsoluteSiteUrl(post.featuredImage || '');
+        document.getElementById('featuredImageInput').value = absFeatured;
+        document.getElementById('featuredImagePreview').src = absFeatured || 'https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal';
+        document.getElementById('featuredImageAltInput').value = post.featuredImageAlt || post.title;
+        state.keywords = Array.isArray(post.keywords) && post.keywords.length ? [...post.keywords] : ['evikas portal'];
+        state.faqs = Array.isArray(post.faqs) ? post.faqs.map((f) => ({ ...f })) : [];
+
+        // Always strip old header/footer and fix image links when opening in editor
+        const cleanBody = stripOldHeaderAndFooter(post.bodyHtml || '');
+        visualEditor.innerHTML = cleanBody;
+        htmlSourceEditor.value = cleanBody;
+        setEditorTab('visual');
+        renderSeoKeywordsChips();
+        renderFaqItems();
+        updateSeoAnalysis();
+        switchView('editor');
+      }
+
+      // -------------------------------------------------------------------
+      // IMAGE UPLOAD & WEBP COMPRESSION MODAL
+      // -------------------------------------------------------------------
+      function openImageModal(target) {
+        state.imageInsertTarget = target;
+        document.getElementById('imageModalTitle').textContent =
+          target === 'featured' ? 'Upload Featured Image (1200×675 WebP)' : 'Upload & Insert Image into Article';
+        document.getElementById('imageFileInput').value = '';
+        document.getElementById('modalImageUrlInput').value = '';
+        document.getElementById('modalImageAltInput').value = document.getElementById('postTitleInput').value.trim();
+        document.getElementById('modalImageCaptionInput').value = '';
+        document.getElementById('imageUploadStatus').classList.add('hidden');
+        document.getElementById('imageUploadModal').classList.remove('hidden');
+      }
+
+      document.getElementById('toolbarInsertImageBtn').addEventListener('click', () => openImageModal('editor'));
+      document.getElementById('uploadFeaturedImgBtn').addEventListener('click', () => openImageModal('featured'));
+      document.getElementById('closeImageModalBtn').addEventListener('click', () => document.getElementById('imageUploadModal').classList.add('hidden'));
+      document.getElementById('cancelImageModalBtn').addEventListener('click', () => document.getElementById('imageUploadModal').classList.add('hidden'));
+
+      function compressFileToWebPBase64(file, maxWidth = 1200, quality = 0.84) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/webp', quality);
+              resolve(dataUrl.split(',')[1]);
+            };
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.src = ev.target.result;
+          };
+          reader.onerror = () => reject(new Error('Failed to read image'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      document.getElementById('confirmInsertImageBtn').addEventListener('click', async () => {
+        const file = document.getElementById('imageFileInput').files[0];
+        let imgUrl = resolveAbsoluteSiteUrl(document.getElementById('modalImageUrlInput').value.trim());
+        const altText = document.getElementById('modalImageAltInput').value.trim() || 'eVikas Portal Guide';
+        const captionText = document.getElementById('modalImageCaptionInput').value.trim();
+        const statusEl = document.getElementById('imageUploadStatus');
+
+        try {
+          if (file) {
+            statusEl.textContent = 'Compressing to WebP & uploading to GitHub images/...';
+            statusEl.classList.remove('hidden');
+            const base64Webp = await compressFileToWebPBase64(file, 1200, 0.84);
+            const cleanName = `${slugify(file.name.replace(/\.[^/.]+$/, ''))}-${Date.now().toString().slice(-5)}.webp`;
+            const repoImgPath = `images/${cleanName}`;
+
+            await pushFileToGitHubRepo({
+              token: state.token,
+              owner: state.owner,
+              repo: state.repo,
+              branch: state.branch,
+              path: repoImgPath,
+              contentStr: base64Webp,
+              commitMessage: `media: upload optimized image ${repoImgPath}`,
+              isBase64Already: true,
+            });
+            imgUrl = `https://evikasportal.in/${repoImgPath}`;
+          }
+
+          if (!imgUrl) {
+            showToast('Please select an image file or paste an Image URL.', 'error');
+            return;
+          }
+
+          if (state.imageInsertTarget === 'featured') {
+            document.getElementById('featuredImageInput').value = imgUrl;
+            document.getElementById('featuredImagePreview').src = imgUrl;
+            document.getElementById('featuredImageAltInput').value = altText;
+            updateSeoAnalysis();
+          } else {
+            setEditorTab('visual');
+            const figureHtml = `<figure><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(altText)}" loading="lazy" />${captionText ? `<figcaption>${escapeHtml(captionText)}</figcaption>` : ''}</figure><p><br></p>`;
+            visualEditor.focus();
+            const inserted = document.execCommand('insertHTML', false, figureHtml);
+            if (!inserted) {
+              visualEditor.innerHTML += figureHtml;
+            }
+          }
+
+          document.getElementById('imageUploadModal').classList.add('hidden');
+          showToast('Image inserted successfully!', 'success');
+        } catch (err) {
+          statusEl.textContent = `Upload Error: ${err.message}`;
+          statusEl.classList.remove('hidden');
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 1200x675 GOOGLE DISCOVER THUMBNAIL MAKER
+      // -------------------------------------------------------------------
+      function drawRoundedRectPath(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + width, y, x + width, y + height, radius);
+        ctx.arcTo(x + width, y + height, x, y + height, radius);
+        ctx.arcTo(x, y + height, x, y, radius);
+        ctx.arcTo(x, y, x + width, y, radius);
+        ctx.closePath();
+      }
+
+      function drawDiscoverThumbnailCanvas() {
+        const canvas = document.getElementById('discoverCanvas');
+        const ctx = canvas.getContext('2d');
+        const theme = document.getElementById('thumbThemeSelect').value;
+        const badge = document.getElementById('thumbBadgeInput').value.trim();
+        const headline = document.getElementById('thumbHeadlineInput').value.trim();
+        const footer = document.getElementById('thumbFooterInput').value.trim();
+
+        const palettes = {
+          green: ['#064e3b', '#15803d', '#facc15'],
+          blue: ['#0f172a', '#1d4ed8', '#38bdf8'],
+          amber: ['#451a03', '#b45309', '#fde047'],
+        };
+        const [c1, c2, accent] = palettes[theme] || palettes.green;
+
+        const grad = ctx.createLinearGradient(0, 0, 1200, 675);
+        grad.addColorStop(0, c1);
+        grad.addColorStop(1, c2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1200, 675);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(32, 32, 1136, 611);
+
+        ctx.fillStyle = accent;
+        drawRoundedRectPath(ctx, 72, 76, 440, 54, 14);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillText(badge || 'MP KISAN GUIDE', 98, 112);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 54px "Noto Sans Devanagari", Inter, sans-serif';
+        const words = headline.split(' ');
+        let line = '';
+        let y = 225;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + ' ';
+          if (ctx.measureText(testLine).width > 1040 && n > 0) {
+            ctx.fillText(line.trim(), 72, y);
+            line = words[n] + ' ';
+            y += 74;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line.trim(), 72, y);
+
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.fillRect(35, 555, 1130, 85);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 28px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText(footer, 72, 608);
+      }
+
+      function openThumbnailModal() {
+        const titleVal = document.getElementById('postTitleInput').value.trim();
+        if (titleVal) document.getElementById('thumbHeadlineInput').value = titleVal;
+        document.getElementById('thumbnailMakerModal').classList.remove('hidden');
+        drawDiscoverThumbnailCanvas();
+      }
+
+      document.getElementById('openThumbnailMakerBtn').addEventListener('click', openThumbnailModal);
+      document.getElementById('sidebarThumbnailMakerBtn').addEventListener('click', openThumbnailModal);
+      document.getElementById('closeThumbnailModalBtn').addEventListener('click', () => document.getElementById('thumbnailMakerModal').classList.add('hidden'));
+      document.getElementById('cancelThumbnailModalBtn').addEventListener('click', () => document.getElementById('thumbnailMakerModal').classList.add('hidden'));
+      ['thumbBadgeInput', 'thumbThemeSelect', 'thumbHeadlineInput', 'thumbFooterInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', drawDiscoverThumbnailCanvas);
+      });
+
+      document.getElementById('uploadGeneratedThumbBtn').addEventListener('click', async () => {
+        try {
+          const canvas = document.getElementById('discoverCanvas');
+          const base64Webp = canvas.toDataURL('image/webp', 0.88).split(',')[1];
+          const slug = slugify(document.getElementById('postSlugInput').value || document.getElementById('postTitleInput').value);
+          const repoPath = `images/${slug}-${Date.now().toString().slice(-4)}.webp`;
+
+          showToast('Uploading 1200×675 WebP banner to GitHub...', 'info');
+          await pushFileToGitHubRepo({
+            token: state.token,
+            owner: state.owner,
+            repo: state.repo,
+            branch: state.branch,
+            path: repoPath,
+            contentStr: base64Webp,
+            commitMessage: `media: upload 1200x675 Discover banner ${repoPath}`,
+            isBase64Already: true,
+          });
+
+          const fullUrl = `https://evikasportal.in/${repoPath}`;
+          document.getElementById('featuredImageInput').value = fullUrl;
+          document.getElementById('featuredImagePreview').src = fullUrl;
+          document.getElementById('featuredImageAltInput').value = document.getElementById('thumbHeadlineInput').value.trim();
+          updateSeoAnalysis();
+          document.getElementById('thumbnailMakerModal').classList.add('hidden');
+          showToast('1200×675 Banner uploaded & set as Featured Image!', 'success');
+        } catch (err) {
+          showToast(`Banner upload failed: ${err.message}`, 'error');
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 1-CLICK TEMPLATES MODAL
+      // -------------------------------------------------------------------
+      document.getElementById('openTemplatesBtn').addEventListener('click', () => {
+        document.getElementById('templatesModal').classList.remove('hidden');
+      });
+      document.getElementById('closeTemplatesModalBtn').addEventListener('click', () => {
+        document.getElementById('templatesModal').classList.add('hidden');
+      });
+
+      document.querySelectorAll('.template-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.template;
+          setEditorTab('visual');
+          if (type === 'etoken') {
+            visualEditor.innerHTML = `
+              <p>मध्य प्रदेश के किसानों के लिए खाद (यूरिया, DAP, NPK) वितरण को पारदर्शी बनाने हेतु <strong>ई-विकास पोर्टल (evikas.mpkrishi.mp.gov.in)</strong> पर ऑनलाइन ई-टोकन बुकिंग अनिवार्य की गई है। नीचे सरल चरणों में पूरी प्रक्रिया दी गई है।</p>
+              <h2>ई-टोकन बनाने के लिए जरूरी दस्तावेज</h2>
+              <ul>
+                <li>किसान की <strong>Farmer ID</strong> या आधार कार्ड नंबर</li>
+                <li>भूमि का खसरा / पावती विवरण</li>
+                <li>आधार से लिंक सक्रिय मोबाइल नंबर (OTP सत्यापन के लिए)</li>
+              </ul>
+              <h2>MP E-Token ऑनलाइन कैसे बनाएं? (Step-by-Step)</h2>
+              <ol>
+                <li>सबसे पहले आधिकारिक पोर्टल <strong>evikas.mpkrishi.mp.gov.in</strong> पर जाएं।</li>
+                <li>होमपेज पर <strong>“कृषक ई-टोकन जनरेशन”</strong> विकल्प पर क्लिक करें।</li>
+                <li>अपनी Farmer ID या आधार नंबर दर्ज करें और मोबाइल पर आए OTP से सत्यापन करें।</li>
+                <li>अपनी भूमि, फसल का रकबा, खाद का प्रकार (यूरिया/DAP) और नजदीकी वितरण केंद्र चुनें।</li>
+                <li>सबमिट करने पर आपका <strong>QR कोड वाला ई-टोकन</strong> जनरेट हो जाएगा।</li>
+              </ol>
+              <h2>महत्वपूर्ण लिंक (Important Links)</h2>
+              <table>
+                <thead><tr><th>विवरण</th><th>लिंक / जानकारी</th></tr></thead>
+                <tbody>
+                  <tr><td>आधिकारिक ई-विकास पोर्टल</td><td>evikas.mpkrishi.mp.gov.in</td></tr>
+                  <tr><td>टोकन बुकिंग समय</td><td>सुबह 8:00 बजे से रात 8:00 बजे तक</td></tr>
+                </tbody>
+              </table>`;
+            state.faqs = [
+              { q: 'ई-टोकन की वैधता कितने दिनों की होती है?', a: 'ई-टोकन जारी होने की तिथि से निर्धारित उठाव दिवस (सामान्यतः 3 से 7 कार्यदिवस) तक मान्य रहता है।' },
+              { q: 'क्या एक बार खाद लेने के बाद अतिरिक्त खाद का टोकन बन सकता है?', a: 'हाँ, पात्र रकबे के अनुसार शेष मात्रा के लिए आप पोर्टल पर अतिरिक्त खाद का नया ई-टोकन बना सकते हैं।' },
+            ];
+          } else {
+            visualEditor.innerHTML = `
+              <p>इस लेख में हम आपको योजना से जुड़ी पात्रता, आवश्यक दस्तावेज और ऑनलाइन आवेदन प्रक्रिया की संपूर्ण जानकारी सरल हिंदी में दे रहे हैं।</p>
+              <h2>योजना का मुख्य उद्देश्य</h2>
+              <p>पात्र नागरिकों और किसानों को सीधे बैंक खाते में आर्थिक सहायता और पारदर्शी सरकारी सुविधा उपलब्ध कराना इस योजना का मुख्य लक्ष्य है।</p>
+              <h2>पात्रता एवं आवश्यक दस्तावेज</h2>
+              <ul>
+                <li>आवेदक मध्य प्रदेश का स्थायी निवासी होना चाहिए।</li>
+                <li>आधार कार्ड, समग्र आईडी, बैंक पासबुक (DBT सक्रिय) और मोबाइल नंबर।</li>
+              </ul>
+              <h2>ऑनलाइन आवेदन प्रक्रिया</h2>
+              <ol>
+                <li>आधिकारिक वेबसाइट पर जाकर नया पंजीकरण विकल्प चुनें।</li>
+                <li>आवश्यक व्यक्तिगत और भूमि/बैंक विवरण दर्ज करें।</li>
+                <li>दस्तावेज अपलोड कर आवेदन सबमिट करें और रसीद सुरक्षित रखें।</li>
+              </ol>`;
+          }
+          renderFaqItems();
+          updateSeoAnalysis();
+          document.getElementById('templatesModal').classList.add('hidden');
+          showToast('SEO Template inserted into Visual Editor!', 'success');
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // CLEAN ROOT HTML PAGE GENERATOR (WRAPS CLEAN BODY WITH SINGLE HOME HEADER & FOOTER)
+      // -------------------------------------------------------------------
+      function buildCleanRootPostHtml(data) {
+        const cleanUrl = `https://evikasportal.in/${data.slug}`;
+        const pubId = state.adsensePubId.trim();
+        const slotId = state.adsenseSlotId.trim();
+        const chrome = data.chrome || state.homepageChromeCache || getFallbackHomepageChrome();
+
+        // Guarantee bodyHtml has NO old headers/footers and all images are properly formatted
+        const pureBodyHtml = stripOldHeaderAndFooter(data.bodyHtml);
+
+        const adsenseHeadScript =
+          data.includeAdsense && pubId
+            ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(pubId)}" crossorigin="anonymous"><\/script>`
+            : '';
+
+        const adsenseSlotBlock =
+          data.includeAdsense && pubId && slotId
+            ? `<div class="adsense-slot" style="margin:24px 0;min-height:100px;text-align:center;">
+                 <ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(pubId)}" data-ad-slot="${escapeHtml(slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                 <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>
+               </div>`
+            : '';
+
+        const validFaqs = (data.faqs || []).filter((f) => f.q.trim() && f.a.trim());
+        const faqSchemaScript = validFaqs.length
+          ? `<script type="application/ld+json">${JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: validFaqs.map((f) => ({
+                '@type': 'Question',
+                name: f.q.trim(),
+                acceptedAnswer: { '@type': 'Answer', text: f.a.trim() },
+              })),
+            })}<\/script>`
+          : '';
+
+        const breadcrumbSchemaScript = `<script type="application/ld+json">${JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'होम', item: 'https://evikasportal.in/' },
+            { '@type': 'ListItem', position: 2, name: data.category || 'MP E-Token', item: 'https://evikasportal.in/' },
+            { '@type': 'ListItem', position: 3, name: data.title, item: cleanUrl },
+          ],
+        })}<\/script>`;
+
+        const faqHtmlSection = validFaqs.length
+          ? `<section class="faq-section" style="margin-top:32px;padding:20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;">
+               <h2 style="margin-top:0;font-size:1.3rem;">अक्सर पूछे जाने वाले सवाल (FAQs)</h2>
+               ${validFaqs
+                 .map(
+                   (f) => `<details style="margin-bottom:10px;background:#fff;padding:12px 14px;border-radius:10px;border:1px solid #cbd5e1;">
+                   <summary style="font-weight:700;cursor:pointer;color:#0f172a;">${escapeHtml(f.q)}</summary>
+                   <p style="margin:8px 0 0;color:#334155;line-height:1.65;">${escapeHtml(f.a)}</p>
+                 </details>`
+                 )
+                 .join('')}
+             </section>`
+          : '';
+
+        const relatedPosts = state.posts.filter((p) => p.slug !== data.slug).slice(0, 4);
+        const relatedHtmlSection =
+          data.includeRelated && relatedPosts.length
+            ? `<section class="related-posts-box" style="margin-top:32px;padding:20px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;">
+                 <h3 style="margin-top:0;font-size:1.15rem;color:#14532d;">संबंधित किसान गाइड (Related Posts)</h3>
+                 <ul style="margin:0;padding-left:20px;">
+                   ${relatedPosts
+                     .map(
+                       (rp) => `<li style="margin-bottom:8px;"><a href="https://evikasportal.in/${escapeHtml(rp.slug)}" style="color:#15803d;font-weight:700;text-decoration:none;">${escapeHtml(rp.title)}</a></li>`
+                     )
+                     .join('')}
+                 </ul>
+               </section>`
+            : '';
+
+        const disclaimerHtml = data.includeDisclaimer
+          ? `<div class="disclaimer-box" style="margin-top:32px;padding:16px 18px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;font-size:0.88rem;color:#78350f;">
+               <strong>अस्वीकरण (Disclaimer):</strong> यह एक स्वतंत्र सूचना पोर्टल (eVikasPortal.in) है, इसका मध्य प्रदेश सरकार या किसी सरकारी विभाग से कोई संबंध नहीं है। खाद ई-टोकन केवल आधिकारिक सरकारी पोर्टल <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="nofollow noopener" style="color:#b45309;font-weight:700;">evikas.mpkrishi.mp.gov.in</a> पर ही बनता है।
+             </div>`
+          : '';
+
+        const tocScript = data.includeToc
+          ? `<script>
+               document.addEventListener('DOMContentLoaded', function() {
+                 var headings = document.querySelectorAll('#articleMainBody h2');
+                 var tocList = document.getElementById('autoTocList');
+                 if (headings.length >= 2 && tocList) {
+                   document.getElementById('autoTocContainer').style.display = 'block';
+                   headings.forEach(function(h, i) {
+                     var id = 'sec-' + (i + 1);
+                     h.id = id;
+                     var li = document.createElement('li');
+                     li.innerHTML = '<a href="#' + id + '" style="color:#1d4ed8;text-decoration:none;">' + h.textContent + '</a>';
+                     tocList.appendChild(li);
+                   });
+                 }
+               });
+             <\/script>`
+          : '';
+
+        return `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(data.seoTitle || data.title)}</title>
+  <meta name="description" content="${escapeHtml(data.metaDesc || data.title)}" />
+  <meta name="keywords" content="${escapeHtml((data.keywords || []).join(', '))}" />
+  <meta name="author" content="${escapeHtml(data.author || 'er ashish kumre')}" />
+  <meta name="article:section" content="${escapeHtml(data.category || 'MP E-Token')}" />
+  <meta name="article:published_time" content="${escapeHtml(data.date)}" />
+  <link rel="canonical" href="${cleanUrl}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${escapeHtml(data.seoTitle || data.title)}" />
+  <meta property="og:description" content="${escapeHtml(data.metaDesc || data.title)}" />
+  <meta property="og:url" content="${cleanUrl}" />
+  <meta property="og:image" content="${escapeHtml(resolveAbsoluteSiteUrl(data.featuredImage))}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  ${adsenseHeadScript}
+  <script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.metaDesc || data.title,
+    image: resolveAbsoluteSiteUrl(data.featuredImage),
+    datePublished: data.date,
+    dateModified: new Date().toISOString().slice(0, 10),
+    author: { '@type': 'Person', name: data.author || 'er ashish kumre' },
+    publisher: { '@type': 'Organization', name: 'eVikas Portal', url: 'https://evikasportal.in/' },
+    mainEntityOfPage: cleanUrl,
+  })}<\/script>
+  ${breadcrumbSchemaScript}
+  ${faqSchemaScript}
+  ${chrome.headStyles}
+  <style>
+    .ev-article-wrapper { max-width: 880px; margin: 24px auto; padding: 26px; background: #fff; border-radius: 16px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+    .ev-article-wrapper h1 { font-size: 1.8rem; line-height: 1.35; color: #0f172a; margin-top: 6px; }
+    .ev-article-wrapper h2 { font-size: 1.38rem; color: #14532d; margin-top: 28px; border-bottom: 2px solid #dcfce7; padding-bottom: 6px; }
+    .ev-article-wrapper h3 { font-size: 1.15rem; color: #1e293b; margin-top: 22px; }
+    .ev-article-wrapper img { max-width: 100%; height: auto; border-radius: 12px; display: block; margin: 0 auto; }
+    .ev-article-wrapper figure { margin: 20px 0; text-align: center; background: #f8fafc; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .ev-article-wrapper figcaption { font-size: 0.85rem; color: #64748b; margin-top: 6px; }
+    .ev-article-wrapper table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    .ev-article-wrapper th, .ev-article-wrapper td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    .ev-article-wrapper th { background: #f1f5f9; }
+    .ev-article-wrapper blockquote { border-left: 4px solid #15803d; background: #f0fdf4; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 18px 0; }
+    @media (max-width: 640px) { .ev-article-wrapper { margin: 12px; padding: 16px; } .ev-article-wrapper h1 { font-size: 1.45rem; } }
+  </style>
+</head>
+<body>
+  ${chrome.headerHtml}
+  <main class="ev-article-wrapper">
+    <div style="font-size:0.85rem;color:#64748b;margin-bottom:8px;">
+      <a href="https://evikasportal.in/" style="color:#15803d;text-decoration:none;font-weight:600;">होम</a> &rsaquo; <span>${escapeHtml(data.category)}</span>
+    </div>
+    <article>
+      <h1>${escapeHtml(data.title)}</h1>
+      <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
+        लेखक: <strong>${escapeHtml(data.author)}</strong> • अपडेट: ${escapeHtml(data.date)}
+      </div>
+      ${
+        data.featuredImage
+          ? `<figure><img src="${escapeHtml(resolveAbsoluteSiteUrl(data.featuredImage))}" alt="${escapeHtml(data.featuredImageAlt || data.title)}" /></figure>`
+          : ''
+      }
+      <div id="autoTocContainer" class="toc-box" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px 18px;margin:20px 0;">
+        <div style="font-weight:700;margin-bottom:8px;color:#0f172a;">विषय सूची (Table of Contents)</div>
+        <ul id="autoTocList" style="margin:0;padding-left:20px;line-height:1.8;"></ul>
+      </div>
+      ${adsenseSlotBlock}
+      <div id="articleMainBody">
+        ${pureBodyHtml}
+      </div>
+      ${adsenseSlotBlock}
+      ${faqHtmlSection}
+      ${relatedHtmlSection}
+      ${disclaimerHtml}
+    </article>
+  </main>
+  ${chrome.footerHtml}
+  ${tocScript}
+</body>
+</html>`;
+      }
+
+      function buildPostHtmlFromEditorState() {
+        const title = document.getElementById('postTitleInput').value.trim() || 'Untitled Post';
+        const slug = slugify(document.getElementById('postSlugInput').value || title);
+        const rawBodyHtml = htmlSourceEditor.classList.contains('hidden') ? visualEditor.innerHTML : htmlSourceEditor.value;
+        const cleanBodyHtml = stripOldHeaderAndFooter(rawBodyHtml);
+
+        return buildCleanRootPostHtml({
+          title,
+          slug,
+          seoTitle: document.getElementById('seoTitleInput').value.trim() || `${title} – eVikas Portal`,
+          metaDesc: document.getElementById('seoMetaDescInput').value.trim() || title,
+          focusKeyphrase: document.getElementById('seoFocusKeyphrase').value.trim() || slug.replace(/-/g, ' '),
+          keywords: state.keywords,
+          category: document.getElementById('postCategorySelect').value,
+          author: document.getElementById('postAuthorInput').value.trim() || 'er ashish kumre',
+          date: document.getElementById('postDateInput').value || new Date().toISOString().slice(0, 10),
+          featuredImage: resolveAbsoluteSiteUrl(document.getElementById('featuredImageInput').value.trim()),
+          featuredImageAlt: document.getElementById('featuredImageAltInput').value.trim() || title,
+          bodyHtml: cleanBodyHtml,
+          faqs: state.faqs,
+          includeToc: document.getElementById('toggleToc').checked,
+          includeAdsense: document.getElementById('toggleAdsense').checked,
+          includeRelated: document.getElementById('toggleRelatedPosts').checked,
+          includeDisclaimer: document.getElementById('toggleDisclaimer').checked,
+          chrome: state.homepageChromeCache,
+        });
+      }
+
+      async function syncSitemapRobotsAndFeed() {
+        const today = new Date().toISOString().slice(0, 10);
+        const urls = [
+          `  <url><loc>https://evikasportal.in/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>`,
+          ...state.posts.map(
+            (p) => `  <url><loc>https://evikasportal.in/${escapeHtml(p.slug)}</loc><lastmod>${escapeHtml(p.date || today)}</lastmod><priority>0.85</priority></url>`
+          ),
+        ];
+
+        const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`;
+        const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://evikasportal.in/sitemap.xml\n`;
+        const postsFeedJson = JSON.stringify(
+          state.posts.map((p) => ({
+            title: p.title,
+            slug: p.slug,
+            url: `https://evikasportal.in/${p.slug}`,
+            category: p.category,
+            date: p.date,
+            author: p.author,
+            excerpt: p.metaDesc || p.title,
+            image: resolveAbsoluteSiteUrl(p.featuredImage),
+          })),
+          null,
+          2
+        );
+
+        await pushFileToGitHubRepo({
+          token: state.token,
+          owner: state.owner,
+          repo: state.repo,
+          branch: state.branch,
+          path: 'sitemap.xml',
+          contentStr: sitemapXml,
+          commitMessage: 'chore(seo): auto-sync sitemap.xml with clean root URLs',
+        });
+
+        await pushFileToGitHubRepo({
+          token: state.token,
+          owner: state.owner,
+          repo: state.repo,
+          branch: state.branch,
+          path: 'robots.txt',
+          contentStr: robotsTxt,
+          commitMessage: 'chore(seo): update robots.txt',
+        });
+
+        await pushFileToGitHubRepo({
+          token: state.token,
+          owner: state.owner,
+          repo: state.repo,
+          branch: state.branch,
+          path: 'posts.json',
+          contentStr: postsFeedJson,
+          commitMessage: 'chore(feed): sync homepage posts.json feed',
+        });
+      }
+
+      // Publish / Update Post Button
+      document.getElementById('publishPostBtn').addEventListener('click', async () => {
+        const title = document.getElementById('postTitleInput').value.trim();
+        if (!title) {
+          showToast('Please enter a Post Title first.', 'error');
+          return;
+        }
+        const slug = slugify(document.getElementById('postSlugInput').value || title);
+        const newPath = `${slug}.html`;
+        if (isProtectedLegalOrSystemFile(newPath)) {
+          showToast(`"${newPath}" is a protected system/legal filename. Choose a different slug.`, 'error');
+          return;
+        }
+
+        const btn = document.getElementById('publishPostBtn');
+        const statusText = document.getElementById('publishStatusText');
+        btn.disabled = true;
+        statusText.textContent = `Fetching fresh Homepage Header/Footer & publishing /${slug}...`;
+
+        try {
+          await fetchHomepageHeaderAndFooter(true);
+          const rawBody = htmlSourceEditor.classList.contains('hidden') ? visualEditor.innerHTML : htmlSourceEditor.value;
+          const cleanBody = stripOldHeaderAndFooter(rawBody);
+          visualEditor.innerHTML = cleanBody;
+          htmlSourceEditor.value = cleanBody;
+
+          const fullHtml = buildPostHtmlFromEditorState();
+          await pushFileToGitHubRepo({
+            token: state.token,
+            owner: state.owner,
+            repo: state.repo,
+            branch: state.branch,
+            path: newPath,
+            contentStr: fullHtml,
+            commitMessage: `feat(post): publish clean URL /${slug} with synced homepage layout`,
+          });
+
+          const replacements = [];
+          if (state.editingOldPath && state.editingOldPath !== newPath) {
+            await deleteFileFromGitHubRepo(state.editingOldPath, `chore(seo): remove old path ${state.editingOldPath}`);
+            replacements.push({ oldSlug: state.editingSlug, newSlug: slug });
+          }
+
+          const postRecord = {
+            slug,
+            path: newPath,
+            title,
+            seoTitle: document.getElementById('seoTitleInput').value.trim() || title,
+            metaDesc: document.getElementById('seoMetaDescInput').value.trim() || title,
+            focusKeyphrase: document.getElementById('seoFocusKeyphrase').value.trim() || slug.replace(/-/g, ' '),
+            keywords: [...state.keywords],
+            category: document.getElementById('postCategorySelect').value,
+            author: document.getElementById('postAuthorInput').value.trim() || 'er ashish kumre',
+            date: document.getElementById('postDateInput').value || new Date().toISOString().slice(0, 10),
+            featuredImage: resolveAbsoluteSiteUrl(document.getElementById('featuredImageInput').value.trim()),
+            featuredImageAlt: document.getElementById('featuredImageAltInput').value.trim() || title,
+            bodyHtml: cleanBody,
+            faqs: state.faqs.map((f) => ({ ...f })),
+            isLegacySubfolder: false,
+          };
+
+          const existingIdx = state.posts.findIndex((p) => p.slug === (state.editingSlug || slug));
+          if (existingIdx >= 0) {
+            state.posts[existingIdx] = postRecord;
+          } else {
+            state.posts.unshift(postRecord);
+          }
+
+          state.editingSlug = slug;
+          state.editingOldPath = newPath;
+
+          statusText.textContent = 'Syncing sitemap.xml, posts.json & homepage links...';
+          await updateHomepageLinksAndFeedInGitHub(replacements, true);
+          await syncSitemapRobotsAndFeed();
+
+          renderPostsTable();
+          statusText.textContent = `Published at https://evikasportal.in/${slug}`;
+          showToast(`Published! Old header/footer stripped & Homepage layout synced.`, 'success');
+        } catch (err) {
+          statusText.textContent = `Error: ${err.message}`;
+          showToast(`Publish failed: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // DEPLOY ONLY ADMIN & SETTINGS HANDLERS
+      // -------------------------------------------------------------------
+      document.getElementById('deployUpdateAdminBtn').addEventListener('click', async () => {
+        const logBox = document.getElementById('deployViewProgressBox');
+        logBox.innerHTML = '<div>&gt; Pushing latest v4.5 admin/index.html to GitHub...</div>';
+
+        try {
+          if (state.vaultData) {
+            await pushFileToGitHubRepo({
+              token: state.token,
+              owner: state.owner,
+              repo: state.repo,
+              branch: state.branch,
+              path: 'admin/vault.json',
+              contentStr: JSON.stringify(state.vaultData, null, 2),
+              commitMessage: 'chore(admin): sync encrypted login vault v4.5',
+            });
+          }
+
+          await pushFileToGitHubRepo({
+            token: state.token,
+            owner: state.owner,
+            repo: state.repo,
+            branch: state.branch,
+            path: 'admin/index.html',
+            contentStr: PRISTINE_ADMIN_HTML,
+            commitMessage: 'feat(admin): deploy eVikas Portal Admin Panel v4.5',
+          });
+
+          logBox.innerHTML += '<div class="text-emerald-400">✓ Deployed successfully! Open https://evikasportal.in/admin/?v=4.5</div>';
+          showToast('Admin Panel v4.5 deployed to GitHub!', 'success');
+        } catch (err) {
+          logBox.innerHTML += `<div class="text-rose-400">✕ Error: ${escapeHtml(err.message)}</div>`;
+          showToast(`Deploy failed: ${err.message}`, 'error');
+        }
+      });
+
+      document.getElementById('deployCopyHtmlBtn').addEventListener('click', () => {
+        if (copyTextToClipboard(PRISTINE_ADMIN_HTML)) {
+          showToast('Latest v4.5 Admin HTML copied to clipboard!', 'success');
+        }
+      });
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        state.owner = document.getElementById('settingsOwner').value.trim() || 'shshkumre6-hash';
+        state.repo = document.getElementById('settingsRepo').value.trim() || 'evikasportal.IN';
+        state.branch = document.getElementById('settingsBranch').value.trim() || 'main';
+        state.adsensePubId = document.getElementById('settingsAdsensePubId').value.trim();
+        state.adsenseSlotId = document.getElementById('settingsAdsenseSlotId').value.trim();
+
+        localStorage.setItem('evikas_owner', state.owner);
+        localStorage.setItem('evikas_repo', state.repo);
+        localStorage.setItem('evikas_branch', state.branch);
+        localStorage.setItem('evikas_adsense_pub', state.adsensePubId);
+        localStorage.setItem('evikas_adsense_slot', state.adsenseSlotId);
+        showToast('Settings saved successfully!', 'success');
+      });
+
+      document.getElementById('updatePasswordBtn').addEventListener('click', async () => {
+        const newPass = document.getElementById('newPasswordInput').value;
+        if (!newPass || newPass.length < 4) {
+          showToast('Please enter a password of at least 4 characters.', 'error');
+          return;
+        }
+        try {
+          const vaultObj = await encryptVaultPayload(state.username, newPass, state.token);
+          localStorage.setItem('evikas_vault_json', JSON.stringify(vaultObj));
+          state.vaultData = vaultObj;
+          await pushFileToGitHubRepo({
+            token: state.token,
+            owner: state.owner,
+            repo: state.repo,
+            branch: state.branch,
+            path: 'admin/vault.json',
+            contentStr: JSON.stringify(vaultObj, null, 2),
+            commitMessage: 'chore(security): update admin login password vault',
+          });
+          document.getElementById('newPasswordInput').value = '';
+          showToast('Admin Password updated & synced to GitHub!', 'success');
+        } catch (err) {
+          showToast(`Password update failed: ${err.message}`, 'error');
+        }
+      });
+
+      // Initialize remote GitHub vault check on startup
+      await loadVaultOnStartup();
+    });
+  </script>
+</body>
+</html>
       theme: {
         extend: {
           fontFamily: {
