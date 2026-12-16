@@ -1,26 +1,87 @@
----
-layout: null
----
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for page in site.pages %}
-{% assign skip_page = false %}
-{% if page.url == "/sitemap.xml" or page.url == "/page-template.html" or page.url == "/404.html" %}
-{% assign skip_page = true %}
-{% endif %}
-{% if page.url contains "/components/" %}
-{% assign skip_page = true %}
-{% endif %}
-{% if skip_page == false %}
-{% if page.url == "/" or page.url contains ".html" %}
-  <url><loc>{{ page.url | absolute_url | xml_escape }}</loc></url>
-{% endif %}
-{% endif %}
-{% endfor %}
-{% for post in site.posts %}
   <url>
-    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
-    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    <loc>https://evikasportal.in/about.html</loc>
+    <lastmod>2026-12-12T23:09:17+05:30</lastmod>
   </url>
-{% endfor %}
+  <url>
+    <loc>https://evikasportal.in/atirikt-khad-e-token-kaise-banaye.html</loc>
+    <lastmod>2026-12-12T19:57:01+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/components/footer.html</loc>
+    <lastmod>2026-12-16T15:39:13+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/components/header.html</loc>
+    <lastmod>2026-12-16T15:39:02+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/contact.html</loc>
+    <lastmod>2026-12-12T22:42:13+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/dap-e-token.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/disclaimer.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/e-token-mp-khad-calculator.html</loc>
+    <lastmod>2026-12-13T01:21:33+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/e-token-problem-solution.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/e-vikas-portal-kisan-registration-e-token-login.html</loc>
+    <lastmod>2026-12-12T18:44:50+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/editorial-policy.html</loc>
+    <lastmod>2026-12-12T23:15:48+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/farmer-id-mp.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/farmer-id-nahi-hai-e-token-kaise-banaye.html</loc>
+    <lastmod>2026-12-12T21:31:24+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/farmer-id-registration.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/</loc>
+    <lastmod>2026-12-14T12:24:58+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/page-template.html</loc>
+    <lastmod>2026-12-16T15:39:29+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/privacy-policy.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/terms.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/token-checklist.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/updates-log.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://evikasportal.in/urea-e-token.html</loc>
+    <lastmod>2026-12-08T16:40:37+05:30</lastmod>
+  </url>
 </urlset>
