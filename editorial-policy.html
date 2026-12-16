@@ -1,434 +1,71 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>संपादकीय नीति | E-Vikas Portal</title>
-<meta name="description" content="E-Vikas Portal की संपादकीय नीति – स्रोत, अपडेट, विज्ञापन और सुधार के नियम। स्वतंत्र सूचना वेबसाइट।">
-<link rel="canonical" href="https://evikasportal.in/editorial-policy.html">
-<meta name="theme-color" content="#14532d">
-<meta name="robots" content="index, follow">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<style> 
-:root {
-  --dg: #14532d;
-  --g: #198754;
-  --fg: #22a35a;
-  --lg: #eaf7ee;
-  --ink: #17261c;
-  --mut: #52625a;
-  --line: #d6e6db;
-  --amb: #b45309;
-  --r: 14px;
-  --sf: #f59e0b;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
-body {
-  font-family: "Noto Sans Devanagari", "Mukta", "Nirmala UI", "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: var(--ink);
-  background: #f5f8f6;
-  line-height: 1.7;
-  font-size: 16px;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-img, svg { max-width: 100%; height: auto; display: block; }
-a { color: var(--g); }
-.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-h1, h2, h3 { line-height: 1.3; margin: 0 0 .5em; color: var(--dg); }
-:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; z-index: 99; border-radius: 6px; }
-
-.strip {
-  background: var(--dg);
-  color: #d6f0de;
-  font-size: 0.8rem;
-  padding: 8px 0;
-}
-.strip .wrap {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.strip a { color: #fff; font-weight: 600; text-decoration: underline; word-break: break-all; }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-}
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 60px;
-  gap: 12px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  color: var(--dg);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-.logo .lm { width: 38px; height: 38px; flex: none; }
-.lw { display: flex; flex-direction: column; line-height: 1.05; }
-.lw b { font-size: 1.3rem; font-weight: 800; color: var(--dg); letter-spacing: -.02em; }
-.lw small {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--g);
-  margin-top: 2px;
-  white-space: nowrap;
-}
-nav ul {
-  display: flex;
-  gap: 2px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  align-items: center;
-  flex-wrap: wrap;
-}
-nav a {
-  display: block;
-  padding: 7px 10px;
-  border-radius: 8px;
-  text-decoration: none;
-  color: var(--ink);
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-nav a:hover, nav a.on { background: var(--lg); color: var(--dg); }
-nav a.nc {
-  background: var(--g);
-  color: #fff !important;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  margin-left: 4px;
-}
-nav a.nc:hover { background: var(--dg); }
-#menu {
-  display: none;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 14px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--dg);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-#menu:hover { background: var(--lg); }
-
-main { flex: 1; }
-.page-wrap {
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 28px 16px 56px;
-}
-
-.page-hero {
-  text-align: center;
-  margin-bottom: 32px;
-  padding: 8px 0;
-}
-.page-hero h1 {
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
-  color: var(--dg);
-  margin-bottom: 8px;
-}
-.page-hero .meta {
-  color: var(--mut);
-  font-size: 0.9rem;
-}
-
-.warning-box {
-  background: #fff8e9;
-  border: 1px solid #f3d27a;
-  border-left: 4px solid #e4aa36;
-  border-radius: 10px;
-  padding: 16px 18px;
-  font-size: 0.95rem;
-  color: #5c4a1e;
-  line-height: 1.65;
-  margin-bottom: 24px;
-}
-.warning-box strong { color: #815d13; }
-.warning-box a { color: #815d13; font-weight: 600; }
-
-.intro-text {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 22px 24px;
-  margin-bottom: 24px;
-  font-size: 1.02rem;
-  color: var(--ink);
-  box-shadow: 0 2px 12px rgba(11,61,36,0.04);
-}
-
-.policy-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 24px 22px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 10px rgba(11,61,36,0.04);
-}
-.policy-card h2 {
-  font-size: 1.2rem;
-  color: var(--dg);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.policy-card h2 .icon {
-  width: 34px;
-  height: 34px;
-  background: var(--lg);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 1rem;
-}
-.policy-card p {
-  color: var(--mut);
-  font-size: 0.97rem;
-  line-height: 1.7;
-  margin-bottom: 8px;
-}
-.policy-card p:last-child { margin-bottom: 0; }
-.policy-card ul {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-}
-.policy-card li {
-  position: relative;
-  padding: 7px 0 7px 26px;
-  color: var(--ink);
-  font-size: 0.95rem;
-  border-bottom: 1px solid #f0f5f1;
-}
-.policy-card li:last-child { border-bottom: 0; }
-.policy-card li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 13px;
-  width: 14px;
-  height: 14px;
-  background: var(--lg);
-  border-radius: 50%;
-  border: 3px solid var(--g);
-}
-
-.cta-box {
-  background: linear-gradient(135deg, var(--dg), #1a6b3a);
-  color: #fff;
-  border-radius: 14px;
-  padding: 26px 24px;
-  margin-top: 28px;
-  text-align: center;
-}
-.cta-box h2 {
-  color: #fff;
-  font-size: 1.2rem;
-  margin-bottom: 8px;
-}
-.cta-box p {
-  color: #d6f0de;
-  font-size: 0.95rem;
-  margin-bottom: 16px;
-}
-.cta-box a {
-  display: inline-block;
-  background: #fff;
-  color: var(--dg);
-  font-weight: 700;
-  text-decoration: none;
-  padding: 11px 22px;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  transition: transform 0.15s, box-shadow 0.2s;
-}
-.cta-box a:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-footer {
-  background: var(--dg);
-  color: #d6f0de;
-  padding: 36px 0 20px;
-  font-size: 0.9rem;
-  margin-top: auto;
-}
-footer a { color: #fff; text-decoration: none; }
-footer a:hover { text-decoration: underline; }
-footer h2 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
-footer ul { list-style: none; margin: 0; padding: 0; }
-footer li { padding: 4px 0; }
-footer p { margin-bottom: 8px; line-height: 1.6; }
-.fgrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-}
-.flogo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.flogo svg { width: 36px; height: 36px; flex-shrink: 0; }
-.flogo b { font-size: 1.25rem; color: #fff; font-weight: 800; line-height: 1; }
-.flogo small {
-  display: block;
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  color: #9fd1b1;
-  margin-top: 3px;
-}
-.copy {
-  border-top: 1px solid rgba(255,255,255,0.18);
-  margin-top: 24px;
-  padding-top: 16px;
-  font-size: 0.82rem;
-  color: #9fd1b1;
-  text-align: center;
-  line-height: 1.7;
-}
-.copy a { margin: 0 3px; display: inline-block; }
-
-@media (min-width: 600px) {
-  body { font-size: 17px; }
-  .wrap { padding: 0 20px; }
-  .strip { font-size: 0.85rem; }
-  .logo .lm { width: 40px; height: 40px; }
-  .lw b { font-size: 1.4rem; }
-  .lw small { font-size: 0.64rem; }
-  .page-wrap { padding: 36px 20px 64px; }
-  .policy-card { padding: 26px 26px; }
-  .fgrid { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .flogo svg { width: 40px; height: 40px; }
-  .flogo b { font-size: 1.3rem; }
-}
-
-@media (min-width: 768px) {
-  .bar { min-height: 64px; }
-  .page-hero { margin-bottom: 40px; }
-  .policy-card h2 { font-size: 1.25rem; }
-}
-
-@media (min-width: 900px) {
-  .wrap { padding: 0 24px; }
-  nav a { padding: 8px 11px; font-size: 0.92rem; }
-  nav a.nc { padding: 9px 16px; }
-  .page-wrap { padding: 44px 24px 72px; }
-  .fgrid { grid-template-columns: 1.5fr 1fr 1fr; gap: 28px; }
-  footer { padding: 44px 0 24px; }
-}
-
-@media (max-width: 899px) {
-  #menu { display: block; }
-  nav {
-    position: absolute;
-    left: 0; right: 0;
-    top: 100%;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    display: none;
-    padding: 10px 16px 16px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-  }
-  nav.open { display: block; }
-  nav ul { flex-direction: column; align-items: stretch; gap: 2px; }
-  nav a { padding: 12px 14px; font-size: 0.95rem; border-radius: 8px; }
-  nav a.nc { text-align: center; margin: 6px 0 0; padding: 12px 14px; }
-}
-
-@media (max-width: 380px) {
-  .strip { font-size: 0.72rem; padding: 6px 0; }
-  .logo .lm { width: 34px; height: 34px; }
-  .lw b { font-size: 1.15rem; }
-  .lw small { font-size: 0.52rem; }
-  .page-wrap { padding: 20px 12px 40px; }
-  .policy-card, .intro-text, .cta-box { padding: 18px 16px; border-radius: 12px; }
-  .copy { font-size: 0.78rem; }
-  .copy a { display: block; margin: 4px 0; }
-}
-
-@media (max-width: 320px) {
-  .lw small { display: none; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>संपादकीय नीति | E-Vikas Portal</title>
+  <meta name="description" content="E-Vikas Portal की संपादकीय नीति – स्रोत, अपडेट, विज्ञापन और सुधार के नियम। स्वतंत्र सूचना वेबसाइट।" />
+  <meta name="keywords" content="editorial policy" />
+  <meta name="author" content="er ashish kumre" />
+  <meta name="article:section" content="MP E-Token" />
+  <meta name="article:published_time" content="2026-12-16" />
+  <link rel="canonical" href="https://evikasportal.in/editorial-policy" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="संपादकीय नीति | E-Vikas Portal" />
+  <meta property="og:description" content="E-Vikas Portal की संपादकीय नीति – स्रोत, अपडेट, विज्ञापन और सुधार के नियम। स्वतंत्र सूचना वेबसाइट।" />
+  <meta property="og:url" content="https://evikasportal.in/editorial-policy" />
+  <meta property="og:image" content="https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal+Guide" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"संपादकीय नीति","description":"E-Vikas Portal की संपादकीय नीति – स्रोत, अपडेट, विज्ञापन और सुधार के नियम। स्वतंत्र सूचना वेबसाइट।","image":"https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal+Guide","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"er ashish kumre"},"publisher":{"@type":"Organization","name":"eVikas Portal","url":"https://evikasportal.in/"},"mainEntityOfPage":"https://evikasportal.in/editorial-policy"}</script>
+  
+  <style>
+    body { font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #1e293b; line-height: 1.75; }
+    .topbar { background: #14532d; color: #fff; padding: 14px 20px; }
+    .topbar-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 700; }
+    .container { max-width: 860px; margin: 24px auto; padding: 24px; background: #fff; border-radius: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    h1 { font-size: 1.8rem; line-height: 1.35; color: #0f172a; margin-top: 8px; }
+    h2 { font-size: 1.38rem; color: #14532d; margin-top: 28px; border-bottom: 2px solid #dcfce7; padding-bottom: 6px; }
+    h3 { font-size: 1.15rem; color: #1e293b; margin-top: 22px; }
+    img { max-width: 100%; height: auto; border-radius: 12px; }
+    figure { margin: 20px 0; text-align: center; background: #f8fafc; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    figcaption { font-size: 0.85rem; color: #64748b; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+    blockquote { border-left: 4px solid #15803d; background: #f0fdf4; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 18px 0; }
+    @media (max-width: 640px) { .container { margin: 12px; padding: 16px; } h1 { font-size: 1.45rem; } }
+  </style>
 </head>
 <body>
-
-<a class="skip" href="#main">मुख्य सामग्री पर जाएं</a>
-
-<div class="strip">
-  <div class="wrap">
-    <span>स्वतंत्र सूचना पोर्टल – यह सरकारी वेबसाइट नहीं है</span>
-    <span>आधिकारिक पोर्टल: <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener noreferrer">evikas.mpkrishi.mp.gov.in</a></span>
-  </div>
-</div>
-
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="https://evikasportal.in/" aria-label="E-Vikas Portal – मुख्य पृष्ठ">
-      <svg viewBox="0 0 48 48" aria-hidden="true" class="lm">
-        <rect width="48" height="48" rx="12" fill="#0f6b3a"></rect>
-        <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"></rect>
-        <path d="M24 42V15" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
-        <g fill="#fff">
-          <ellipse cx="17.2" cy="31" rx="3" ry="5.4" transform="rotate(-38 17.2 31)"></ellipse>
-          <ellipse cx="30.8" cy="31" rx="3" ry="5.4" transform="rotate(38 30.8 31)"></ellipse>
-          <ellipse cx="17.8" cy="23" rx="3" ry="5.4" transform="rotate(-38 17.8 23)"></ellipse>
-          <ellipse cx="30.2" cy="23" rx="3" ry="5.4" transform="rotate(38 30.2 23)"></ellipse>
-        </g>
-        <ellipse cx="24" cy="12.5" rx="3" ry="5.6" fill="#f59e0b"></ellipse>
-      </svg>
-      <span class="lw"><b>E-Vikas</b><small>PORTAL · किसान सूचना मंच</small></span>
-    </a>
-    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="मेनू खोलें">मेनू</button>
-    <nav id="nav" aria-label="मुख्य नेविगेशन">
-      <ul>
-        <li><a href="https://evikasportal.in/">Home</a></li>
-        <li><a href="https://evikasportal.in/#booking">E-Token Booking</a></li>
-        <li><a href="https://evikasportal.in/#process">Booking Process</a></li>
-        <li><a href="https://evikasportal.in/#documents">Required Documents</a></li>
-        <li><a href="https://evikasportal.in/#fertilizer">Fertilizer Information</a></li>
-        <li><a href="https://evikasportal.in/#faq">FAQs</a></li>
-        <li><a class="nc" href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener noreferrer">ई-टोकन बुक करें</a></li>
-      </ul>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://evikasportal.in/">eVikas Portal (evikasportal.in)</a>
+      <a href="https://evikasportal.in/" style="font-size:0.9rem;background:rgba(255,255,255,0.15);padding:6px 12px;border-radius:8px;">← होमपेज</a>
+    </div>
+  </header>
+  <main class="container">
+    <nav style="font-size:0.85rem;color:#64748b;margin-bottom:8px;">
+      <a href="https://evikasportal.in/" style="color:#15803d;text-decoration:none;">होम</a> &rsaquo; <span>MP E-Token</span>
     </nav>
-  </div>
-</header>
-
-<main id="main" class="page-wrap">
-
-  <div class="page-hero">
-    <h1>संपादकीय नीति</h1>
+    <article>
+      <h1>संपादकीय नीति</h1>
+      <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
+        लेखक: <strong>er ashish kumre</strong> • अपडेट: 2026-12-16
+      </div>
+      <figure><img src="https://placehold.co/1200x675/15803d/ffffff?text=eVikas+Portal+Guide" alt="संपादकीय नीति" /></figure>
+      <div id="autoTocContainer" class="toc-box" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px 18px;margin:20px 0;">
+        <div style="font-weight:700;margin-bottom:8px;color:#0f172a;">विषय सूची (Table of Contents)</div>
+        <ul id="autoTocList" style="margin:0;padding-left:20px;line-height:1.8;"></ul>
+      </div>
+      
+      <div id="articleMainBody">
+        <div class="page-hero">
+    
     <p class="meta">अंतिम जांच / अपडेट: 12 दिसंबर 2026 · स्रोत: आधिकारिक ई-विकास पोर्टल</p>
   </div>
 
@@ -496,79 +133,35 @@ footer p { margin-bottom: 8px; line-height: 1.6; }
     <p>हमें बताएं — हम जांचकर सुधार करेंगे।</p>
     <a href="contact.html">संपर्क करें →</a>
   </div>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <div class="flogo">
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <rect width="48" height="48" rx="12" fill="#0f6b3a"></rect>
-            <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"></rect>
-            <path d="M24 42V15" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
-            <g fill="#fff">
-              <ellipse cx="17.2" cy="31" rx="3" ry="5.4" transform="rotate(-38 17.2 31)"></ellipse>
-              <ellipse cx="30.8" cy="31" rx="3" ry="5.4" transform="rotate(38 30.8 31)"></ellipse>
-              <ellipse cx="17.8" cy="23" rx="3" ry="5.4" transform="rotate(-38 17.8 23)"></ellipse>
-              <ellipse cx="30.2" cy="23" rx="3" ry="5.4" transform="rotate(38 30.2 23)"></ellipse>
-            </g>
-            <ellipse cx="24" cy="12.5" rx="3" ry="5.6" fill="#f59e0b"></ellipse>
-          </svg>
-          <span><b>E-Vikas</b><small>PORTAL · किसान सूचना मंच</small></span>
-        </div>
-        <p>मध्य प्रदेश के किसानों के लिए ई-टोकन, Farmer ID और खाद से जुड़ी सरल हिंदी जानकारी। स्वतंत्र सूचना वेबसाइट।</p>
-        <p>आधिकारिक पोर्टल: <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="noopener noreferrer">evikas.mpkrishi.mp.gov.in</a></p>
       </div>
-      <div>
-        <h2>पेज के भाग</h2>
-        <ul>
-          <li><a href="https://evikasportal.in/#about">ई-विकास पोर्टल क्या है</a></li>
-          <li><a href="https://evikasportal.in/#methods">बुकिंग के 3 तरीके</a></li>
-          <li><a href="https://evikasportal.in/#booking">E-Token Booking</a></li>
-          <li><a href="https://evikasportal.in/#process">Booking Process</a></li>
-          <li><a href="https://evikasportal.in/#documents">Required Documents</a></li>
-          <li><a href="https://evikasportal.in/#fertilizer">Fertilizer Information</a></li>
-          <li><a href="https://evikasportal.in/#faq">FAQs</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>अस्वीकरण</h2>
-        <p>यह वेबसाइट सरकारी नहीं है। टोकन केवल आधिकारिक पोर्टल पर बनता है। आधार OTP किसी से साझा न करें।</p>
-      </div>
-    </div>
-    <p class="copy" style="border:0;margin:0;padding-top:0">
-      <a href="about.html">हमारे बारे में</a> ·
-      <a href="contact.html">संपर्क करें</a> ·
-      <a href="editorial-policy.html">संपादकीय नीति</a> ·
-      <a href="privacy-policy.html">गोपनीयता नीति</a> ·
-      <a href="disclaimer.html">अस्वीकरण (Disclaimer)</a> ·
-      <a href="terms.html">नियम एवं शर्तें</a>
-    </p>
-    <p class="copy">© <span id="yr">2026</span> evikasportal.in – सर्वाधिकार सुरक्षित। जानकारी केवल मार्गदर्शन हेतु है।</p>
-  </div>
-</footer>
-
-<script>
-  const menuBtn = document.getElementById('menu');
-  const nav = document.getElementById('nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open);
-      menuBtn.setAttribute('aria-label', open ? 'मेनू बंद करें' : 'मेनू खोलें');
-    });
-    document.addEventListener('click', (e) => {
-      if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
-        nav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'मेनू खोलें');
-      }
-    });
-  }
-  const yr = document.getElementById('yr');
-  if (yr) yr.textContent = new Date().getFullYear();
-</script>
+      
+      
+      <section class="related-posts-box" style="margin-top:32px;padding:20px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;">
+                 <h3 style="margin-top:0;font-size:1.15rem;color:#14532d;">संबंधित किसान गाइड (Related Posts)</h3>
+                 <ul style="margin:0;padding-left:20px;">
+                   <li style="margin-bottom:8px;"><a href="https://evikasportal.in/atirikt-khad-e-token-kaise-banaye" style="color:#15803d;font-weight:700;text-decoration:none;">अतिरिक्त खाद लेने के लिए ई-टोकन कैसे बनाएं? (E-Vikas 2.0)</a></li><li style="margin-bottom:8px;"><a href="https://evikasportal.in/dap-e-token" style="color:#15803d;font-weight:700;text-decoration:none;">DAP E Token</a></li><li style="margin-bottom:8px;"><a href="https://evikasportal.in/e-token-mp-khad-calculator" style="color:#15803d;font-weight:700;text-decoration:none;">E Token MP खाद कैलकुलेटर: ई-टोकन बुक करने से पहले यूरिया, DAP की जरूरत निकालें</a></li><li style="margin-bottom:8px;"><a href="https://evikasportal.in/e-token-problem-solution" style="color:#15803d;font-weight:700;text-decoration:none;">E Token की समस्या और समाधान</a></li>
+                 </ul>
+               </section>
+      <footer class="disclaimer-box" style="margin-top:36px;padding:18px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;font-size:0.88rem;color:#78350f;">
+               <strong>अस्वीकरण (Disclaimer):</strong> यह एक स्वतंत्र सूचना पोर्टल (eVikasPortal.in) है, इसका मध्य प्रदेश सरकार या किसी सरकारी विभाग से कोई संबंध नहीं है। खाद ई-टोकन केवल आधिकारिक सरकारी पोर्टल <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="nofollow noopener" style="color:#b45309;font-weight:700;">evikas.mpkrishi.mp.gov.in</a> पर ही बनता है।
+             </footer>
+    </article>
+  </main>
+  <script>
+               document.addEventListener('DOMContentLoaded', function() {
+                 var headings = document.querySelectorAll('#articleMainBody h2');
+                 var tocList = document.getElementById('autoTocList');
+                 if (headings.length >= 2 && tocList) {
+                   document.getElementById('autoTocContainer').style.display = 'block';
+                   headings.forEach(function(h, i) {
+                     var id = 'sec-' + (i + 1);
+                     h.id = id;
+                     var li = document.createElement('li');
+                     li.innerHTML = '<a href="#' + id + '" style="color:#1d4ed8;text-decoration:none;">' + h.textContent + '</a>';
+                     tocList.appendChild(li);
+                   });
+                 }
+               });
+             </script>
 </body>
 </html>
