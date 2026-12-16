@@ -1,6 +1,8 @@
 {
-  "salt": "hWoQ9BR2kvkUItnLbPr5MA==",
-  "iv": "Ni+W3xVrXHuAF2s9",
-  "ciphertext": "+0VfwTVglvebPRJ4eTUgseOc2D4BILvG49Dg3DLncjMbGO6tD5Td2a51EeTK30G00dQZpUkNQ3g/8lVXkZKm7MUU4JeW8HTVCEZhmjzwj/YcPSoI7EH9s5JqpBYdfCNDAqcxgbxiFJYWEj64bdKIoE4kjMfX+JP3PnMCo8axQw757vwl3xMn9QNUGxpcwGy1NhvClMex/IptGoWJ8lWhwomy",
-  "updatedAt": "2026-12-16T10:43:26.868Z"
+  "version": "4.3",
+  "username": "ADMIN",
+  "salt": "l4Zz4RXT6XwEMGnqEsP99w==",
+  "iv": "fZ1aNNZRoWKhNtPg",
+  "ciphertext": "7xaY176SS1ms7h909Bkw33xsS+Lr74JzX9RMv63qbkNbXh+D0Dpr4kXGfScdPgGEFFQi1gftqGq4vlq+86QgZ27XV+okeyleuoWNxtvm4VRaBvvxvgF7",
+  "updatedAt": "2026-12-16T13:30:12.643Z"
 }
