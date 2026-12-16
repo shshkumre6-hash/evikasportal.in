@@ -1,0 +1,19 @@
+title: "E-Vikas Portal"
+url: "https://evikasportal.in"
+baseurl: ""
+lang: "hi-IN"
+timezone: "Asia/Kolkata"
+markdown: kramdown
+permalink: /:title.html
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      lang: "hi"
+
+exclude:
+  - README.md
+  - components
