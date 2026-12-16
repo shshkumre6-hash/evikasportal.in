@@ -1,43 +1,98 @@
-
-name: Automatic Sitemap Update
+name: Auto Generate Clean Sitemap
 
 on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "sitemap.xml"
-      - ".github/workflows/sitemap.yml"
-
+    paths:
+      - '**.html'
+      - '!sitemap.xml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-sitemap:
+  build-sitemap:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
+      - name: Generate clean sitemap.xml
+        run: |
+          python3 - << 'EOF'
+          import os, re, subprocess
+          from datetime import datetime, timezone, timedelta
 
-      - name: Generate Sitemap
-        run: python .github/scripts/generate_sitemap.py
+          BASE_URL = "https://evikasportal.in"
+          IST = timezone(timedelta(hours=5, minutes=30))
+          EXCLUDE_DIRS = {"admin", ".git", ".github", "node_modules", "images", "assets", "css", "js"}
+          EXCLUDE_FILES = {"404.html", "sitemap.xml"}
+          LEGAL_SLUGS = {"about", "contact", "privacy-policy", "disclaimer", "terms", "editorial-policy", "cookie-policy", "dmca"}
 
-      - name: Save Sitemap
+          entries = []
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS and not d.startswith(".")]
+              for fname in sorted(files):
+                  if not fname.endswith(".html"):
+                      continue
+                  if fname in EXCLUDE_FILES or fname.startswith("google"):
+                      continue
+
+                  rel_path = os.path.relpath(os.path.join(root, fname), ".").replace("\\", "/")
+
+                  res = subprocess.run(
+                      ["git", "log", "-1", "--format=%cI", "--", rel_path],
+                      capture_output=True, text=True
+                  )
+                  lastmod = res.stdout.strip() or datetime.now(IST).isoformat(timespec="seconds")
+
+                  if rel_path == "index.html":
+                      loc = f"{BASE_URL}/"
+                      priority = "1.0"
+                  else:
+                      slug = rel_path[:-5]
+                      loc = f"{BASE_URL}/{slug}"
+                      try:
+                          with open(rel_path, "r", encoding="utf-8", errors="ignore") as f:
+                              html = f.read(8192)
+                          m = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']', html, re.I)
+                          if m and m.group(1).startswith(BASE_URL):
+                              loc = m.group(1).strip()
+                      except Exception:
+                          pass
+                      priority = "0.5" if slug in LEGAL_SLUGS else "0.8"
+
+                  entries.append((0 if rel_path == "index.html" else 1, loc, lastmod, priority))
+
+          entries.sort(key=lambda x: (x[0], x[1]))
+
+          lines = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          ]
+          for _, loc, lastmod, priority in entries:
+              lines.append("  <url>")
+              lines.append(f"    <loc>{loc}</loc>")
+              lines.append(f"    <lastmod>{lastmod}</lastmod>")
+              lines.append(f"    <priority>{priority}</priority>")
+              lines.append("  </url>")
+          lines.append("</urlset>")
+
+          with open("sitemap.xml", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          EOF
+
+      - name: Commit updated sitemap.xml
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sitemap.xml
-          if ! git diff --cached --quiet; then
-            git commit -m "Update sitemap automatically"
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update clean sitemap.xml [skip ci]"
             git push
           fi
