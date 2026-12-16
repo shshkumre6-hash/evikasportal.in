@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'hi' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | E-Vikas Portal</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b3d24">
+  <meta property="og:site_name" content="E-Vikas Portal">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if page.image %}
+  <meta property="og:image" content="{{ page.image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ page.image | absolute_url }}">
+  {% else %}
+  <meta name="twitter:card" content="summary">
+  {% endif %}
+  <meta name="author" content="{{ page.author | default: 'E-Vikas Portal' | escape }}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site-layout.css">
+</head>
+<body>
+  {% include site-header.html %}
+  <main id="main" class="post-content">
+    <article>
+      <div class="post-heading">
+        <p class="post-label">E-Vikas Portal · किसान सूचना गाइड</p>
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.date %}
+        <p class="post-meta">अपडेट: <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d-%m-%Y" }}</time></p>
+        {% endif %}
+      </div>
+      <div class="post-body">
+        {{ content }}
+      </div>
+      <p class="post-note">यह एक स्वतंत्र सूचना वेबसाइट है। किसी भी सरकारी सेवा या अंतिम निर्णय से पहले संबंधित आधिकारिक पोर्टल पर जानकारी की पुष्टि करें।</p>
+    </article>
+  </main>
+  {% include site-footer.html %}
+</body>
+</html>
