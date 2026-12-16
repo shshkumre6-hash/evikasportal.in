@@ -18,46 +18,328 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें","description":"ई-विकास पोर्टल (MP) पर खाद के लिए ई-टोकन बनाने से पहले किसान रजिस्ट्रेशन और लॉगिन कैसे करें? आधार से नया पंजीकरण और मोबाइल OTP से लॉगिन, 4 स्टेप में।","image":"https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"er ashish kumre"},"publisher":{"@type":"Organization","name":"eVikas Portal","url":"https://evikasportal.in/"},"mainEntityOfPage":"https://evikasportal.in/e-vikas-portal-kisan-registration-e-token-login"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें","description":"ई-विकास पोर्टल (MP) पर खाद के लिए ई-टोकन बनाने से पहले किसान रजिस्ट्रेशन और लॉगिन कैसे करें? आधार से नया पंजीकरण और मोबाइल OTP से लॉगिन, 4 स्टेप में।","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"er ashish kumre"},"publisher":{"@type":"Organization","name":"E-Vikas Portal","url":"https://evikasportal.in/"},"mainEntityOfPage":"https://evikasportal.in/e-vikas-portal-kisan-registration-e-token-login","image":"https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://evikasportal.in/"},{"@type":"ListItem","position":2,"name":"MP E-Token","item":"https://evikasportal.in/"},{"@type":"ListItem","position":3,"name":"E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें","item":"https://evikasportal.in/e-vikas-portal-kisan-registration-e-token-login"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ई-विकास पोर्टल का आधिकारिक लिंक क्या है?","acceptedAnswer":{"@type":"Answer","text":"मध्य प्रदेश शासन का आधिकारिक पोर्टल evikas.mpkrishi.mp.gov.in है।"}},{"@type":"Question","name":"नया किसान रजिस्ट्रेशन कैसे करें?","acceptedAnswer":{"@type":"Answer","text":"कृषक का नवीन पंजीकरण चुनें, आधार संख्या दर्ज करें, सहमति पर टिक करें और सत्यापित करें पर क्लिक करें।"}},{"@type":"Question","name":"पहले से पंजीकृत किसान लॉगिन कैसे करें?","acceptedAnswer":{"@type":"Answer","text":"पंजीकृत कृषक चुनें, पंजीकृत मोबाइल नंबर डालें, अपना नाम चुनें और OTP सत्यापित करें।"}},{"@type":"Question","name":"ई-टोकन बनाने के लिए Farmer ID जरूरी है क्या?","acceptedAnswer":{"@type":"Answer","text":"नहीं, जरूरी नहीं है। Farmer ID न होने पर पोर्टल पर Farmer ID न होने वाला विकल्प चुनकर भी ई-टोकन बन सकता है। Farmer ID बनवानी हो तो हमारी Farmer ID रजिस्ट्रेशन गाइड देखें।"}},{"@type":"Question","name":"खाद का ई-टोकन कितने दिन मान्य रहता है?","acceptedAnswer":{"@type":"Answer","text":"रिपोर्टों के अनुसार टोकन 3 दिन के लिए मान्य होता है। इस बीच खाद न उठाई जाए तो टोकन रद्द हो जाता है और नया बनाना पड़ता है।"}},{"@type":"Question","name":"क्या यह वेबसाइट सरकारी है?","acceptedAnswer":{"@type":"Answer","text":"नहीं, यह एक स्वतंत्र जानकारी वाली वेबसाइट है। आधार नंबर और OTP सिर्फ आधिकारिक पोर्टल evikas.mpkrishi.mp.gov.in पर ही डालें।"}}]}</script>
+  
+          <style>
+            :root {
+              --ev-green: #15803d;
+              --ev-green-dark: #14532d;
+              --ev-green-light: #f0fdf4;
+              --ev-green-border: #dcfce7;
+              --ev-text: #1e293b;
+              --ev-muted: #64748b;
+              --ev-bg: #f8fafc;
+            }
+            * { box-sizing: border-box; }
+            html { scroll-behavior: smooth; }
+            body {
+              margin: 0;
+              font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+              background-color: var(--ev-bg);
+              color: var(--ev-text);
+              line-height: 1.75;
+            }
+            .ev-skip-link {
+              position: absolute;
+              left: -9999px;
+              top: auto;
+              width: 1px;
+              height: 1px;
+              overflow: hidden;
+            }
+            .ev-skip-link:focus {
+              position: static;
+              width: auto;
+              height: auto;
+              padding: 8px 14px;
+              background: #14532d;
+              color: #fff;
+              display: inline-block;
+            }
+            .ev-top-bar {
+              background: #14532d;
+              color: #f0fdf4;
+              font-size: 0.78rem;
+              padding: 6px 16px;
+            }
+            .ev-top-bar-inner {
+              max-width: 1160px;
+              margin: 0 auto;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 6px;
+            }
+            .ev-top-badge {
+              background: rgba(255, 255, 255, 0.14);
+              border: 1px solid rgba(255, 255, 255, 0.25);
+              padding: 2px 10px;
+              border-radius: 999px;
+              font-weight: 600;
+              color: #fef08a;
+            }
+            .ev-main-header {
+              background: #ffffff;
+              border-bottom: 2px solid var(--ev-green-border);
+              position: sticky;
+              top: 0;
+              z-index: 50;
+              box-shadow: 0 2px 12px rgba(20, 83, 45, 0.06);
+            }
+            .ev-header-container {
+              max-width: 1160px;
+              margin: 0 auto;
+              padding: 12px 16px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 14px;
+            }
+            .ev-brand-link {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              text-decoration: none;
+              color: #0f172a;
+            }
+            .ev-brand-icon {
+              width: 40px;
+              height: 40px;
+              border-radius: 12px;
+              background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
+              color: #ffffff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 800;
+              font-size: 1.05rem;
+              box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+              flex-shrink: 0;
+            }
+            .ev-brand-text-wrap {
+              display: flex;
+              flex-direction: column;
+            }
+            .ev-brand-title {
+              font-weight: 800;
+              font-size: 1.18rem;
+              line-height: 1.15;
+              color: #14532d;
+              letter-spacing: -0.01em;
+            }
+            .ev-brand-sub {
+              font-size: 0.74rem;
+              font-weight: 600;
+              color: #15803d;
+            }
+            .ev-desktop-nav {
+              display: flex;
+              align-items: center;
+              gap: 4px;
+            }
+            .ev-desktop-nav a.ev-nav-link {
+              text-decoration: none;
+              color: #334155;
+              font-size: 0.88rem;
+              font-weight: 600;
+              padding: 7px 11px;
+              border-radius: 10px;
+              transition: all 0.2s ease;
+              white-space: nowrap;
+            }
+            .ev-desktop-nav a.ev-nav-link:hover {
+              background: var(--ev-green-light);
+              color: var(--ev-green);
+            }
+            .ev-cta-pill {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              background: #15803d;
+              color: #ffffff !important;
+              text-decoration: none;
+              font-size: 0.84rem;
+              font-weight: 700;
+              padding: 8px 14px;
+              border-radius: 999px;
+              box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+              transition: background 0.2s ease;
+              white-space: nowrap;
+            }
+            .ev-cta-pill:hover {
+              background: #14532d;
+            }
+            .ev-mobile-toggle {
+              display: none;
+              background: #f0fdf4;
+              border: 1px solid #bbf7d0;
+              color: #14532d;
+              border-radius: 10px;
+              padding: 8px 10px;
+              cursor: pointer;
+              font-weight: 700;
+              font-size: 0.9rem;
+            }
+            .ev-mobile-drawer {
+              display: none;
+              background: #ffffff;
+              border-top: 1px solid #dcfce7;
+              padding: 12px 16px 16px;
+              flex-direction: column;
+              gap: 6px;
+            }
+            .ev-mobile-drawer.open {
+              display: flex;
+            }
+            .ev-mobile-drawer a.ev-nav-link {
+              text-decoration: none;
+              color: #1e293b;
+              font-size: 0.92rem;
+              font-weight: 600;
+              padding: 9px 12px;
+              border-radius: 10px;
+              background: #f8fafc;
+            }
+            .ev-mobile-drawer a.ev-nav-link:hover {
+              background: #f0fdf4;
+              color: #15803d;
+            }
+            @media (max-width: 980px) {
+              .ev-desktop-nav { display: none; }
+              .ev-mobile-toggle { display: inline-flex; align-items: center; gap: 6px; }
+            }
+            .ev-master-footer {
+              background: #0f172a;
+              color: #cbd5e1;
+              margin-top: 52px;
+              border-top: 4px solid #15803d;
+              font-size: 0.88rem;
+            }
+            .ev-footer-container {
+              max-width: 1160px;
+              margin: 0 auto;
+              padding: 36px 16px 24px;
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+              gap: 28px;
+            }
+            .ev-footer-heading {
+              color: #ffffff;
+              font-size: 1.02rem;
+              font-weight: 700;
+              margin: 0 0 12px;
+            }
+            .ev-footer-disclaimer {
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              padding: 12px 14px;
+              border-radius: 12px;
+              font-size: 0.82rem;
+              line-height: 1.65;
+              color: #e2e8f0;
+            }
+            .ev-footer-nav-list {
+              list-style: none;
+              padding: 0;
+              margin: 0;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 8px 14px;
+            }
+            .ev-footer-nav-list a {
+              color: #94a3b8;
+              text-decoration: none;
+              font-weight: 500;
+              transition: color 0.2s;
+            }
+            .ev-footer-nav-list a:hover {
+              color: #4ade80;
+            }
+            .ev-footer-bottom-bar {
+              border-top: 1px solid #1e293b;
+              padding: 16px;
+              text-align: center;
+              font-size: 0.82rem;
+              color: #94a3b8;
+            }
+          </style>
   <style>
-    body { font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #1e293b; line-height: 1.75; }
-    .topbar { background: #14532d; color: #fff; padding: 14px 20px; }
-    .topbar-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .topbar a { color: #fff; text-decoration: none; font-weight: 700; }
-    .container { max-width: 860px; margin: 24px auto; padding: 24px; background: #fff; border-radius: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-    h1 { font-size: 1.8rem; line-height: 1.35; color: #0f172a; margin-top: 8px; }
-    h2 { font-size: 1.38rem; color: #14532d; margin-top: 28px; border-bottom: 2px solid #dcfce7; padding-bottom: 6px; }
-    h3 { font-size: 1.15rem; color: #1e293b; margin-top: 22px; }
-    img { max-width: 100%; height: auto; border-radius: 12px; }
-    figure { margin: 20px 0; text-align: center; background: #f8fafc; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; }
-    figcaption { font-size: 0.85rem; color: #64748b; margin-top: 6px; }
-    table { width: 100%; border-collapse: collapse; margin: 18px 0; }
-    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
-    th { background: #f1f5f9; }
-    blockquote { border-left: 4px solid #15803d; background: #f0fdf4; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 18px 0; }
-    @media (max-width: 640px) { .container { margin: 12px; padding: 16px; } h1 { font-size: 1.45rem; } }
+    .ev-article-wrapper { max-width: 880px; margin: 24px auto; padding: 26px; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    .ev-article-wrapper h1 { font-size: 1.8rem; line-height: 1.35; color: #0f172a; margin-top: 6px; }
+    .ev-article-wrapper h2 { font-size: 1.38rem; color: #14532d; margin-top: 28px; border-bottom: 2px solid #dcfce7; padding-bottom: 6px; }
+    .ev-article-wrapper h3 { font-size: 1.15rem; color: #1e293b; margin-top: 22px; }
+    .ev-article-wrapper img { max-width: 100%; height: auto; border-radius: 12px; display: block; margin: 0 auto; }
+    .ev-article-wrapper figure { margin: 20px 0; text-align: center; background: #f8fafc; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .ev-article-wrapper figure.wp-align-left { float: left; max-width: 48%; margin: 6px 20px 16px 0; }
+    .ev-article-wrapper figure.wp-align-right { float: right; max-width: 48%; margin: 6px 0 16px 20px; }
+    .ev-article-wrapper figure.wp-align-full { width: 100%; max-width: 100%; }
+    .ev-article-wrapper figcaption { font-size: 0.85rem; color: #64748b; margin-top: 6px; }
+    .ev-article-wrapper table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    .ev-article-wrapper th, .ev-article-wrapper td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    .ev-article-wrapper th { background: #f1f5f9; }
+    .ev-article-wrapper blockquote { border-left: 4px solid #15803d; background: #f0fdf4; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 18px 0; }
+    @media (max-width: 640px) { .ev-article-wrapper { margin: 12px; padding: 16px; } .ev-article-wrapper h1 { font-size: 1.45rem; } .ev-article-wrapper figure.wp-align-left, .ev-article-wrapper figure.wp-align-right { float: none; max-width: 100%; margin: 16px 0; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="https://evikasportal.in/">eVikas Portal (evikasportal.in)</a>
-      <a href="https://evikasportal.in/" style="font-size:0.9rem;background:rgba(255,255,255,0.15);padding:6px 12px;border-radius:8px;">← होमपेज</a>
+  
+          <a href="#mainArticleContent" class="ev-skip-link">मुख्य सामग्री पर जाएं</a>
+          <div class="ev-top-bar">
+            <div class="ev-top-bar-inner">
+              <span>स्वतंत्र सूचना पोर्टल – यह सरकारी वेबसाइट नहीं है</span>
+              <span class="ev-top-badge">आधिकारिक पोर्टल: evikas.mpkrishi.mp.gov.in</span>
+            </div>
+          </div>
+          <header class="ev-main-header">
+            <div class="ev-header-container">
+              <a href="https://evikasportal.in/" class="ev-brand-link">
+                <div class="ev-brand-icon">eV</div>
+                <div class="ev-brand-text-wrap">
+                  <span class="ev-brand-title">E-Vikas</span>
+                  <span class="ev-brand-sub">स्वतंत्र किसान गाइड</span>
+                </div>
+              </a>
+
+              <nav class="ev-desktop-nav" aria-label="Main Navigation">
+                <a href="https://evikasportal.in/" class="ev-nav-link">मुख्य पृष्ठ</a>
+                <a href="https://evikasportal.in/#booking" class="ev-nav-link">ई-टोकन बुकिंग</a>
+                <a href="https://evikasportal.in/#steps" class="ev-nav-link">बनाने का तरीका</a>
+                <a href="https://evikasportal.in/#documents" class="ev-nav-link">जरूरी दस्तावेज</a>
+                <a href="https://evikasportal.in/#fertilizers" class="ev-nav-link">खाद की जानकारी</a>
+                <a href="https://evikasportal.in/#faq" class="ev-nav-link">सवाल-जवाब</a>
+                <a href="https://evikas.mpkrishi.mp.gov.in" target="_blank" rel="nofollow noopener" class="ev-cta-pill">आधिकारिक पोर्टल ↗</a>
+              </nav>
+
+              <button type="button" id="evMobileMenuBtn" class="ev-mobile-toggle" aria-expanded="false" aria-controls="evMobileDrawer">
+                ☰ मेनू
+              </button>
+            </div>
+
+            <div id="evMobileDrawer" class="ev-mobile-drawer">
+              <a href="https://evikasportal.in/" class="ev-nav-link">मुख्य पृष्ठ</a>
+              <a href="https://evikasportal.in/#booking" class="ev-nav-link">ई-टोकन बुकिंग</a>
+              <a href="https://evikasportal.in/#steps" class="ev-nav-link">बनाने का तरीका</a>
+              <a href="https://evikasportal.in/#documents" class="ev-nav-link">जरूरी दस्तावेज</a>
+              <a href="https://evikasportal.in/#fertilizers" class="ev-nav-link">खाद की जानकारी</a>
+              <a href="https://evikasportal.in/#faq" class="ev-nav-link">सवाल-जवाब</a>
+              <a href="https://evikas.mpkrishi.mp.gov.in" target="_blank" rel="nofollow noopener" class="ev-cta-pill" style="justify-content:center;margin-top:4px;">आधिकारिक पोर्टल ↗</a>
+            </div>
+          </header>
+  <main id="mainArticleContent" class="ev-article-wrapper">
+    <div style="font-size:0.85rem;color:#64748b;margin-bottom:8px;">
+      <a href="https://evikasportal.in/" style="color:#15803d;text-decoration:none;font-weight:600;">मुख्य पृष्ठ</a> &rsaquo; <span>MP E-Token</span>
     </div>
-  </header>
-  <main class="container">
-    <nav style="font-size:0.85rem;color:#64748b;margin-bottom:8px;">
-      <a href="https://evikasportal.in/" style="color:#15803d;text-decoration:none;">होम</a> &rsaquo; <span>MP E-Token</span>
-    </nav>
     <article>
       <h1>E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें</h1>
-      <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
+      <div class="post-meta" style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
         लेखक: <strong>er ashish kumre</strong> • अपडेट: 2026-12-16
       </div>
-      <figure><img src="https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp" alt="E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें" /></figure>
+      <figure class="ev-featured-hero"><img src="https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp" alt="E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें" /></figure>
       <div id="autoTocContainer" class="toc-box" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px 18px;margin:20px 0;">
         <div style="font-weight:700;margin-bottom:8px;color:#0f172a;">विषय सूची (Table of Contents)</div>
         <ul id="autoTocList" style="margin:0;padding-left:20px;line-height:1.8;"></ul>
@@ -69,16 +351,7 @@
       <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
         लेखक: <strong>er ashish kumre</strong> • अपडेट: 2026-12-16
       </div>
-      <figure><img src="https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp" alt="E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें"></figure>
       
-      
-      <div id="articleMainBody">
-        <article>
-      
-      <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
-        लेखक: <strong>er ashish kumre</strong> • अपडेट: 2026-12-16
-      </div>
-      <figure><img src="https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp" alt="E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें"></figure>
       
       
       <div id="articleMainBody">
@@ -87,16 +360,7 @@
       <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
         लेखक: <strong>er ashish kumre</strong> • अपडेट: 2026-12-16
       </div>
-      <figure><img src="https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp" alt="E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें"></figure>
       
-      
-      <div id="articleMainBody">
-        <article>
-      
-      <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
-        लेखक: <strong>er ashish kumre</strong> • अपडेट: 2026-12-16
-      </div>
-      <figure><img src="https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp" alt="E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें"></figure>
       
       
       <div id="articleMainBody">
@@ -105,7 +369,7 @@
       <div style="font-size:0.85rem;color:#64748b;margin-bottom:18px;">
         लेखक: <strong>er ashish kumre</strong> • अपडेट: 2026-12-16
       </div>
-      <figure><img src="https://evikasportal.in/images/evikas-navin-krishak-panjikaran-aadhaar.webp" alt="E-Vikas Portal पर खाद के लिए किसान पंजीकरण और ई-टोकन लॉगिन कैसे करें"></figure>
+      
       
       
       <div id="articleMainBody">
@@ -152,7 +416,7 @@
     <h2>स्टेप 1: आधिकारिक E-Vikas पोर्टल खोलें</h2>
     <p>अपने फोन या कंप्यूटर के ब्राउज़र में Google खोलें और "E-Vikas portal" लिखकर सर्च करें। नतीजों में मध्य प्रदेश शासन की आधिकारिक वेबसाइट <strong>evikas.mpkrishi.mp.gov.in</strong> दिखेगी, उसी पर क्लिक करें। नकली वेबसाइटों से बचने के लिए एड्रेस एक बार ध्यान से देख लें।</p>
     <figure style="margin:12px 0">
-      <a href="images/evikas-portal-google-search.webp"><img src="images/evikas-portal-google-search.webp" width="1082" height="732" alt="Google में E-Vikas portal सर्च करने पर दिखने वाली मध्य प्रदेश शासन की आधिकारिक ई-विकास वेबसाइट" title="E-Vikas portal Google सर्च रिजल्ट" fetchpriority="high" decoding="async" style="display:block;max-width:100%;height:auto;margin:0 auto"></a>
+      <figure><img src="https://evikasportal.in/images/evikas-portal-google-search.webp" alt="Google में E-Vikas portal सर्च करने पर दिखने वाली मध्य प्रदेश शासन की आधिकारिक ई-विकास वेबसाइट" loading="lazy"></figure>
       <figcaption>Google सर्च में आधिकारिक E-Vikas पोर्टल का लिंक</figcaption>
     </figure>
   </section>
@@ -161,7 +425,7 @@
     <h2>स्टेप 2: कृषक कार्ड में ई-टोकन जनरेशन लॉगिन पर क्लिक करें</h2>
     <p>पोर्टल का होम पेज खुलने पर "कृषक" वाला कार्ड ढूंढें। उसमें <strong>ई-टोकन जनरेशन लॉगिन</strong> का बटन दिखेगा, उस पर क्लिक करें।</p>
     <figure style="margin:12px 0">
-      <a href="images/evikas-krishak-etoken-login-button.webp"><img src="images/evikas-krishak-etoken-login-button.webp" width="415" height="502" alt="ई-विकास पोर्टल होम पेज पर कृषक कार्ड में ई-टोकन जनरेशन लॉगिन बटन" title="कृषक ई-टोकन जनरेशन लॉगिन बटन" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:0 auto"></a>
+      <figure><img src="https://evikasportal.in/images/evikas-krishak-etoken-login-button.webp" alt="ई-विकास पोर्टल होम पेज पर कृषक कार्ड में ई-टोकन जनरेशन लॉगिन बटन" loading="lazy"></figure>
       <figcaption>कृषक कार्ड का ई-टोकन जनरेशन लॉगिन बटन</figcaption>
     </figure>
   </section>
@@ -174,10 +438,7 @@
       <li>सहमति वाले बॉक्स पर टिक करें।</li>
       <li><strong>"सत्यापित करें"</strong> बटन दबाएं।</li>
     </ol>
-    <figure style="margin:12px 0">
-      <a href="images/evikas-navin-krishak-panjikaran-aadhaar.webp"><img src="images/evikas-navin-krishak-panjikaran-aadhaar.webp" width="1051" height="702" alt="ई-विकास पोर्टल पर कृषक का नवीन पंजीकरण फॉर्म में आधार संख्या दर्ज करने और सत्यापित करें बटन का स्क्रीनशॉट" title="नवीन कृषक पंजीकरण आधार संख्या" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:0 auto"></a>
-      <figcaption>नवीन कृषक पंजीकरण: आधार संख्या दर्ज करने का फॉर्म</figcaption>
-    </figure>
+    
   </section>
 
   <section id="step-4">
@@ -191,7 +452,7 @@
       <li><strong>"OTP सत्यापित करें"</strong> पर क्लिक करें और मोबाइल पर आया OTP डालें।</li>
     </ol>
     <figure style="margin:12px 0">
-      <a href="images/evikas-panjikrit-krishak-otp-satyapit.webp"><img src="images/evikas-panjikrit-krishak-otp-satyapit.webp" width="1078" height="697" alt="ई-विकास पोर्टल पर पंजीकृत कृषक मोबाइल नंबर से OTP सत्यापित करें बटन का स्क्रीनशॉट" title="पंजीकृत कृषक OTP सत्यापित करें" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:0 auto"></a>
+      <figure><img src="https://evikasportal.in/images/evikas-panjikrit-krishak-otp-satyapit.webp" alt="ई-विकास पोर्टल पर पंजीकृत कृषक मोबाइल नंबर से OTP सत्यापित करें बटन का स्क्रीनशॉट" loading="lazy"></figure>
       <figcaption>पंजीकृत मोबाइल नंबर से OTP सत्यापन (नंबर और नाम धुंधले किए गए हैं)</figcaption>
     </figure>
   </section>
@@ -252,18 +513,6 @@
     </article>
       </div>
       
-      
-      
-      
-    </article>
-      </div>
-      
-      
-      
-      
-    </article>
-      </div>
-      
       <section class="faq-section" style="margin-top:32px;padding:20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;">
                <h2 style="margin-top:0;font-size:1.3rem;">अक्सर पूछे जाने वाले सवाल (FAQs)</h2>
                <details style="margin-bottom:10px;background:#fff;padding:12px 14px;border-radius:10px;border:1px solid #cbd5e1;">
@@ -292,11 +541,54 @@
                    <li style="margin-bottom:8px;"><a href="https://evikasportal.in/atirikt-khad-e-token-kaise-banaye" style="color:#15803d;font-weight:700;text-decoration:none;">अतिरिक्त खाद लेने के लिए ई-टोकन कैसे बनाएं? (E-Vikas 2.0)</a></li><li style="margin-bottom:8px;"><a href="https://evikasportal.in/dap-e-token" style="color:#15803d;font-weight:700;text-decoration:none;">DAP E Token</a></li><li style="margin-bottom:8px;"><a href="https://evikasportal.in/e-token-mp-khad-calculator" style="color:#15803d;font-weight:700;text-decoration:none;">E Token MP खाद कैलकुलेटर: ई-टोकन बुक करने से पहले यूरिया, DAP की जरूरत निकालें</a></li><li style="margin-bottom:8px;"><a href="https://evikasportal.in/e-token-problem-solution" style="color:#15803d;font-weight:700;text-decoration:none;">E Token की समस्या और समाधान</a></li>
                  </ul>
                </section>
-      <footer class="disclaimer-box" style="margin-top:36px;padding:18px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;font-size:0.88rem;color:#78350f;">
+      <div class="disclaimer-box" style="margin-top:32px;padding:16px 18px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;font-size:0.88rem;color:#78350f;">
                <strong>अस्वीकरण (Disclaimer):</strong> यह एक स्वतंत्र सूचना पोर्टल (eVikasPortal.in) है, इसका मध्य प्रदेश सरकार या किसी सरकारी विभाग से कोई संबंध नहीं है। खाद ई-टोकन केवल आधिकारिक सरकारी पोर्टल <a href="https://evikas.mpkrishi.mp.gov.in/" target="_blank" rel="nofollow noopener" style="color:#b45309;font-weight:700;">evikas.mpkrishi.mp.gov.in</a> पर ही बनता है।
-             </footer>
+             </div>
     </article>
   </main>
+  
+          <footer class="ev-master-footer">
+            <div class="ev-footer-container">
+              <div>
+                <h4 class="ev-footer-heading">E-Vikas – स्वतंत्र किसान गाइड</h4>
+                <p style="margin:0;color:#94a3b8;line-height:1.65;">
+                  मध्य प्रदेश के किसानों को ऑनलाइन ई-टोकन प्रणाली, उर्वरक उपलब्धता और कृषि पंजीकरण की प्रक्रिया सरल हिंदी भाषा में समझाने वाला स्वतंत्र सूचना मंच।
+                </p>
+              </div>
+              <div>
+                <h4 class="ev-footer-heading">महत्वपूर्ण अस्वीकरण</h4>
+                <div class="ev-footer-disclaimer">
+                  यह मध्य प्रदेश सरकार की आधिकारिक वेबसाइट नहीं है। यहाँ ई-टोकन नहीं बनता; असली कूपन केवल <a href="https://evikas.mpkrishi.mp.gov.in" target="_blank" rel="nofollow noopener" style="color:#4ade80;font-weight:700;">evikas.mpkrishi.mp.gov.in</a> पर बनता है।
+                </div>
+              </div>
+              <div>
+                <h4 class="ev-footer-heading">महत्वपूर्ण लिंक</h4>
+                <ul class="ev-footer-nav-list">
+                  <li><a href="https://evikasportal.in/">मुख्य पृष्ठ</a></li>
+                  <li><a href="https://evikasportal.in/about.html">पोर्टल के बारे में</a></li>
+                  <li><a href="https://evikasportal.in/privacy-policy.html">गोपनीयता नीति</a></li>
+                  <li><a href="https://evikasportal.in/terms.html">नियम एवं शर्तें</a></li>
+                  <li><a href="https://evikasportal.in/disclaimer.html">अस्वीकरण</a></li>
+                  <li><a href="https://evikasportal.in/contact.html">संपर्क करें</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="ev-footer-bottom-bar">
+              &copy; 2026 eVikasPortal.in • सभी अधिकार सुरक्षित
+            </div>
+          </footer>
+          <script>
+            (function() {
+              var btn = document.getElementById('evMobileMenuBtn');
+              var drawer = document.getElementById('evMobileDrawer');
+              if (btn && drawer) {
+                btn.addEventListener('click', function() {
+                  var isOpen = drawer.classList.toggle('open');
+                  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+              }
+            })();
+          </script>
   <script>
                document.addEventListener('DOMContentLoaded', function() {
                  var headings = document.querySelectorAll('#articleMainBody h2');
