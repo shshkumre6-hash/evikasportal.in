@@ -447,6 +447,15 @@ footer p { margin-bottom: 8px; line-height: 1.6; }
   .contact-heading p { font-size: 0.85rem; }
 }
 </style>
+<!-- OneSignal START -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({ appId: "19eb82de-6bc5-484a-915e-080d4f2a5dfe" });
+  });
+</script>
+<!-- OneSignal END -->
 </head>
 <body>
 
