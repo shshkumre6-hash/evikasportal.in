@@ -502,11 +502,9 @@
                 </div>
               </div>
 
-              <!-- WordPress Visual + HTML Dual Editor -->
-              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <!-- WordPress-Style Add Media & Formatting Bar -->
-                <div class="border-b border-slate-200 bg-slate-50 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <div id="editorToolbar" class="flex flex-wrap items-center gap-1.5">
+              $1$2
+                $1sticky top-12 z-40 rounded-t-2xl shadow-sm border-b border-slate-200 bg-slate-50 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div id="editorToolbar" class="flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible max-w-full items-center gap-1.5">
                     <!-- WordPress Classic "Add Media" Button -->
                     <button type="button" id="toolbarAddMediaBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-wpBlue bg-white hover:bg-sky-50 border border-wpBlue shadow-2xs transition" title="WordPress Add Media (Upload, Media Library, URL)">
                       <i data-lucide="camera" class="w-4 h-4"></i>
@@ -2815,6 +2813,144 @@ ${OS_END}`;
       const livePreviewContainer = document.getElementById('livePreviewContainer');
       const wpImageFloatingToolbar = document.getElementById('wpImageFloatingToolbar');
 
+// ===== WordPress Classic-style cursor memory =====
+let savedRange = null;
+function saveEditorSelection() {
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount && visualEditor.contains(sel.anchorNode)) {
+    savedRange = sel.getRangeAt(0).cloneRange();
+  }
+}
+document.addEventListener('selectionchange', saveEditorSelection);
+
+function restoreEditorSelection() {
+  visualEditor.focus();
+  if (savedRange && visualEditor.contains(savedRange.startContainer)) {
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+  }
+}
+
+document.getElementById('editorToolbar').addEventListener('mousedown', (e) => {
+  if (e.target.closest('button')) e.preventDefault();
+});
+document.getElementById('quickAddMediaInlineBtn').addEventListener('mousedown', (e) => e.preventDefault());
+
+document.execCommand('defaultParagraphSeparator', false, 'p');
+visualEditor.addEventListener('focus', () => {
+  if (!visualEditor.innerHTML.trim()) {
+    visualEditor.innerHTML = '<p><br></p>';
+    const r = document.createRange();
+    r.setStart(visualEditor.firstChild, 0);
+    r.collapse(true);
+    const s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+});
+
+function buildFigureHtml(url, alt, caption, align) {
+  const cls = align === 'left' ? ' class="wp-align-left"'
+    : align === 'right' ? ' class="wp-align-right"'
+    : align === 'full' ? ' class="wp-align-full"' : '';
+  return `<figure${cls}><img src="${escapeHtml(url)}" alt="${escapeHtml(alt || 'eVikas Portal Guide')}" loading="lazy" />${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}</figure>`;
+}
+
+function insertBlockAtCursor(html) {
+  const r0 = savedRange && visualEditor.contains(savedRange.startContainer) ? savedRange.cloneRange() : null;
+  let range = r0;
+  if (!range) {
+    range = document.createRange();
+    range.selectNodeContents(visualEditor);
+    range.collapse(false);
+  }
+  visualEditor.focus();
+  range.deleteContents();
+
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  const nodes = Array.from(tmp.childNodes).filter((n) => n.nodeType === 1 || n.textContent.trim());
+  if (!nodes.length) return;
+  const isEmpty = (el) => !el.textContent.trim() && !(el.querySelector && el.querySelector('img,figure,table'));
+
+  let top = range.startContainer;
+  while (top && top !== visualEditor && top.parentNode !== visualEditor) top = top.parentNode;
+
+  if (!top || top === visualEditor) {
+    const ref = visualEditor.childNodes[range.startOffset] || null;
+    nodes.forEach((n) => visualEditor.insertBefore(n, ref));
+  } else if (top.nodeType === 1 && /^(P|H[1-6])$/.test(top.nodeName)) {
+    const tailRange = document.createRange();
+    tailRange.setStart(range.startContainer, range.startOffset);
+    tailRange.setEnd(top, top.childNodes.length);
+    const tail = top.cloneNode(false);
+    tail.appendChild(tailRange.extractContents());
+    const ref = top.nextSibling;
+    nodes.forEach((n) => visualEditor.insertBefore(n, ref));
+    if (!isEmpty(tail)) visualEditor.insertBefore(tail, ref);
+    if (isEmpty(top)) top.remove();
+  } else {
+    const ref = top.nextSibling;
+    nodes.forEach((n) => visualEditor.insertBefore(n, ref));
+  }
+
+  const last = nodes[nodes.length - 1];
+  let next = last.nextElementSibling;
+  if (!next) {
+    next = document.createElement('p');
+    next.innerHTML = '<br>';
+    last.after(next);
+  }
+  const caret = document.createRange();
+  caret.setStart(next, 0);
+  caret.collapse(true);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(caret);
+  savedRange = caret.cloneRange();
+
+  htmlSourceEditor.value = getCleanEditorHtml(visualEditor.innerHTML);
+  updateSeoAnalysis();
+}
+
+async function uploadAndInsertFiles(files) {
+  for (const f of files) {
+    try {
+      showToast('Photo GitHub par upload ho rahi hai...', 'info');
+      const up = await uploadImageToGitHub(f);
+      insertBlockAtCursor(buildFigureHtml(up.url, f.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' '), '', 'center'));
+    } catch (err) {
+      showToast('Upload error: ' + err.message, 'error');
+    }
+  }
+}
+visualEditor.addEventListener('paste', (e) => {
+  const files = Array.from((e.clipboardData && e.clipboardData.files) || []).filter((f) => f.type.startsWith('image/'));
+  if (!files.length) return;
+  e.preventDefault();
+  saveEditorSelection();
+  uploadAndInsertFiles(files);
+});
+visualEditor.addEventListener('dragover', (e) => {
+  if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) e.preventDefault();
+});
+visualEditor.addEventListener('drop', (e) => {
+  const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []).filter((f) => f.type.startsWith('image/'));
+  if (!files.length) return;
+  e.preventDefault();
+  let r = null;
+  if (document.caretRangeFromPoint) {
+    r = document.caretRangeFromPoint(e.clientX, e.clientY);
+  } else if (document.caretPositionFromPoint) {
+    const p = document.caretPositionFromPoint(e.clientX, e.clientY);
+    if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); r.collapse(true); }
+  }
+  if (r && visualEditor.contains(r.startContainer)) savedRange = r;
+  uploadAndInsertFiles(files);
+});
+
+
       function deselectEditorImage() {
         if (state.selectedEditorImageEl) {
           state.selectedEditorImageEl.removeAttribute('data-wp-selected');
@@ -3092,39 +3228,37 @@ ${OS_END}`;
         });
       }
 
+      async function uploadImageToGitHub(file) {
+        const base64Webp = await compressFileToWebPBase64(file, 1200, 0.84);
+        const baseName = slugify((file.name || 'image').replace(/\.[^/.]+$/, '')) || 'image';
+        const cleanName = `${baseName}-${Date.now().toString().slice(-5)}.webp`;
+        const repoImgPath = `images/${cleanName}`;
+        await pushFileToGitHubRepo({
+          token: state.token, owner: state.owner, repo: state.repo, branch: state.branch,
+          path: repoImgPath, contentStr: base64Webp,
+          commitMessage: `media: upload ${repoImgPath}`, isBase64Already: true,
+        });
+        const url = `https://evikasportal.in/${repoImgPath}`;
+        state.mediaLibraryCache.unshift({ name: cleanName, path: repoImgPath, url });
+        return { url, name: cleanName, previewDataUrl: 'data:image/webp;base64,' + base64Webp };
+      }
+
       async function handleWpMediaFileUpload(file) {
         if (!file) return;
         const progressBox = document.getElementById('wpUploadProgressBox');
         const progressText = document.getElementById('wpUploadProgressText');
         progressBox.classList.remove('hidden');
-        progressText.textContent = `Compressing "${file.name}" to lightweight WebP & uploading to GitHub images/...`;
-
+        progressText.textContent = `Compressing "${file.name}" to WebP & uploading to GitHub images/...`;
         try {
-          const base64Webp = await compressFileToWebPBase64(file, 1200, 0.84);
-          const cleanName = `${slugify(file.name.replace(/\.[^/.]+$/, ''))}-${Date.now().toString().slice(-5)}.webp`;
-          const repoImgPath = `images/${cleanName}`;
-
-          await pushFileToGitHubRepo({
-            token: state.token,
-            owner: state.owner,
-            repo: state.repo,
-            branch: state.branch,
-            path: repoImgPath,
-            contentStr: base64Webp,
-            commitMessage: `media: upload ${repoImgPath}`,
-            isBase64Already: true,
-          });
-
-          const fullUrl = `https://evikasportal.in/${repoImgPath}`;
-          state.mediaLibraryCache.unshift({ name: cleanName, path: repoImgPath, url: fullUrl });
-
-          progressText.textContent = `Uploaded! Ready to insert: ${repoImgPath}`;
+          const up = await uploadImageToGitHub(file);
+          progressText.textContent = `Uploaded! Ready to insert: images/${up.name}`;
           setAttachmentDetailsSelection({
-            url: fullUrl,
+            url: up.url,
             alt: document.getElementById('wpAttachAlt').value || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' '),
             caption: document.getElementById('wpAttachCaption').value,
             align: document.getElementById('wpAttachAlign').value,
           });
+          document.getElementById('wpAttachmentPreviewImg').src = up.previewDataUrl;
           showToast('Image uploaded to GitHub images/!', 'success');
         } catch (err) {
           progressText.textContent = `Upload failed: ${err.message}`;
@@ -3262,12 +3396,8 @@ ${OS_END}`;
           selectEditorImageBlock(replacementFig);
           showToast('Image updated in post!', 'success');
         } else {
-          visualEditor.focus();
-          const inserted = document.execCommand('insertHTML', false, `${newFigureHtml}<p><br></p>`);
-          if (!inserted) {
-            visualEditor.innerHTML += `${newFigureHtml}<p><br></p>`;
-          }
-          showToast('Image inserted into post!', 'success');
+          insertBlockAtCursor(newFigureHtml);
+          showToast('Image inserted at cursor!', 'success');
         }
 
         htmlSourceEditor.value = getCleanEditorHtml(visualEditor.innerHTML);
@@ -3393,8 +3523,7 @@ ${OS_END}`;
               अनुमानित आवश्यकता: <strong>3 बोरी यूरिया</strong> एवं <strong>2 बोरी DAP</strong> (कुल 0.50 हेक्टेयर के अनुसार)
             </div>
           </div><p><br></p>`;
-        const ok = document.execCommand('insertHTML', false, calcBlock);
-        if (!ok) visualEditor.innerHTML += calcBlock;
+        insertBlockAtCursor(calcBlock);
         showToast('Interactive Khad Calculator inserted!', 'success');
       });
 
@@ -3412,24 +3541,20 @@ ${OS_END}`;
             <div style="font-weight:800;color:#14532d;margin-bottom:6px;">यह भी पढ़ें (Read Also):</div>
             <ul style="margin:0;padding-left:18px;">${itemsHtml}</ul>
           </div><p><br></p>`;
-        const ok = document.execCommand('insertHTML', false, readAlsoBlock);
-        if (!ok) visualEditor.innerHTML += readAlsoBlock;
+        insertBlockAtCursor(readAlsoBlock);
         showToast('"यह भी पढ़ें" internal link box inserted!', 'success');
       });
 
       document.querySelectorAll('.toolbar-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          setEditorTab('visual');
-          visualEditor.focus();
-          document.execCommand(btn.dataset.cmd, false, btn.dataset.val || null);
+          $1restoreEditorSelection();$2, false, btn.dataset.val || null);
           updateSeoAnalysis();
         });
       });
 
       document.getElementById('toolbarInsertLinkBtn').addEventListener('click', () => {
         setEditorTab('visual');
-        visualEditor.focus();
-        document.execCommand('createLink', false, 'https://evikas.mpkrishi.mp.gov.in/');
+        restoreEditorSelection();$1, false, 'https://evikas.mpkrishi.mp.gov.in/');
       });
 
       document.getElementById('toolbarInsertTableBtn').addEventListener('click', () => {
@@ -3445,7 +3570,7 @@ ${OS_END}`;
               <tr><td>बुकिंग समय</td><td>सुबह 8:00 बजे से रात 8:00 बजे तक</td></tr>
             </tbody>
           </table><p><br></p>`;
-        document.execCommand('insertHTML', false, tableHtml);
+        insertBlockAtCursor(tableHtml);
       });
 
       // Keywords Chips
@@ -3579,7 +3704,7 @@ ${OS_END}`;
             document.getElementById('postSlugInput').value = slugify(document.getElementById('postTitleInput').value);
           }
           if (id === 'featuredImageInput') {
-            updateFeaturedImageMetaboxUi(document.getElementById('featuredImageInput').value.trim());
+            document.getElementById('featuredImagePreview').src = document.getElementById('featuredImageInput').value.trim();
           }
           updateSeoAnalysis();
         });
