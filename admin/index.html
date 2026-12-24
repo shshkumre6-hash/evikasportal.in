@@ -33,6 +33,9 @@
       background-color: #f0f0f1;
       color: #1d2327;
     }
+    #visualEditor .ev-builder { outline: 2px dashed #7e22ce; outline-offset: 2px; cursor: pointer; }
+    #visualEditor .ev-tool { border: 2px dashed #15803d; border-radius: 0.75rem; margin: 1rem 0; cursor: pointer; }
+    #visualEditor .ev-tool iframe { pointer-events: none; }
     #visualEditor:empty::before {
       content: attr(data-placeholder);
       color: #94a3b8;
@@ -524,6 +527,12 @@
                     <button type="button" id="toolbarInsertLinkBtn" class="p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Insert Link"><i data-lucide="link" class="w-4 h-4"></i></button>
                     <button type="button" id="toolbarInsertTableBtn" class="p-1.5 rounded-lg text-slate-700 hover:bg-white border border-transparent hover:border-slate-300" title="Insert Table"><i data-lucide="table" class="w-4 h-4"></i></button>
 
+                    <button type="button" id="toolbarBuilderBtn" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200" title="Drag and drop page builder">
+                      <span>Page Builder</span>
+                    </button>
+                    <button type="button" id="toolbarInsertToolBtn" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200" title="Tool ka poora HTML + CSS + JS code daalein">
+                      <span>&lt;/&gt; Tool Code</span>
+                    </button>
                     <button type="button" id="toolbarInsertKhadCalcBtn" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200" title="Insert Interactive Bigha/Acre Khad Calculator">
                       <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
                       <span>Insert Khad Calc</span>
@@ -1116,6 +1125,31 @@
             <span>Upload to GitHub &amp; Set Featured Image</span>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Page Builder -->
+  <div id="builderModal" class="hidden fixed inset-0 bg-white flex flex-col" style="z-index:45">
+    <div class="bg-wpDark text-white px-4 py-2 flex items-center gap-2 text-xs font-bold">
+      <span class="mr-auto">Page Builder (block par click karein ya kheench kar page par chhodein)</span>
+      <button type="button" id="builderDeleteBtn" class="hidden px-3 py-1.5 rounded-lg bg-rose-600">Section hatayein</button>
+      <button type="button" id="builderCancelBtn" class="px-3 py-1.5 rounded-lg bg-slate-700">Cancel</button>
+      <button type="button" id="builderSaveBtn" class="px-3 py-1.5 rounded-lg bg-wpBlue">Post me daalein</button>
+    </div>
+    <div class="flex-1 min-h-0"><div id="gjsRoot"></div></div>
+  </div>
+
+  <!-- Tool Code Modal -->
+  <div id="toolCodeModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl p-5 space-y-3">
+      <h3 class="font-extrabold text-base text-slate-900">Tool Code (HTML + CSS + JS)</h3>
+      <p class="text-xs text-slate-600">Poora code yahan paste karein. CSS aur JS waise hi rahenge.</p>
+      <textarea id="toolCodeInput" rows="14" spellcheck="false" class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs"></textarea>
+      <div class="flex justify-end gap-2 text-xs font-bold">
+        <button type="button" id="toolCodeDeleteBtn" class="hidden mr-auto px-4 py-2 rounded-xl text-rose-600 border border-rose-200">Tool hatayein</button>
+        <button type="button" id="toolCodeCancelBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700">Cancel</button>
+        <button type="button" id="toolCodeSaveBtn" class="px-4 py-2 rounded-xl bg-wpBlue text-white">Post me daalein</button>
       </div>
     </div>
   </div>
@@ -3580,6 +3614,218 @@ document.getElementById('wpMediaFileInput').addEventListener('change', (e) => {
         insertBlockAtCursor(tableHtml);
       });
 
+      // -------------------------------------------------------------------
+      // TOOL CODE BLOCK: CSS/JS ko sandboxed iframe me safe rakhta hai
+      // -------------------------------------------------------------------
+      let editingToolEl = null;
+      const toolModal = document.getElementById('toolCodeModal');
+      const toolInput = document.getElementById('toolCodeInput');
+      const toolDeleteBtn = document.getElementById('toolCodeDeleteBtn');
+      const TOOL_HELPER_RE = /<(style|script) data-ev-helper>[\s\S]*?<\/\1>/g;
+
+      function buildToolHtml(code) {
+        const helper = '<style data-ev-helper>html,body{height:auto!important;min-height:0!important}.min-h-screen{min-height:0!important}</style>' +
+          '<script data-ev-helper>(function(){function s(){var h=Math.max(document.documentElement.getBoundingClientRect().height,document.body?document.body.scrollHeight:0);parent.postMessage({evToolHeight:Math.ceil(h)},"*")}addEventListener("load",s);new ResizeObserver(s).observe(document.documentElement)})()<\/script>';
+        let page = code.replace(/min-height\s*:\s*100[sdl]?vh/gi, 'min-height:0');
+        if (!/<html[\s>]/i.test(page)) {
+          page = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head><body>' + page + '</body></html>';
+        }
+        const at = page.toLowerCase().lastIndexOf('</body>');
+        page = at >= 0 ? page.slice(0, at) + helper + page.slice(at) : page + helper;
+
+        const box = document.createElement('div');
+        box.className = 'ev-tool';
+        box.setAttribute('contenteditable', 'false');
+        const frame = document.createElement('iframe');
+        frame.className = 'ev-tool-frame';
+        frame.setAttribute('title', 'eVikas Tool');
+        frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads');
+        frame.setAttribute('allow', 'clipboard-write');
+        frame.setAttribute('style', 'width:100%;height:500px;border:0;display:block;');
+        frame.setAttribute('srcdoc', page);
+        box.appendChild(frame);
+        return box.outerHTML;
+      }
+
+      function openToolModal(toolEl = null) {
+        editingToolEl = toolEl;
+        const frame = toolEl && toolEl.querySelector('iframe');
+        toolInput.value = frame ? (frame.getAttribute('srcdoc') || '').replace(TOOL_HELPER_RE, '') : '';
+        toolDeleteBtn.classList.toggle('hidden', !toolEl);
+        toolModal.classList.remove('hidden');
+      }
+
+      function closeToolModal() {
+        toolModal.classList.add('hidden');
+        editingToolEl = null;
+      }
+
+      function afterToolChange() {
+        htmlSourceEditor.value = getCleanEditorHtml(visualEditor.innerHTML);
+        updateSeoAnalysis();
+        closeToolModal();
+      }
+
+      document.getElementById('toolbarInsertToolBtn').addEventListener('click', () => {
+        setEditorTab('visual');
+        openToolModal();
+      });
+      visualEditor.addEventListener('click', (e) => {
+        const tool = e.target.closest('.ev-tool');
+        if (tool) openToolModal(tool);
+      });
+      document.getElementById('toolCodeCancelBtn').addEventListener('click', closeToolModal);
+      toolDeleteBtn.addEventListener('click', () => {
+        if (editingToolEl) editingToolEl.remove();
+        afterToolChange();
+      });
+      document.getElementById('toolCodeSaveBtn').addEventListener('click', () => {
+        const code = toolInput.value.trim();
+        if (!code) {
+          showToast('Pehle code paste karein.', 'error');
+          return;
+        }
+        const html = buildToolHtml(code);
+        if (editingToolEl) {
+          editingToolEl.outerHTML = html;
+        } else {
+          insertBlockAtCursor(html);
+        }
+        afterToolChange();
+      });
+
+      // Admin editor me tool ki height set karna
+      window.addEventListener('message', (e) => {
+        const h = e.data && Number(e.data.evToolHeight);
+        if (!h) return;
+        document.querySelectorAll('iframe.ev-tool-frame').forEach((f) => {
+          if (f.contentWindow === e.source) f.style.height = Math.min(h, 8000) + 'px';
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // PAGE BUILDER (GrapesJS): styles inline rehte hain, isliye publish me nahi hatte
+      // -------------------------------------------------------------------
+      const GJS_BASE = 'https://unpkg.com/grapesjs@0.23.9/dist';
+      const builderModal = document.getElementById('builderModal');
+      let gjs = null;
+      let gjsLoading = null;
+      let editingBuilderEl = null;
+
+      function loadGrapes() {
+        if (window.grapesjs) return Promise.resolve();
+        if (!gjsLoading) {
+          gjsLoading = new Promise((resolve, reject) => {
+            const css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = GJS_BASE + '/css/grapes.min.css';
+            document.head.appendChild(css);
+            const js = document.createElement('script');
+            js.src = GJS_BASE + '/grapes.min.js';
+            js.onload = resolve;
+            js.onerror = () => { js.remove(); gjsLoading = null; reject(new Error('Builder load nahi hua, internet check karein.')); };
+            document.head.appendChild(js);
+          });
+        }
+        return gjsLoading;
+      }
+
+      const BUILDER_BLOCKS = [
+        ['heading', 'Heading', '<h2 style="color:#14532d;font-size:24px;margin:16px 0 8px;">Heading likhein</h2>'],
+        ['text', 'Text', '<p style="font-size:16px;line-height:1.7;color:#334155;margin:8px 0;">Yahan apna text likhein.</p>'],
+        ['button', 'Button', '<a href="https://evikasportal.in/" style="display:inline-block;background:#15803d;color:#ffffff;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;margin:8px 0;">Yahan click karein</a>'],
+        ['image', 'Image', { type: 'image', style: { 'max-width': '100%', height: 'auto' } }],
+        ['columns2', '2 Columns', '<div style="display:flex;flex-wrap:wrap;gap:16px;margin:16px 0;"><div style="flex:1 1 240px;padding:12px;min-height:60px;"><p>Column 1</p></div><div style="flex:1 1 240px;padding:12px;min-height:60px;"><p>Column 2</p></div></div>'],
+        ['card', 'Card', '<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:18px;margin:16px 0;"><h3 style="color:#14532d;margin:0 0 8px;">Card Title</h3><p style="margin:0;">Jankari yahan likhein.</p></div>'],
+        ['divider', 'Divider', '<hr style="border:0;border-top:2px solid #dcfce7;margin:20px 0;" />'],
+      ];
+
+      async function openBuilder(el = null) {
+        try {
+          await loadGrapes();
+        } catch (err) {
+          showToast(err.message, 'error');
+          return;
+        }
+        editingBuilderEl = el;
+        builderModal.classList.remove('hidden');
+        document.getElementById('builderDeleteBtn').classList.toggle('hidden', !el);
+        if (!gjs) {
+          gjs = grapesjs.init({
+            container: '#gjsRoot',
+            height: '100%',
+            storageManager: false,
+            avoidInlineStyle: false,
+            selectorManager: { componentFirst: true },
+            deviceManager: { devices: [{ name: 'Desktop', width: '' }] },
+            blockManager: { appendOnClick: true, blocks: BUILDER_BLOCKS.map(([id, label, content]) => ({ id, label, content })) },
+          });
+        }
+        gjs.setStyle([]);
+        gjs.setComponents(el ? el.innerHTML : '');
+        // blocks panel khula rakhein
+        const blocksBtn = gjs.Panels.getButton('views', 'open-blocks');
+        if (blocksBtn) blocksBtn.set('active', true);
+      }
+
+      function closeBuilder() {
+        builderModal.classList.add('hidden');
+        editingBuilderEl = null;
+      }
+
+      // Builder ke CSS rules ko elements par inline kar deta hai
+      function getBuilderHtml() {
+        const doc = new DOMParser().parseFromString('<body></body>', 'text/html');
+        const box = doc.createElement('div');
+        box.innerHTML = gjs.getHtml().replace(/^<body[^>]*>|<\/body>$/g, '');
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(gjs.getCss() || '');
+        Array.from(sheet.cssRules).forEach((rule) => {
+          if (!rule.selectorText || !/[#.]/.test(rule.selectorText)) return;
+          box.querySelectorAll(rule.selectorText).forEach((node) => {
+            node.setAttribute('style', rule.style.cssText + (node.getAttribute('style') || ''));
+          });
+        });
+        return box.innerHTML;
+      }
+
+      function afterBuilderChange() {
+        htmlSourceEditor.value = getCleanEditorHtml(visualEditor.innerHTML);
+        updateSeoAnalysis();
+        closeBuilder();
+      }
+
+      document.getElementById('toolbarBuilderBtn').addEventListener('click', () => {
+        setEditorTab('visual');
+        openBuilder();
+      });
+      visualEditor.addEventListener('click', (e) => {
+        const block = e.target.closest('.ev-builder');
+        if (!block) return;
+        e.preventDefault();
+        deselectEditorImage();
+        openBuilder(block);
+      });
+      document.getElementById('builderCancelBtn').addEventListener('click', closeBuilder);
+      document.getElementById('builderDeleteBtn').addEventListener('click', () => {
+        if (editingBuilderEl) editingBuilderEl.remove();
+        afterBuilderChange();
+      });
+      document.getElementById('builderSaveBtn').addEventListener('click', () => {
+        const inner = getBuilderHtml().trim();
+        if (!inner) {
+          showToast('Pehle koi block page par daalein.', 'error');
+          return;
+        }
+        const html = '<div class="ev-builder" contenteditable="false">' + inner + '</div>';
+        if (editingBuilderEl) {
+          editingBuilderEl.outerHTML = html;
+        } else {
+          insertBlockAtCursor(html);
+        }
+        afterBuilderChange();
+      });
+
       // Keywords Chips
       function renderSeoKeywordsChips() {
         const container = document.getElementById('seoKeywordsContainer');
@@ -4105,6 +4351,15 @@ document.getElementById('wpMediaFileInput').addEventListener('change', (e) => {
   ${breadcrumbSchemaScript}
   ${faqSchemaScript}
   ${masterStyles}
+  <script>
+    window.addEventListener('message', function (e) {
+      var h = e.data && Number(e.data.evToolHeight);
+      if (!h) return;
+      document.querySelectorAll('iframe.ev-tool-frame').forEach(function (f) {
+        if (f.contentWindow === e.source) f.style.height = Math.min(h, 8000) + 'px';
+      });
+    });
+  <\/script>
   <style>
     .ev-article-wrapper { max-width: 880px; margin: 24px auto; padding: 26px; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
     .ev-article-wrapper h1 { font-size: 1.8rem; line-height: 1.35; color: #0f172a; margin-top: 6px; }
