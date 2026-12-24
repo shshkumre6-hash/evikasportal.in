@@ -5,6 +5,10 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # Sitemap bot ke commit ke baad site dobara deploy ho
+  workflow_run:
+    workflows: ["Auto Generate Clean Sitemap"]
+    types: [completed]
 
 permissions:
   contents: read

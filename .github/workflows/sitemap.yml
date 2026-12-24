@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - '**.html'
-      - '!sitemap.xml'
+      - 'sitemap.xml'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
 
       - name: Generate clean sitemap.xml
         run: |
@@ -29,14 +30,14 @@ jobs:
 
           BASE_URL = "https://evikasportal.in"
           IST = timezone(timedelta(hours=5, minutes=30))
-          EXCLUDE_DIRS = {"admin", ".git", ".github", "node_modules", "images", "assets", "css", "js"}
+          EXCLUDE_DIRS = {"admin", ".git", ".github", "node_modules", "images", "assets", "css", "js", "components"}
           EXCLUDE_FILES = {"404.html", "sitemap.xml"}
           LEGAL_SLUGS = {"about", "contact", "privacy-policy", "disclaimer", "terms", "editorial-policy", "cookie-policy", "dmca"}
 
           entries = []
 
           for root, dirs, files in os.walk("."):
-              dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS and not d.startswith(".")]
+              dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS and not d.startswith((".", "_"))]
               for fname in sorted(files):
                   if not fname.endswith(".html"):
                       continue
@@ -69,7 +70,12 @@ jobs:
 
                   entries.append((0 if rel_path == "index.html" else 1, loc, lastmod, priority))
 
-          entries.sort(key=lambda x: (x[0], x[1]))
+          # Ek URL sirf ek baar (sabse nayi lastmod ke saath)
+          unique = {}
+          for e in entries:
+              if e[1] not in unique or e[2] > unique[e[1]][2]:
+                  unique[e[1]] = e
+          entries = sorted(unique.values(), key=lambda x: (x[0], x[1]))
 
           lines = [
               '<?xml version="1.0" encoding="UTF-8"?>',
