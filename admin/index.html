@@ -2536,7 +2536,10 @@ ${OS_END}`;
               headers: { Authorization: `Bearer ${state.token}`, Accept: 'application/vnd.github+json' },
             }
           );
-          if (!treeRes.ok) throw new Error('Could not read repository tree.');
+          if (!treeRes.ok) {
+            const info = await treeRes.json().catch(() => ({}));
+            throw new Error(`Could not read repository tree (${treeRes.status}: ${info.message || 'unknown'})`);
+          }
           const treeJson = await treeRes.json();
 
           const candidateFiles = (treeJson.tree || []).filter((item) => {
